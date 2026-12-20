@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { authConfig } from "../lib/config";
 import { serverSupabase } from "../lib/supabase";
 import { login, signUp } from "./actions";
+import { SessionSignal } from "./session-signal";
 export const dynamic = "force-dynamic";
 const messages: Record<string,string> = {
   login: "No se pudo iniciar sesión. Verifica tus credenciales y tu correo.",
@@ -21,7 +22,7 @@ export default async function LoginPage({ searchParams }: {searchParams: Promise
   }
   const {status} = await searchParams;
   const message = typeof status === "string" && Object.hasOwn(messages,status) ? messages[status] : null;
-  return <main className="login-shell">
+  return <main className="login-shell"><SessionSignal scope={null}/>
     <section className="brand-panel">
       <div className="brand"><span className="brand-mark">V</span><span>VORANTHEUS</span></div>
       <div className="brand-copy"><span className="eyebrow">SEGURIDAD</span>

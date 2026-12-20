@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { SessionSignal } from "../session-signal";
+import { canUseGuardWorkspace,makeScope } from "../../guard-queue.mjs";
 import { staffRole } from "../../lib/staff";
 import { canAdministerCompany,canAuditCompany } from "../../administration.mjs";
 import { authConfig } from "../../lib/config";
@@ -30,11 +32,12 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     invitationsError = Boolean(error);
     invitations = data ?? [];
   }
-  return <main className="account-shell">
+  return <main className="account-shell"><SessionSignal scope={selected&&canUseGuardWorkspace(selected.role)?makeScope(user.id,selected.id).key:null}/>
     <header className="topbar"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><div className="account-user"><span>{user.email}</span><form action={logout}><button className="secondary">Cerrar sesión</button></form></div></header>
     <div className="account-content">
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
+        {selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard" prefetch={false}>Aplicación del guardia</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
         {selected&&canAuditCompany(selected.role)&&<Link className="nav-link" href="/account/audit">Auditoría empresarial</Link>}

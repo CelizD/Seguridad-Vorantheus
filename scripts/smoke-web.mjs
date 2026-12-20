@@ -4,7 +4,7 @@ import { once } from "node:events";
 const port = 3109;
 const origin = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)],{
-  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",NEXT_TELEMETRY_DISABLED:"1"},
+  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},
   stdio:["ignore","ignore","inherit"]
 });
 try {
@@ -22,16 +22,28 @@ try {
   assert.match(body,/disabled/);
   assert.match(page.headers.get("cache-control")??"",/no-store/);
   assert.equal(page.headers.get("referrer-policy"),"no-referrer");
-  for(const route of ["/account","/account/admin","/account/audit","/staff"]){
+  for(const route of ["/account","/account/admin","/account/audit","/staff","/guard"]){
     const protectedPage=await fetch(origin+route,{redirect:"manual"});
     assert.equal(protectedPage.status,307,route);
     assert.match(protectedPage.headers.get("location")??"",/status=config/);
     assert.match(protectedPage.headers.get("cache-control")??"",/no-store/);
   }
+  const manifest=await fetch(origin+"/guard-assets/manifest.webmanifest");
+  assert.equal(manifest.status,200);
+  const info=await manifest.json();
+  assert.equal(info.start_url,"/guard");
+  assert.equal(info.display,"standalone");
+  assert.deepEqual(info.icons.map(icon=>icon.sizes),["192x192","512x512"]);
+  for(const icon of info.icons){const response=await fetch(origin+icon.src);assert.equal(response.status,200);assert.match(response.headers.get("content-type")??"",/image\/png/);}
+  const worker=await fetch(origin+"/guard-sw.js");assert.equal(worker.status,200);assert.match(worker.headers.get("cache-control")??"",/no-store/);
+  const wrongOrigin=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});
+  assert.equal(wrongOrigin.status,403);
+  const noConfig=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});
+  assert.equal(noConfig.status,503);assert.match(noConfig.headers.get("cache-control")??"",/no-store/);
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");
   assert.equal(confirm.status,200);
   assert.match(await confirm.text(),/Confirmar mi correo/);
-  console.log("PASS web smoke: login, protected account/admin/audit/staff, confirmation and privacy headers");
+  console.log("PASS web smoke: login, protected account/admin/audit/staff/guard, manifest, API origin, confirmation and privacy headers");
 } finally {
   if(server.exitCode===null){server.kill();await once(server,"exit");}
 }

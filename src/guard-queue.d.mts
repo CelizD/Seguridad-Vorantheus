@@ -1,0 +1,17 @@
+export const GUARD_ROLES:readonly string[];
+export const CHECK_KIND:"connectivity_check";
+export const MAX_PENDING:number;
+export type GuardScope={userId:string;organizationId:string;key:string};
+export type CheckPayload={id:string;userId:string;organizationId:string;kind:"connectivity_check";capturedAt:string};
+export type LocalCheck=CheckPayload&{key:string;scope:string};
+export type Receipt={id:string;userId:string;organizationId:string;receivedAt:string};
+export type SyncResult={ok:true;receipt:Receipt}|{ok:false;reason:string};
+export type GuardQueue={list(scope:GuardScope):Promise<LocalCheck[]>;enqueue(scope:GuardScope,options?:{id?:string;capturedAt?:string}):Promise<LocalCheck>;acknowledge(scope:GuardScope,id:string,receipt:unknown):Promise<boolean>};
+export function canUseGuardWorkspace(role:unknown):boolean;
+export function makeScope(userId:string,organizationId:string):GuardScope;
+export function validIsoTime(time:unknown):time is string;
+export function validCheckPayload(value:unknown):value is CheckPayload;
+export function toPayload(record:LocalCheck):CheckPayload;
+export function matchesReceipt(scope:GuardScope,id:string,value:unknown):value is Receipt;
+export function createGuardQueue(indexedDB:IDBFactory,dbName?:string):GuardQueue;
+export function syncGuardQueue(queue:GuardQueue,scope:GuardScope,send:(payload:CheckPayload)=>Promise<SyncResult>,shouldContinue?:()=>boolean):Promise<{confirmed:number;reason:string|null}>;

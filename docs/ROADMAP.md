@@ -11,7 +11,10 @@
 | F01.01 | Base multiempresa, sitios, puestos, membresías y permisos RLS |
 | F01.02 | Autenticación, onboarding autorizado, invitaciones y selección de empresa |
 | F01.03 | Panel Staff, auditoría, configuración empresarial y administración |
-| F02 | PWA instalable, personal, asistencia, turnos y cola offline |
+| F02.01 | PWA instalable, pantalla offline pública y cola de diagnóstico con recibo |
+| F02.02 | Personal y credenciales digitales |
+| F02.03 | Asistencia y gestión de turnos |
+| F02.04 | Sincronización operativa, conflictos y validación de campo |
 | F03 | Puntos QR, impresión, rondines, fotos, GPS y PDF por recorrido (≤ 5 MB) |
 | F04 | Consignas, bitácora, visitantes e incidentes |
 | F05 | Entrega/recepción, fotos de ambos guardias, firmas y PDF maestro |

@@ -1,0 +1,74 @@
+import {chromium} from "playwright";
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const port=3110,origin=`http://127.0.0.1:${port}`;
+const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)],{
+ env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","ignore","inherit"]
+});
+let browser;
+const modules=await Promise.all(["access","identity","guard-queue"].map(name=>readFile(new URL("../src/"+name+".mjs",import.meta.url),"utf8")));
+// Run the actual queue module (not a mock) against browser IndexedDB. Blob URLs keep
+// this fixture out of the deployed public assets and do not bypass guard authentication.
+async function exerciseQueue(page,phase){
+ return page.evaluate(async ({modules,phase})=>{
+   const urls=[];
+   const moduleUrl=source=>{const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));urls.push(url);return url;};
+   try{
+     const access=moduleUrl(modules[0]),identity=moduleUrl(modules[1].replace("./access.mjs",access));
+     const {createGuardQueue,makeScope,syncGuardQueue}=await import(moduleUrl(modules[2].replace("./identity.mjs",identity)));
+     const queue=createGuardQueue(indexedDB,"sv-guard-browser-test"),a="00000000-0000-4000-8000-000000000001",b="00000000-0000-4000-8000-000000000002",c="00000000-0000-4000-8000-000000000003";
+     const scope=makeScope(a,b),other=makeScope(c,b),time="2026-12-20T22:00:00.000Z";
+     if(phase==="write"){
+       await queue.enqueue(scope,{capturedAt:time});
+       await queue.enqueue(other,{capturedAt:time});
+       const failed=await syncGuardQueue(queue,scope,async()=>{throw Error("offline");});
+       return {count:(await queue.list(scope)).length,other:(await queue.list(other)).length,reason:failed.reason};
+     }
+     if(phase==="read")return {count:(await queue.list(scope)).length,other:(await queue.list(other)).length};
+     const confirmed=await syncGuardQueue(queue,scope,async p=>({ok:true,receipt:{id:p.id,userId:p.userId,organizationId:p.organizationId,receivedAt:time}}));
+     return {count:(await queue.list(scope)).length,other:(await queue.list(other)).length,confirmed:confirmed.confirmed};
+   } finally {for(const url of urls)URL.revokeObjectURL(url);}
+ },{modules,phase});
+}
+try{
+ let ready=false;
+ for(let n=0;n<40;n++){
+  if(server.exitCode!==null)throw new Error("Next exited");
+  try{if((await fetch(origin,{signal:AbortSignal.timeout(1000)})).ok){ready=true;break;}}catch{}
+  await new Promise(resolve=>setTimeout(resolve,250));
+ }
+ assert.ok(ready,"Next server ready");
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:["--no-sandbox"]});
+ const context=await browser.newContext();
+ const page=await context.newPage();
+ await page.goto(origin);
+ // The authenticated guard screen is not available without Supabase; install the actual worker
+ // explicitly in this test context, without weakening the production route authorization.
+ await page.evaluate(async()=>{await navigator.serviceWorker.register("/guard-sw.js",{scope:"/guard"});});
+ await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration("/guard"))?.active),{},{timeout:15000});
+ await page.goto(origin+"/guard");assert.match(page.url(),/status=config/);
+ const cached=await page.evaluate(async()=>{
+  const cache=await caches.open("sv-guard-shell-v1");
+  return (await cache.keys()).map(req=>new URL(req.url).pathname).sort();
+ });
+ assert.deepEqual(cached,["/guard-assets/icon-192.png","/guard-assets/icon-512.png","/guard-assets/manifest.webmanifest","/guard-assets/offline.css","/guard-assets/offline.html"].sort());
+ await context.setOffline(true);
+ const offline=await context.newPage();
+ await offline.goto(origin+"/guard",{waitUntil:"load"});
+ assert.match(await offline.locator("h1").innerText(),/Conéctate para continuar/);
+ assert.equal(await offline.locator("img").evaluate(img=>img.complete&&img.naturalWidth===192),true);
+ assert.deepEqual(await exerciseQueue(offline,"write"),{count:1,other:1,reason:"network"});
+ await offline.reload();
+ assert.deepEqual(await exerciseQueue(offline,"read"),{count:1,other:1});
+ await assert.rejects(offline.goto(origin+"/account",{waitUntil:"domcontentloaded",timeout:5000}));
+ await context.setOffline(false);
+ await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
+ assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
+ await context.close();
+ console.log("PASS Chromium PWA: worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
+}finally{
+ if(browser)await browser.close();
+ if(server.exitCode===null){server.kill();await once(server,"exit");}
+}
