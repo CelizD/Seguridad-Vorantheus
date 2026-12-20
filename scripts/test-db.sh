@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${DATABASE_URL:?Set DATABASE_URL to an EMPTY disposable PostgreSQL database}"
+# Guard against mistakenly targeting an existing or production database.
+[[ "${ALLOW_DISPOSABLE_DB_TEST:-}" == "1" ]] || { echo "Set ALLOW_DISPOSABLE_DB_TEST=1 only for an empty disposable database." >&2; exit 1; }
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/bootstrap.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200001_core_multi_tenant.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/isolation.sql
