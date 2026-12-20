@@ -3,7 +3,7 @@ import {spawn} from "node:child_process";
 import {once} from "node:events";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {renderPatrolLabelSheet,labelCsp} from "../src/patrol-labels.mjs";
+import {renderPatrolLabelSheet,labelCsp,patrolQrPng} from "../src/patrol-labels.mjs";
 const port=3110,origin=`http://127.0.0.1:${port}`;
 const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)],{
  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","ignore","inherit"]
@@ -84,7 +84,7 @@ try{
  await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration("/guard"))?.active),{},{timeout:15000});
  await page.goto(origin+"/guard");assert.match(page.url(),/status=config/);
  const cached=await page.evaluate(async()=>{
-  const cache=await caches.open("sv-guard-shell-v1");
+  const cache=await caches.open("sv-guard-shell-v2");
   return (await cache.keys()).map(req=>new URL(req.url).pathname).sort();
  });
  assert.deepEqual(cached,["/guard-assets/icon-192.png","/guard-assets/icon-512.png","/guard-assets/manifest.webmanifest","/guard-assets/offline.css","/guard-assets/offline.html"].sort());
@@ -104,6 +104,10 @@ try{
  await shiftsOffline.reload();
  assert.deepEqual(await exerciseAttendanceQueue(shiftsOffline,"read"),{count:2,other:1});
  await shiftsOffline.close();
+ const patrolOffline=await context.newPage();
+ await patrolOffline.goto(origin+"/guard/patrols/00000000-0000-4000-8000-000000000001",{waitUntil:"load"});
+ assert.match(await patrolOffline.locator("h1").innerText(),/Conéctate para continuar/);
+ await patrolOffline.close();
  await context.setOffline(false);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
@@ -132,6 +136,26 @@ try{
  const pdf=await printPage.pdf({preferCSSPageSize:true,printBackground:true});
  assert.match(pdf.toString("latin1",0,8),/^%PDF/);
  assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,2,"exactly two A4 sheets");
+ // Run the actual image decoder in Chromium using a generated QR and the packaged jsQR
+ // decoder on a separate, synthetic document. No real camera or protected account is used.
+ const scannerPage=await context.newPage();
+ const scannerUrl=origin+"/__synthetic-patrol-scan-test";
+ await scannerPage.route(scannerUrl,route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><title>Scanner fixture</title>"}));
+ await scannerPage.goto(scannerUrl);
+ await scannerPage.addScriptTag({content:await readFile(new URL("../node_modules/jsqr/dist/jsQR.js",import.meta.url),"utf8")});
+ const scannerSource=await readFile(new URL("../src/patrol-scanner.mjs",import.meta.url),"utf8");
+ const png=await patrolQrPng(uuid(51));
+ const decoded=await scannerPage.evaluate(async({scannerSource,png})=>{
+  const url=URL.createObjectURL(new Blob([scannerSource],{type:"text/javascript"}));
+  try{
+   const {decodePatrolImage}=await import(url);
+   const image=await (await fetch(png)).blob();
+   return {value:await decodePatrolImage(new File([image],"point.png",{type:"image/png"}),window.jsQR),invalid:await decodePatrolImage(new File(["not an image"],"bad.png",{type:"image/png"}),window.jsQR)};
+  }finally{URL.revokeObjectURL(url);}
+ },{scannerSource,png});
+ assert.deepEqual(decoded,{value:"SV-POINT:v1:"+uuid(51),invalid:null});
+ await scannerPage.close();
+ console.log("PASS Chromium patrol scanner: real generated QR decoded locally; invalid image rejected");
  await printPage.close();
  console.log("PASS Chromium QR labels: seven real QR images, CSP print action, maximum-length labels, two-page A4 PDF");
  await context.close();

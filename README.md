@@ -12,7 +12,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F02.03 — Asistencia y turnos.
 - F02.04 — Sincronización operativa y revisión de conflictos.
 - F03.01 — Puntos de control, etiquetas QR e historial de recorridos.
-- Siguiente: F03.02, ejecución de rondines con GPS puntual.
+- F03.02 — Ejecución de rondines con turno activo, QR secuencial, ubicación y progreso.
+- Siguiente: F03.03, evidencias y PDF por rondín (máximo 5 MB).
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -65,3 +66,7 @@ Cola de marcas de asistencia persistente por empresa/usuario, sincronización au
 
 ### F03.01 — Puntos de control, QR y recorridos
 Catálogo por instalación, códigos opacos revocables, etiquetas A4 imprimibles y PNG, rutas ordenadas con frecuencia e historial de versiones. [Guía y alcance](docs/F03/01-puntos-qr-recorridos.md). Aplicar migración 008 después de 007.
+
+
+### F03.02 — Ejecución de rondines en línea
+PWA del operador, turno confirmado, escaneo secuencial, GPS puntual con clasificación y revisión, historial de rondines con copia inmutable y recibos idempotentes. [Guía operativa y validación](docs/F03/02-ejecucion-rondines.md). Aplicar migración 009 después de 008. No permite registrar rondines sin conexión hasta F03.04.
