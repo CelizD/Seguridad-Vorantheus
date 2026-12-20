@@ -8,7 +8,7 @@ const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","
  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","ignore","inherit"]
 });
 let browser;
-const modules=await Promise.all(["access","identity","guard-queue"].map(name=>readFile(new URL("../src/"+name+".mjs",import.meta.url),"utf8")));
+const modules=await Promise.all(["access","identity","guard-queue","attendance","attendance-queue"].map(name=>readFile(new URL("../src/"+name+".mjs",import.meta.url),"utf8")));
 // Run the actual queue module (not a mock) against browser IndexedDB. Blob URLs keep
 // this fixture out of the deployed public assets and do not bypass guard authentication.
 async function exerciseQueue(page,phase){
@@ -30,6 +30,31 @@ async function exerciseQueue(page,phase){
      const confirmed=await syncGuardQueue(queue,scope,async p=>({ok:true,receipt:{id:p.id,userId:p.userId,organizationId:p.organizationId,receivedAt:time}}));
      return {count:(await queue.list(scope)).length,other:(await queue.list(other)).length,confirmed:confirmed.confirmed};
    } finally {for(const url of urls)URL.revokeObjectURL(url);}
+ },{modules,phase});
+}
+async function exerciseAttendanceQueue(page,phase){
+ return page.evaluate(async ({modules,phase})=>{
+  const urls=[];
+  const moduleUrl=source=>{const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));urls.push(url);return url;};
+  try{
+   const access=moduleUrl(modules[0]),identity=moduleUrl(modules[1].replace("./access.mjs",access)),guard=moduleUrl(modules[2].replace("./identity.mjs",identity)),attendance=moduleUrl(modules[3]);
+   const {makeScope}=await import(guard);
+   const {createAttendanceQueue,syncAttendanceQueue}=await import(moduleUrl(modules[4].replace("./identity.mjs",identity).replace("./guard-queue.mjs",guard).replace("./attendance.mjs",attendance)));
+   const q=createAttendanceQueue(indexedDB,"sv-attendance-browser-test");
+   const scope=makeScope("00000000-0000-4000-8000-000000000021","00000000-0000-4000-8000-000000000022"),other=makeScope(scope.userId,"00000000-0000-4000-8000-000000000023"),shiftId="00000000-0000-4000-8000-000000000024",capturedAt="2026-12-20T22:00:00.000Z";
+   const counts=async()=>({count:(await q.list(scope)).length,other:(await q.list(other)).length});
+   if(phase==="write"){
+    await q.enqueue(scope,{shiftId,kind:"in",capturedAt});
+    await q.enqueue(scope,{shiftId,kind:"out",capturedAt});
+    await q.enqueue(other,{shiftId,kind:"in",capturedAt});
+    const result=await syncAttendanceQueue(q,scope,async()=>{throw Error("offline");});
+    return {...await counts(),reason:result.reason};
+   }
+   if(phase==="read")return counts();
+   const statuses=[];
+   const result=await syncAttendanceQueue(q,scope,async p=>({ok:true,receipt:{...p,receivedAt:capturedAt,status:p.kind==="in"?"pending_review":"conflict",reason:p.kind==="in"?"offline":"entry_required",eventId:null}}),()=>true,r=>statuses.push(r.status));
+   return {...await counts(),acknowledged:result.acknowledged,statuses};
+  }finally{for(const url of urls)URL.revokeObjectURL(url);}
  },{modules,phase});
 }
 try{
@@ -74,12 +99,16 @@ try{
  const shiftsOffline=await context.newPage();
  await shiftsOffline.goto(origin+"/guard/shifts?from=2026-12-20&to=2026-12-21",{waitUntil:"load"});
  assert.match(await shiftsOffline.locator("h1").innerText(),/Conéctate para continuar/);
+ assert.deepEqual(await exerciseAttendanceQueue(shiftsOffline,"write"),{count:2,other:1,reason:"network"});
+ await shiftsOffline.reload();
+ assert.deepEqual(await exerciseAttendanceQueue(shiftsOffline,"read"),{count:2,other:1});
  await shiftsOffline.close();
  await context.setOffline(false);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
+ assert.deepEqual(await exerciseAttendanceQueue(offline,"confirm"),{count:0,other:1,acknowledged:2,statuses:["pending_review","conflict"]});
  await context.close();
- console.log("PASS Chromium PWA: one-shot geolocation, attendance offline fallback, worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
+ console.log("PASS Chromium PWA: one-shot geolocation, attendance queue reload/replay/scope, offline fallback, worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
 }finally{
  if(browser)await browser.close();
  if(server.exitCode===null){server.kill();await once(server,"exit");}

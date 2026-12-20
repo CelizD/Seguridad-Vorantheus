@@ -54,3 +54,6 @@ Expedientes operativos, fotografías privadas, asignación a puestos y credencia
 
 ### F02.03 — Asistencia y turnos
 Programación por puesto y zona horaria, marcas de entrada y salida en línea, recibos idempotentes, estados de asistencia, revisión de ubicación puntual y panel por alcance. [Guía y reglas del MVP](docs/F02/03-asistencia-turnos.md). Aplicar migración 006 luego de 005.
+
+### F02.04 — Sincronización operativa
+Cola de marcas de asistencia persistente por empresa/usuario, sincronización automática/manual, recibos exactos, conflictos y revisión de capturas offline. [Reglas y checklist de campo](docs/F02/04-sincronizacion-operativa.md). Aplicar migración 007 luego de 006. Requiere abrir Mis turnos en línea antes de perder conexión; los pendientes sobreviven recargas, pero no se cachea una sesión privada.
