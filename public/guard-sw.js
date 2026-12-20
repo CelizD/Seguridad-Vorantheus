@@ -1,6 +1,6 @@
 // Deliberately cache only public, versioned shell assets. Never cache authenticated pages, API responses or Next RSC/chunks.
 const PREFIX="sv-guard-shell-";
-const CACHE=PREFIX+"v2";
+const CACHE=PREFIX+"v3";
 const OFFLINE="/guard-assets/offline.html";
 const ASSETS=new Set([OFFLINE,"/guard-assets/offline.css","/guard-assets/manifest.webmanifest","/guard-assets/icon-192.png","/guard-assets/icon-512.png"]);
 self.addEventListener("install",event=>{

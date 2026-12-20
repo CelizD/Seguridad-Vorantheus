@@ -15,7 +15,7 @@ export async function evidenceContext(org:string){
 }
 export function evidenceKey(){const key=process.env.PATROL_EVIDENCE_SERVER_KEY;return validEvidenceKey(key)?key:null;}
 export function rpcEvidenceError(error:{code?:string}){
- return evidenceError(error.code==="42501"?403:error.code==="22023"?400:["40001","55000","23505"].includes(error.code??"")?409:503,error.code==="42501"?"scope":error.code==="40001"?"stale":error.code==="55000"?"state":"failed");
+ return evidenceError(error.code==="42501"?403:error.code==="22023"?400:["40001","55000","23505"].includes(error.code??"")?409:503,error.code==="42501"?"scope":error.code==="40001"?"stale":error.code==="55000"?"state":error.code==="23505"?"stale":error.code==="22023"?"invalid":"unavailable");
 }
 export async function readBoundedBytes(request:Request,max:number){
  const len=request.headers.get("content-length");

@@ -14,7 +14,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F03.01 — Puntos de control, etiquetas QR e historial de recorridos.
 - F03.02 — Ejecución de rondines con turno activo, QR secuencial, ubicación y progreso.
 - F03.03 — Evidencias con ocultamiento manual, informe PDF y limpieza transaccional.
-- Siguiente: F03.04, sincronización de rondines y pruebas integrales.
+- F03.04 — Cola local de rondines, fotos protegidas, recuperación y recibos.
+- Siguiente: F04, consignas, bitácora, visitantes e incidentes.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -75,3 +76,6 @@ PWA del operador, turno confirmado, escaneo secuencial, GPS puntual con clasific
 
 ### F03.03 — Evidencias y PDF por rondín
 Fotografía por punto, ocultamiento manual antes de enviar, compresión y PDF privado de máximo 4 MB (por debajo del límite de 5 MB). Una transacción confirma el PDF y elimina las imágenes temporales. [Guía y configuración requerida](docs/F03/03-evidencias-pdf.md). Aplicar migración 010 después de 009 y configurar la clave de evidencia en entorno de pruebas antes de nuevos rondines; no desplegar service_role en la web.
+
+### F03.04 — Sincronización de rondines
+Una ruta iniciada y abierta en línea admite capturas offline; cola IndexedDB, reenvío ordenado con recibos, JPEG ya ocultados y solicitud persistente de PDF. Conflictos se conservan para revisión; no se aceptan nuevas visitas fuera de turno. [Guía de recuperación, límites y pruebas](docs/F03/04-sincronizacion-rondines.md). Aplicar migración 011 después de 010.

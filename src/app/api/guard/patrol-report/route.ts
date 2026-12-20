@@ -15,14 +15,14 @@ export async function POST(request:NextRequest){
  const ctx=await evidenceContext(org);if(!ctx.ok)return evidenceError(ctx.status,ctx.reason);
  const prepare=await ctx.supabase.rpc("prepare_patrol_report",{p_org:org,p_run:run,p_own:own,p_signature:signEvidence(key,["prepare",ctx.actor,org,run,own].join("|"))});
  if(prepare.error)return rpcEvidenceError(prepare.error);
- if(validReportMeta(prepare.data?.report,run))return Response.json({ok:true,report:prepare.data.report},{headers:privateHeaders});
+ if(validReportMeta(prepare.data?.report,run))return Response.json({ok:true,report:{...prepare.data.report,userId:ctx.actor,organizationId:org}},{headers:privateHeaders});
  if(!prepare.data?.manifest||prepare.data.manifest.run_id!==run||typeof prepare.data.manifest_sha256!=="string"||!sha256Pattern.test(prepare.data.manifest_sha256))return evidenceError(503,"receipt");
  let pdf:Buffer;try{pdf=(await buildPatrolPdf(prepare.data.manifest)).bytes;}catch{return evidenceError(503,"pdf");}
  const manifestSha=prepare.data.manifest_sha256,sha=digestBytes(pdf);
  const commit=await ctx.supabase.rpc("commit_patrol_report",{p_org:org,p_run:run,p_own:own,p_manifest_sha256:manifestSha,p_pdf_b64:pdf.toString("base64"),p_signature:signEvidence(key,["commit",ctx.actor,org,run,own,manifestSha,sha].join("|"))});
  if(commit.error)return rpcEvidenceError(commit.error);
  if(!validReportMeta(commit.data,run))return evidenceError(503,"receipt");
- return Response.json({ok:true,report:commit.data},{headers:privateHeaders});
+ return Response.json({ok:true,report:{...commit.data,userId:ctx.actor,organizationId:org}},{headers:privateHeaders});
 }
 export async function GET(request:NextRequest){
  const p=request.nextUrl.searchParams,org=p.get("org")??"",run=p.get("run")??"",own=p.get("own");
