@@ -1,0 +1,113 @@
+"use client";
+import {useCallback,useEffect,useMemo,useRef,useState} from "react";
+import {createGuardQueue,makeScope,syncGuardQueue,MAX_PENDING,type GuardQueue,type SyncResult} from "../../guard-queue.mjs";
+import {GUARD_SIGNAL_KEY,publishGuardContext} from "../session-signal";
+
+type InstallEvent=Event&{prompt():Promise<void>;userChoice:Promise<{outcome:string}>};
+const errors:Record<string,string>={
+  session:"La sesión debe verificarse nuevamente. Tus registros siguen guardados en este dispositivo.",
+  scope:"La empresa o los permisos cambiaron. Verifica tu sesión antes de continuar.",
+  conflict:"El servidor rechazó un identificador o fecha. El registro sigue pendiente; revisa el reloj y contacta a soporte.",
+  receipt:"La respuesta del servidor no coincide con el registro. No se eliminó de la cola.",
+  unavailable:"El servidor no está disponible. Se conservarán los pendientes.",
+  network:"No se pudo conectar al servidor. Se conservarán los pendientes.",
+  origin:"La solicitud no pudo verificarse. Vuelve a entrar a la aplicación.",
+  invalid:"El registro requiere revisión. Se mantuvo en la cola.",
+  locked:"Interfaz local bloqueada. Vuelve a verificar tu sesión.",
+};
+export function GuardWorkspace({userId,organizationId,organizationName,roleLabel}:{
+  userId:string;organizationId:string;organizationName:string;roleLabel:string;
+}){
+  const scope=useMemo(()=>makeScope(userId,organizationId),[userId,organizationId]);
+  const queueRef=useRef<GuardQueue|null>(null),busyRef=useRef(false),lockedRef=useRef(false);
+  const [ready,setReady]=useState(false),[locked,setLocked]=useState(false),[online,setOnline]=useState(true);
+  const [pending,setPending]=useState(0),[confirmed,setConfirmed]=useState(0),[busy,setBusy]=useState(false);
+  const [message,setMessage]=useState(""),[offlineReady,setOfflineReady]=useState(false);
+  const [installEvent,setInstallEvent]=useState<InstallEvent|null>(null),[installed,setInstalled]=useState(false);
+  const lock=useCallback(()=>{lockedRef.current=true;setLocked(true);setMessage(errors.locked);},[]);
+  const refresh=useCallback(async()=>{if(queueRef.current&&!lockedRef.current)setPending((await queueRef.current.list(scope)).length);},[scope]);
+  const sync=useCallback(async()=>{
+    const queue=queueRef.current;
+    if(!queue||busyRef.current||lockedRef.current||!navigator.onLine)return;
+    busyRef.current=true;setBusy(true);setMessage("");
+    try{
+      const result=await syncGuardQueue(queue,scope,async payload=>{
+        const response=await fetch("/api/guard/sync",{method:"POST",credentials:"same-origin",cache:"no-store",
+          headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
+        let body:SyncResult;
+        try{body=await response.json();}catch{return {ok:false,reason:"receipt"};}
+        if(!response.ok)return {ok:false,reason:body.ok?"receipt":body.reason};
+        return body;
+      },()=>!lockedRef.current);
+      if(!lockedRef.current){
+        setConfirmed(value=>value+result.confirmed);
+        if(result.reason){
+          if(["session","scope","origin"].includes(result.reason))lock();
+          setMessage(errors[result.reason]??"No se confirmó el registro. Sigue pendiente.");
+        }else if(result.confirmed)setMessage("Comprobaciones confirmadas por el servidor.");
+      }
+      await refresh();
+    }catch{if(!lockedRef.current)setMessage("No se pudo consultar la cola local. No se confirmó ni descartó ningún pendiente.");}
+    finally{busyRef.current=false;setBusy(false);}
+  },[scope,refresh,lock]);
+  useEffect(()=>{
+    let active=true;
+    const onNetwork=()=>{setOnline(navigator.onLine);if(navigator.onLine)void sync();};
+    const onStorage=(event:StorageEvent)=>{if(event.key===GUARD_SIGNAL_KEY&&event.newValue!==scope.key)lock();};
+    let channel:BroadcastChannel|undefined;
+    try{channel=new BroadcastChannel(GUARD_SIGNAL_KEY);channel.onmessage=event=>{if(event.data!==scope.key)lock();};}catch{}
+    window.addEventListener("storage",onStorage);window.addEventListener("online",onNetwork);window.addEventListener("offline",onNetwork);
+    publishGuardContext(scope.key);setOnline(navigator.onLine);
+    try{
+      const queue=createGuardQueue(window.indexedDB);queueRef.current=queue;
+      queue.list(scope).then(rows=>{if(active&&!lockedRef.current){setPending(rows.length);setReady(true);if(navigator.onLine&&rows.length)void sync();}})
+        .catch(()=>{if(active)setMessage("El navegador no permite conservar registros locales.");});
+    }catch{setMessage("El almacenamiento local no está disponible.");}
+    return ()=>{active=false;channel?.close();window.removeEventListener("storage",onStorage);window.removeEventListener("online",onNetwork);window.removeEventListener("offline",onNetwork);};
+  },[scope,lock,sync]);
+  useEffect(()=>{
+    let active=true;
+    if(window.matchMedia("(display-mode: standalone)").matches)setInstalled(true);
+    const capture=(event:Event)=>{event.preventDefault();setInstallEvent(event as InstallEvent);};
+    const onInstalled=()=>{setInstalled(true);setInstallEvent(null);};
+    window.addEventListener("beforeinstallprompt",capture);window.addEventListener("appinstalled",onInstalled);
+    if("serviceWorker" in navigator&&window.isSecureContext){
+      navigator.serviceWorker.register("/guard-sw.js",{scope:"/guard"})
+        .then(()=>navigator.serviceWorker.ready).then(()=>{if(active)setOfflineReady(true);})
+        .catch(()=>{if(active)setOfflineReady(false);});
+    }
+    return()=>{active=false;window.removeEventListener("beforeinstallprompt",capture);window.removeEventListener("appinstalled",onInstalled);};
+  },[]);
+  async function addCheck(){
+    const queue=queueRef.current;
+    if(!queue||lockedRef.current||busyRef.current)return;
+    busyRef.current=true;setBusy(true);setMessage("");
+    let saved=false;
+    try{await queue.enqueue(scope);saved=true;await refresh();if(!lockedRef.current)setMessage("Comprobación guardada localmente. Pendiente de confirmar.");}
+    catch{if(!lockedRef.current)setMessage(saved?"Registro guardado; no se pudo actualizar el conteo.":"No se pudo guardar. Revisa el espacio disponible o la cantidad de pendientes.");}
+    finally{busyRef.current=false;setBusy(false);}
+    if(saved&&navigator.onLine&&!lockedRef.current)void sync();
+  }
+  async function install(){
+    if(!installEvent)return;
+    try{await installEvent.prompt();await installEvent.userChoice;}
+    finally{setInstallEvent(null);}
+  }
+  if(locked)return <main className="guard-shell"><header className="guard-header"><span className="brand-mark">V</span><strong>Seguridad Vorantheus</strong></header><section className="guard-main"><div className="card"><h1>Interfaz bloqueada</h1><p className="muted">Los pendientes no se eliminaron. Vuelve a conectar e ingresa a tu empresa para recuperarlos.</p><a className="guard-primary" href="/guard">Verificar sesión</a></div></section></main>;
+  return <main className="guard-shell">
+    <header className="guard-header"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><a className="guard-link" href="/account">Mi cuenta</a></header>
+    <section className="guard-main">
+      <div className="guard-heading"><div><p className="eyebrow">OPERACIÓN</p><h1>{organizationName}</h1><p className="muted">{roleLabel}</p></div><span className={"state-pill "+(online?"positive":"neutral")}>{online?"Red disponible":"Sin conexión"}</span></div>
+      <div className="guard-metrics"><div className="card"><span>Pendientes locales</span><strong>{ready?pending:"—"}</strong></div><div className="card"><span>Confirmadas en esta sesión</span><strong>{confirmed}</strong></div></div>
+      <section className="card guard-actions"><h2>Comprobar sincronización</h2><p className="muted">Guarda una comprobación técnica sin fotos, GPS ni documentos. No cuenta como asistencia ni rondín.</p>
+        <button disabled={!ready||busy||pending>=MAX_PENDING} onClick={()=>void addCheck()}>{busy?"Procesando…":"Guardar comprobación"}</button>
+        <button className="secondary" disabled={!ready||!online||busy||pending===0} onClick={()=>void sync()}>Sincronizar pendientes</button>
+        {message&&<p className="notice" role="status">{message}</p>}
+      </section>
+      <section className="card"><h2>Instalar aplicación</h2><p className="muted">{installed?"La aplicación está en modo instalado.":offlineReady?"Pantalla offline preparada. Puedes instalarla desde tu navegador.":"Preparando la pantalla offline. Se requiere una primera visita con conexión."}</p>
+        {!installed&&(installEvent?<button className="guard-install" onClick={()=>void install()}>Instalar</button>:<p className="hint guard-hint">Android: menú del navegador → Instalar aplicación. iPhone: Compartir → Añadir a pantalla de inicio.</p>)}
+      </section>
+      <section className="card"><h2>Trabajo sin conexión</h2><p className="muted">Si se pierde la red, puedes registrar comprobaciones mientras esta pantalla siga abierta. Al reabrir sin red, verás una pantalla segura; reconecta para verificar sesión y recuperar pendientes.</p><button className="secondary guard-install" onClick={()=>{lock();publishGuardContext(null);}}>Bloquear interfaz local</button></section>
+    </section>
+  </main>;
+}

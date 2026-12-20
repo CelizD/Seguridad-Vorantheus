@@ -7,7 +7,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F01.01 — Núcleo multiempresa: organizaciones, clientes, instalaciones, puestos, roles, RLS y preferencias empresariales.
 - F01.02 — Acceso web, Supabase Auth, correo confirmado, registro autorizado de empresas, invitaciones y selección de empresa.
 - F01.03 — Staff independiente, gestión de empresas y miembros, configuración, estructura y auditoría.
-- Siguiente: F02, PWA instalable, personal, asistencia, turnos y sincronización offline.
+- F02.01 — PWA de guardia/supervisor, pantalla offline segura y cola de comprobaciones técnicas con recibos.
+- Siguiente: F02.02, personal y credenciales digitales.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -29,6 +30,9 @@ npm run test:db:local
 npm run typecheck
 npm run build
 npm run test:web
+# Prueba PWA en Chromium (instalar una vez):
+npx playwright install chromium
+npm run test:pwa
 ```
 
 Integración real con PostgreSQL 16 (**solo en una base vacía y desechable**):
@@ -43,4 +47,4 @@ Requiere `psql` y `DATABASE_URL`. El arnés simula identidad Supabase y jamás d
 
 No subir claves, fotos de operación, información real de guardias o visitantes, archivos .env ni tokens. La clave service_role pertenece exclusivamente al entorno de provisioning autorizado, no a la aplicación web. Las pruebas emplean identidades ficticias. No se ha desplegado un entorno ni conectado un proyecto Supabase real.
 
-[Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md) · [Staff y auditoría](docs/F01/03-staff-auditoria.md)
+[Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md) · [Staff y auditoría](docs/F01/03-staff-auditoria.md) · [PWA y cola offline](docs/F02/01-pwa-offline.md)

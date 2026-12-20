@@ -16,7 +16,8 @@
     "provision": "node --env-file-if-exists=.env.local scripts/provision-organization.mjs",
     "test:db:local": "node scripts/test-db-local.mjs",
     "test:web": "node scripts/smoke-web.mjs",
-    "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs"
+    "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs",
+    "test:pwa": "node scripts/test-pwa-browser.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -31,6 +32,8 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "fake-indexeddb": "6.2.5",
+    "playwright": "1.61.1",
     "typescript": "5.9.3"
   }
 }

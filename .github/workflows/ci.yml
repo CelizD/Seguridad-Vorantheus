@@ -17,6 +17,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run test:web
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:pwa
   postgres:
     runs-on: ubuntu-latest
     services:
