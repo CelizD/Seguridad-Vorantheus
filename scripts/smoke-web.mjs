@@ -22,7 +22,7 @@ try {
   assert.match(body,/disabled/);
   assert.match(page.headers.get("cache-control")??"",/no-store/);
   assert.equal(page.headers.get("referrer-policy"),"no-referrer");
-  for(const route of ["/account","/account/admin","/account/audit","/account/personnel","/account/personnel/card","/account/personnel/verify","/account/shifts","/account/shifts/mine","/account/shifts/locations","/account/shifts/sync","/account/patrols","/account/patrols/history","/account/patrols/verify","/account/patrols/print","/account/patrols/print/sheet","/staff","/guard","/guard/shifts"]){
+  for(const route of ["/account","/account/admin","/account/audit","/account/personnel","/account/personnel/card","/account/personnel/verify","/account/shifts","/account/shifts/mine","/account/shifts/locations","/account/shifts/sync","/account/patrols","/account/patrols/history","/account/patrols/runs","/account/patrols/runs/00000000-0000-4000-8000-000000000001","/account/patrols/verify","/account/patrols/print","/account/patrols/print/sheet","/staff","/guard","/guard/shifts","/guard/patrols","/guard/patrols/00000000-0000-4000-8000-000000000001"]){
     const protectedPage=await fetch(origin+route,{redirect:"manual"});
     assert.equal(protectedPage.status,307,route);
     assert.match(protectedPage.headers.get("location")??"",/status=config/);
@@ -41,6 +41,9 @@ try {
   assert.equal(wrongOrigin.status,403);
   const attendanceWrong=await fetch(origin+"/api/guard/attendance",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});assert.equal(attendanceWrong.status,403);
   const attendanceNoConfig=await fetch(origin+"/api/guard/attendance",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});assert.equal(attendanceNoConfig.status,503);assert.match(attendanceNoConfig.headers.get("cache-control")??"",/no-store/);
+  const patrolWrong=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});assert.equal(patrolWrong.status,403);
+  const patrolWrongType=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"text/plain"},body:"{}"});assert.equal(patrolWrongType.status,403);
+  const patrolNoConfig=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});assert.equal(patrolNoConfig.status,503);assert.match(patrolNoConfig.headers.get("cache-control")??"",/no-store/);
   const noConfig=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});
   assert.equal(noConfig.status,503);assert.match(noConfig.headers.get("cache-control")??"",/no-store/);
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");

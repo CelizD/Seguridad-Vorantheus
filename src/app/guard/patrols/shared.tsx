@@ -1,0 +1,22 @@
+import Link from "next/link";
+import {PATROL_STATES,PATROL_LOCATION,needsPatrolReview,nextPatrolStep} from "../../../patrol-execution.mjs";
+import type {RunSummary,RunDetail,RunStep} from "./types";
+export function patrolTime(value:string|null,zone:string){return value?new Intl.DateTimeFormat("es-MX",{dateStyle:"short",timeStyle:"short",timeZone:zone}).format(new Date(value)):"—";}
+export function Status({run}:{run:RunSummary}){return <span className={"state-pill "+(run.status==="completed"&&!run.unverified_points?"positive":run.status==="in_progress"?"neutral":"warning")}>{PATROL_STATES[run.status]??run.status}{run.status==="completed"&&run.unverified_points>0?" · GPS por revisar":""}</span>;}
+export function Progress({run}:{run:RunSummary}){return <div className="patrol-progress"><div className="split-title"><strong>{run.visited_points} / {run.total_points} puntos</strong><small>{run.unverified_points} sin GPS verificado</small></div><progress aria-label="Puntos registrados" max={run.total_points} value={run.visited_points}/></div>;}
+export function HistoryFilters({range,action}:{range:{from:string;to:string;invalid:boolean};action:string}){return <section className="card section-card"><form className="shift-filters" action={action} method="get"><label>Desde<input type="date" name="from" required defaultValue={range.from}/></label><label>Hasta<input type="date" name="to" required defaultValue={range.to}/></label><button>Consultar</button></form>{range.invalid&&<p className="notice" role="alert">Rango inválido: máximo 31 días de diferencia. Se muestra el periodo inicial.</p>}</section>;}
+export function RunHistory({rows,own}:{rows:RunSummary[];own:boolean}){
+ const base=own?"/guard/patrols/":"/account/patrols/runs/";
+ return <><h2 className="section-heading">Historial de rondines</h2>{!rows.length&&<section className="card"><p>Sin recorridos en el periodo seleccionado.</p></section>}{rows.length>200&&<p className="notice">Más de 200 resultados. Reduce el rango de fechas para consultar todos.</p>}
+ <div className="shift-grid">{rows.slice(0,200).map(run=><section className="card shift-card" key={run.run_id}><div className="split-title"><h2>{run.route_name}</h2><Status run={run}/></div><p className="muted">{run.site_name} · {run.post_name}{!own?" · "+run.guard_name:""}</p><small>{patrolTime(run.started_at,run.time_zone)} · Versión {run.route_version}</small><Progress run={run}/><Link className="nav-link" href={base+run.run_id} prefetch={false}>{own&&run.status==="in_progress"?"Continuar rondín":"Ver detalle"}</Link></section>)}</div></>;
+}
+function Visit({step,zone}:{step:RunStep;zone:string}){
+ if(!step.visit_id||!step.location_status)return <span className="state-pill neutral">Pendiente</span>;
+ return <div className="patrol-visit"><span className={"state-pill "+(needsPatrolReview(step.location_status)?"warning":"positive")}>{PATROL_LOCATION[step.location_status]}</span><small>{patrolTime(step.recorded_at,zone)}{step.accuracy_m!==null?" · Precisión ±"+step.accuracy_m+" m":""}{step.distance_m!==null?" · Distancia "+step.distance_m+" m":""}</small></div>;
+}
+export function RunDetails({run,children}:{run:RunDetail;children?:React.ReactNode}){
+ const next=nextPatrolStep(run.steps);
+ return <><section className="card shift-card"><div className="split-title"><h2>{run.route_name}</h2><Status run={run}/></div><p className="muted">{run.site_name} · {run.post_name} · {run.guard_name} · Versión {run.route_version}</p><div className="shift-schedule"><div><small>Inicio</small><strong>{patrolTime(run.started_at,run.time_zone)}</strong></div><div><small>Fin</small><strong>{patrolTime(run.closed_at,run.time_zone)}</strong></div></div><Progress run={run}/>{run.close_reason&&<p className="notice">{run.close_reason==="shift_closed"?"El turno terminó sin cerrar el rondín como completado.":"El operador concluyó el rondín como incompleto."}</p>}{run.status==="completed"&&run.unverified_points>0&&<p className="notice">Todos los QR se registraron, pero {run.unverified_points} puntos no tienen GPS verificado. Requieren revisión.</p>}</section>
+ {children}
+ <section className="card section-card"><h2>Secuencia de puntos</h2><ol className="patrol-step-list">{run.steps.map(s=><li key={s.position} className={run.status==="in_progress"&&next?.position===s.position?"patrol-next":""}><div><strong>{s.point_code} · {s.name}</strong>{s.instructions&&<p className="muted">{s.instructions}</p>}</div><Visit step={s} zone={run.time_zone}/></li>)}</ol></section></>;
+}

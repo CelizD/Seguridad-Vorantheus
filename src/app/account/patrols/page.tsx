@@ -34,7 +34,7 @@ export default async function PatrolPage({searchParams}:{searchParams:Promise<{s
   points=p.data??[];routes=r.data??[];posts=po.data??[];
  }
  return <AdminShell title="Puntos y recorridos" description={selected.name} email={user.email??""}>
-  <nav className="section-nav">{manager&&<Link className="nav-link" href={"/account/patrols/print"+(site?"?site="+site.id:"")} prefetch={false}>Imprimir etiquetas QR</Link>}<Link className="nav-link" href="/account/patrols/verify" prefetch={false}>Comprobar etiqueta QR</Link>{manager&&<Link className="nav-link" href="/account/admin">Instalaciones y puestos</Link>}</nav>
+  <nav className="section-nav"><Link className="nav-link" href="/account/patrols/runs" prefetch={false}>Historial de rondines</Link>{manager&&<Link className="nav-link" href={"/account/patrols/print"+(site?"?site="+site.id:"")} prefetch={false}>Imprimir etiquetas QR</Link>}<Link className="nav-link" href="/account/patrols/verify" prefetch={false}>Comprobar etiqueta QR</Link>{manager&&<Link className="nav-link" href="/account/admin">Instalaciones y puestos</Link>}</nav>
   {typeof query.status==="string"&&Object.hasOwn(messages,query.status)&&<p role="status" className="notice">{messages[query.status]}</p>}
   {!site?<section className="card"><h2>Sin instalaciones disponibles</h2><p className="muted">Primero crea o solicita la asignación de una instalación.</p></section>:<>
   <section className="card section-card"><form method="get" action="/account/patrols" className="shift-filters"><label>Instalación<select name="site" defaultValue={site.id}>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button>Consultar</button></form></section>

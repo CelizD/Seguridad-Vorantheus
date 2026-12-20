@@ -1,0 +1,12 @@
+import type {GpsSample} from "./attendance.mjs";
+type Base={id:string;userId:string;organizationId:string};
+export type PatrolOperation=Base&({kind:"start";shiftId:string;routeId:string;revisionId:string}|{kind:"visit";runId:string;position:number;qr:string;sample:GpsSample|null}|{kind:"finish";runId:string;complete:boolean});
+export type PatrolReceipt=Base&({kind:"start";runId:string;status:"in_progress"}|{kind:"visit";runId:string;position:number;visitId:string;recordedAt:string;locationStatus:string}|{kind:"finish";runId:string;status:"completed"|"incomplete"});
+export const PATROL_STATES:Readonly<Record<string,string>>;
+export const PATROL_LOCATION:Readonly<Record<string,string>>;
+export function canExecutePatrol(role:unknown):boolean;
+export function validPatrolOperation(value:unknown):value is PatrolOperation;
+export function matchesPatrolReceipt(op:unknown,value:unknown):value is PatrolReceipt;
+export function needsPatrolReview(status:unknown):boolean;
+export function nextPatrolStep<T extends {visit_id:string|null}>(steps:T[]):T|null;
+export function patrolDateRange(query?:{from?:unknown;to?:unknown},now?:Date):{from:string;to:string;invalid:boolean};

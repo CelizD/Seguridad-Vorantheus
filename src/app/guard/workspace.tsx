@@ -99,6 +99,7 @@ export function GuardWorkspace({userId,organizationId,organizationName,roleLabel
     <section className="guard-main">
       <div className="guard-heading"><div><p className="eyebrow">OPERACIÓN</p><h1>{organizationName}</h1><p className="muted">{roleLabel}</p></div><span className={"state-pill "+(online?"positive":"neutral")}>{online?"Red disponible":"Sin conexión"}</span></div>
       <section className="card"><h2>Turnos y asistencia</h2><p className="muted">Abre Mis turnos con conexión. Si pierdes internet, mantén abierta la pantalla de turnos para capturar marcas pendientes.</p><a className="guard-primary" href="/guard/shifts">Mis turnos</a></section>
+      <section className="card"><h2>Rondines digitales</h2><p className="muted">Escanea las etiquetas QR en el orden del recorrido asignado a tu puesto.</p><a className="guard-primary" href="/guard/patrols">Mis rondines</a></section>
       <div className="guard-metrics"><div className="card"><span>Pendientes locales</span><strong>{ready?pending:"—"}</strong></div><div className="card"><span>Confirmadas en esta sesión</span><strong>{confirmed}</strong></div></div>
       <section className="card guard-actions"><h2>Comprobar sincronización</h2><p className="muted">Guarda una comprobación técnica sin fotos, GPS ni documentos. No cuenta como asistencia ni rondín.</p>
         <button disabled={!ready||busy||pending>=MAX_PENDING} onClick={()=>void addCheck()}>{busy?"Procesando…":"Guardar comprobación"}</button>

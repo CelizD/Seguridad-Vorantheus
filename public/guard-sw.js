@@ -1,6 +1,6 @@
 // Deliberately cache only public, versioned shell assets. Never cache authenticated pages, API responses or Next RSC/chunks.
 const PREFIX="sv-guard-shell-";
-const CACHE=PREFIX+"v1";
+const CACHE=PREFIX+"v2";
 const OFFLINE="/guard-assets/offline.html";
 const ASSETS=new Set([OFFLINE,"/guard-assets/offline.css","/guard-assets/manifest.webmanifest","/guard-assets/icon-192.png","/guard-assets/icon-512.png"]);
 self.addEventListener("install",event=>{
@@ -23,7 +23,8 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
-  if(request.mode==="navigate"&&(["/guard","/guard/","/guard/shifts","/guard/shifts/"].includes(url.pathname))){
+  const guardPage=["/guard","/guard/","/guard/shifts","/guard/shifts/","/guard/patrols","/guard/patrols/"].includes(url.pathname)||/^\/guard\/patrols\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/?$/i.test(url.pathname);
+  if(request.mode==="navigate"&&guardPage){
     // HTTP errors and redirects are NOT offline: respect the server's authorization decision.
     event.respondWith(fetch(request,{cache:"no-store"}).catch(async()=>{
       const cached=await (await caches.open(CACHE)).match(OFFLINE);

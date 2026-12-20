@@ -46,7 +46,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         {selected&&canVerifyPersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel/verify" prefetch={false}>Verificar credencial</Link>}
         {selected&&canSuperviseShifts(selected.role)&&<Link className="nav-link" href="/account/shifts" prefetch={false}>Turnos y asistencia</Link>}
         {selected&&canMarkAttendance(selected.role)&&<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}
-        {selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols" prefetch={false}>Puntos y recorridos QR</Link>}
+        {selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols" prefetch={false}>Puntos y recorridos QR</Link>}{selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols/runs" prefetch={false}>Historial de rondines</Link>}{selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard/patrols" prefetch={false}>Mis rondines</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
         {selected&&canAuditCompany(selected.role)&&<Link className="nav-link" href="/account/audit">Auditoría empresarial</Link>}
