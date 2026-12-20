@@ -6,3 +6,5 @@ set -euo pipefail
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/bootstrap.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200001_core_multi_tenant.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/isolation.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200002_identity_invitations.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/identity.sql

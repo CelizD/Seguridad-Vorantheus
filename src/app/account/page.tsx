@@ -1,0 +1,47 @@
+import { redirect } from "next/navigation";
+import { authConfig } from "../../lib/config";
+import { loadContext } from "../../lib/context";
+import { roleLabels, inviteLabels } from "../../lib/labels";
+import { acceptInvitation, chooseOrganization, logout, revokeInvitation } from "../actions";
+import { InviteForm } from "./invite-form";
+export const dynamic = "force-dynamic";
+const messages: Record<string,string> = {
+  selection: "Empresa no disponible. Selecciona una empresa a la que pertenezcas.",
+  invite: "No se pudo canjear el código. Confirma que corresponde a tu correo verificado y sigue vigente.",
+  accepted: "Invitación aceptada. Ya puedes acceder a la empresa.",
+  revoked: "Invitación revocada.",
+  revoke: "No se pudo revocar la invitación.",
+};
+type Invitation = { invitation_id: string; email: string; role: string; status: string; expires_at: string };
+export default async function AccountPage({searchParams}: {searchParams: Promise<{status?: string}>}) {
+  if (!authConfig()) redirect("/?status=config");
+  const { supabase, user, memberships, selected } = await loadContext();
+  const { status } = await searchParams;
+  const message = typeof status === "string" && Object.hasOwn(messages,status) ? messages[status] : null;
+  let invitations: Invitation[] = [];
+  let invitationsError = false;
+  if (selected?.role === "owner") {
+    const { data, error } = await supabase.rpc("list_organization_invitations", { p_org: selected.id });
+    invitationsError = Boolean(error);
+    invitations = data ?? [];
+  }
+  return <main className="account-shell">
+    <header className="topbar"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><div className="account-user"><span>{user.email}</span><form action={logout}><button className="secondary">Cerrar sesión</button></form></div></header>
+    <div className="account-content">
+      <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
+      {message && <div className="notice" role="status">{message}</div>}
+      <div className="account-grid">
+        <section className="card"><h2>Mis empresas</h2>
+        {memberships.length ? <div className="org-list">{memberships.map(org => <form key={org.id} action={chooseOrganization}><input type="hidden" name="organization" value={org.id}/><button className={"org-button"+(org.id === selected?.id ? " selected":"")}><span><strong>{org.name}</strong><small>{roleLabels[org.role] ?? org.role}</small></span><span>{org.id === selected?.id ? "Activa" : "Entrar"}</span></button></form>)}</div> : <p className="muted">Tu cuenta todavía no pertenece a una empresa. Solicita una invitación o el alta aprobada por Vorantheus.</p>}
+        </section>
+        <section className="card"><h2>Aceptar invitación</h2><p className="muted">Introduce el código que te compartió el propietario.</p><form action={acceptInvitation} className="form"><label>Código de invitación<input name="code" required minLength={64} maxLength={64} pattern="[a-fA-F0-9]{64}" autoComplete="off" spellCheck={false}/></label><button>Aceptar invitación</button></form></section>
+      </div>
+      {selected?.role === "owner" && <div className="account-grid">
+        <section className="card"><h2>Invitar a un colaborador</h2><InviteForm key={selected.id} organizationId={selected.id}/></section>
+        <section className="card"><h2>Invitaciones recientes</h2>
+          {invitationsError ? <p role="alert">No se pudieron cargar las invitaciones.</p> : !invitations.length ? <p className="muted">Todavía no hay invitaciones.</p> : <ul className="inv-list">{invitations.map(i => <li key={i.invitation_id}><div><strong>{i.email}</strong><small>{roleLabels[i.role]} · {inviteLabels[i.status]}</small></div>{i.status === "pending" && <form action={revokeInvitation}><input type="hidden" name="organization" value={selected.id}/><input type="hidden" name="invitation" value={i.invitation_id}/><button className="secondary">Revocar</button></form>}</li>)}</ul>}
+        </section>
+      </div>}
+    </div>
+  </main>;
+}
