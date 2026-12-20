@@ -17,13 +17,15 @@
     "test:db:local": "node scripts/test-db-local.mjs",
     "test:web": "node scripts/smoke-web.mjs",
     "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs",
-    "test:pwa": "node scripts/test-pwa-browser.mjs"
+    "test:pwa": "node scripts/test-pwa-browser.mjs",
+    "configure:evidence": "node --env-file-if-exists=.env.local scripts/configure-patrol-evidence.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
     "jsqr": "1.4.0",
     "next": "16.5.3",
+    "pdf-lib": "1.17.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",

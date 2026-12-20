@@ -44,6 +44,11 @@ try {
   const patrolWrong=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});assert.equal(patrolWrong.status,403);
   const patrolWrongType=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"text/plain"},body:"{}"});assert.equal(patrolWrongType.status,403);
   const patrolNoConfig=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});assert.equal(patrolNoConfig.status,503);assert.match(patrolNoConfig.headers.get("cache-control")??"",/no-store/);
+  for(const [route,contentType] of [["/api/guard/patrol-evidence","image/jpeg"],["/api/guard/patrol-report","application/json"]]){
+    const wrong=await fetch(origin+route,{method:"POST",headers:{origin:"https://untrusted.example","content-type":contentType},body:"{}"});assert.equal(wrong.status,403);
+    const missing=await fetch(origin+route,{method:"POST",headers:{origin,"content-type":contentType},body:"{}"});assert.equal(missing.status,503);assert.match(missing.headers.get("cache-control")??"",/no-store/);
+  }
+  const noReport=await fetch(origin+"/api/guard/patrol-report?org=00000000-0000-4000-8000-000000000001&run=00000000-0000-4000-8000-000000000002&own=true");assert.equal(noReport.status,503);
   const noConfig=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});
   assert.equal(noConfig.status,503);assert.match(noConfig.headers.get("cache-control")??"",/no-store/);
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");
