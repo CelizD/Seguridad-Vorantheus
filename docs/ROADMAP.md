@@ -1,0 +1,39 @@
+# Plan de desarrollo
+
+## MVP: 16 módulos
+
+01 Gestión multiempresa; 02 Personal y credenciales; 03 Asistencia y turnos; 06 Rondines digitales; 07 Bitácora y consignas; 08 Entrega y recepción; 11 Visitantes (captura manual); 16 Centro de monitoreo (última ubicación); 17 Incidentes; 21 Evidencias y privacidad (ocultamiento manual); 22 PDF de rondín y maestro; 25 PWA y modo sin conexión; 26 Portal cliente (consulta); 30 Staff y auditoría inicial; 31 Configuración empresarial (roles fijos); 32 Generador QR.
+
+### Entregas del MVP
+
+| Incremento | Alcance |
+| --- | --- |
+| F01.01 | Base multiempresa, sitios, puestos, membresías y permisos RLS |
+| F01.02 | Autenticación, onboarding autorizado, invitaciones y selección de empresa |
+| F01.03 | Panel Staff, auditoría, configuración empresarial y administración |
+| F02 | PWA instalable, personal, asistencia, turnos y cola offline |
+| F03 | Puntos QR, impresión, rondines, fotos, GPS y PDF por recorrido (≤ 5 MB) |
+| F04 | Consignas, bitácora, visitantes e incidentes |
+| F05 | Entrega/recepción, fotos de ambos guardias, firmas y PDF maestro |
+| F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
+
+## Fase 2 (11 módulos)
+
+04 Cobertura; 05 Equipo y activos; 09 Supervisiones; 10 Formularios configurables; 12 Prerregistro; 13 Vehículos; 18 Pánico (tras validación); 20 Comunicación; 23 Automatización; 24 Integraciones/QSS; 27 Indicadores. Ampliar también los módulos del MVP: OCR de INE, detección de placas, geocercas y roles personalizados cuando corresponda.
+
+## Fase 3 (5 módulos)
+
+14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
+
+## Criterios de piloto
+
+- 90 % o más de rondines con todos los puntos.
+- 100 % de registros recuperados al sincronizar; investigar cualquier pérdida.
+- 95 % o más de turnos con PDF maestro generado.
+- PDF individual de rondín de máximo 5 MB.
+- Al menos una consulta semanal del portal por parte del cliente.
+- 80 % de guardias usan la PWA sin ayuda tras dos semanas.
+
+Precio de lanzamiento propuesto: $1,490 MXN mensuales por empresa, hasta 20 guardias; $65 MXN por guardia adicional. Validar costos y margen con el piloto.
+
+No se promete GPS continuo en segundo plano ni disponibilidad de pánico en el MVP. No usar datos reales hasta validar privacidad, seguridad y autorización del piloto. QSS se integrará opcionalmente, como producto independiente.
