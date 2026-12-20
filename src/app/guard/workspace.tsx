@@ -95,7 +95,7 @@ export function GuardWorkspace({userId,organizationId,organizationName,roleLabel
   }
   if(locked)return <main className="guard-shell"><header className="guard-header"><span className="brand-mark">V</span><strong>Seguridad Vorantheus</strong></header><section className="guard-main"><div className="card"><h1>Interfaz bloqueada</h1><p className="muted">Los pendientes no se eliminaron. Vuelve a conectar e ingresa a tu empresa para recuperarlos.</p><a className="guard-primary" href="/guard">Verificar sesión</a></div></section></main>;
   return <main className="guard-shell">
-    <header className="guard-header"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><a className="guard-link" href="/account">Mi cuenta</a></header>
+    <header className="guard-header"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><div><a className="guard-link" href="/account/personnel/card">Credencial</a> · <a className="guard-link" href="/account">Cuenta</a></div></header>
     <section className="guard-main">
       <div className="guard-heading"><div><p className="eyebrow">OPERACIÓN</p><h1>{organizationName}</h1><p className="muted">{roleLabel}</p></div><span className={"state-pill "+(online?"positive":"neutral")}>{online?"Red disponible":"Sin conexión"}</span></div>
       <div className="guard-metrics"><div className="card"><span>Pendientes locales</span><strong>{ready?pending:"—"}</strong></div><div className="card"><span>Confirmadas en esta sesión</span><strong>{confirmed}</strong></div></div>

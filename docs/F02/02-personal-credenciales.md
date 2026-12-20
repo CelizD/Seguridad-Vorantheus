@@ -1,0 +1,20 @@
+# F02.02 — Personal y credenciales digitales
+
+## Alcance
+- Propietarios y administradores gestionan expedientes de guardias, supervisores y monitoristas en la empresa seleccionada. El número de empleado (1–32 caracteres alfanuméricos y guiones, mayúsculas) es único por empresa. Nombre de hasta 120 caracteres.
+- Las cuentas se invitan desde F01.02. El propietario controla roles y suspensiones en Configuración empresarial (F01.03); no hay un segundo estado de empleado que pueda divergir de la membresía.
+- Las asignaciones a puestos requieren primero una asignación a la instalación, gestionada en F01.03. Al quitar una instalación, las asignaciones de sus puestos desaparecen. Al cambiar a un rol no operativo también se eliminan los puestos. Las asignaciones persistidas de una persona suspendida no autorizan acceso.
+- Credenciales digitales identificativas, con QR PNG y código opaco, visibles en Mi credencial desde la cuenta/PWA. Vigencia configurable de 1–365 días, por defecto 365 días. Emitir otra credencial revoca la anterior; una suspensión o cambio de rol revoca automáticamente; reactivar no restaura la credencial anterior.
+- Verificación en línea autenticada: dueño/admin de la empresa; supervisor solamente de personas con instalación compartida. Captura de foto QR con cámara compatible o archivo (decodificación local) y entrada manual. No es un token de sesión, identificación oficial, prueba biométrica, ni prueba de presencia. Un QR puede ser copiado; no usarlo como único factor para autorizar entrada o marcar asistencia. No se almacena la fotografía del código.
+- Foto de perfil opcional, JPEG o PNG de hasta 512 KiB. El flujo web decodifica, corrige orientación, redimensiona hasta 512 px, recodifica JPEG y descarta metadata. Storage privado con límite de fichero y MIME JPEG; la política Storage verifica tenant, titular, ruta inmutable y permisos, no el contenido del fichero. Solo propietario/admin y titular operativo con membresía activa pueden acceder a su foto. El endpoint no establece URLs públicas ni caché. No hay reconocimiento facial ni credenciales con datos de INE.
+- Auditoría de altas/cambios de expedientes, asignaciones y credenciales; sin nombres, números de empleado, rutas de fotos ni códigos QR. Auditoría de membresías ya existente.
+
+## Migración y verificación
+Aplicar `202612200005_personnel_credentials.sql` después de F02.01 en un proyecto Supabase de sandbox. Crea bucket privado `personnel-photos` con políticas de Storage para objetos y RPC con permisos explícitos. No aplicar el shim SQL de tests a Supabase. No requiere service-role en el frontend. Si la instalación ya tiene un bucket con el mismo ID, resolver el conflicto antes de migrar. No modificar producción sin validar el piloto.
+
+`npm test` incluye round-trip QR PNG → lector y normalización de fotografía. `npm run test:db:local` prueba PostgreSQL embebido y metadata simulada de Storage; CI ejecuta SQL sobre PostgreSQL 16. `npm run test:web` comprueba protección de rutas y API sin configuración; `npm run test:pwa` valida regresiones de PWA y cola diagnóstica.
+
+## Validación pendiente de entorno real
+Configurar Supabase Auth + Storage, probar dos empresas con datos totalmente ficticios, imágenes válidas y malformadas, permisos de usuario/roles, sustitución y eliminación de fotos; confirmar comportamiento del servicio real de Storage y sus URLs, políticas de retención, cambios concurrentes y recuperación. El cambio de referencia de foto es compare-and-swap; subida y limpieza física son operaciones separadas de Storage (si falla limpieza, se avisa al usuario y se debe reconciliar por administrador). Antes del piloto, validar reglas de privacidad, eliminación/retención de objetos huérfanos, cámara iOS/Android, resolución y luz del QR. Fotos y credenciales requieren internet: no forman parte de la cola offline. No se ha desplegado ni aplicado a producción.
+
+Siguiente: F02.03 — asistencia y gestión de turnos, con eventos de entrada/salida y validación operativa separados de la credencial de identificación.
