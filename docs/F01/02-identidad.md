@@ -39,3 +39,5 @@ La aprobación y el UUID del usuario deben haber sido verificados por Vorantheus
 Pruebas de integración: aprobación exclusiva del servidor e idempotencia, correo confirmado, invitaciones de guardia y admin, aislamiento y revocación, expiración, uso único, bloqueo de roles propietarios y accesos a hashes, ningún acceso de usuarios anónimos ni sin verificación. El arnés SQL emula auth.uid(), no es una prueba de Supabase Auth real.
 
 Antes de integrar a un entorno piloto: comprobar los correos de confirmación, inicio y cierre de sesión, renovación de tokens con el proyecto de prueba, dos usuarios en dos empresas, canje de códigos y cambio de empresa en varias pestañas. No hay envío automático de invitaciones en esta entrega: se comparten códigos de manera manual.
+
+> En F01.03 el onboarding de empresas puede realizarse desde Staff sin clave de servicio en la aplicación web. Véase [Staff y auditoría](03-staff-auditoria.md).

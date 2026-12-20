@@ -22,13 +22,16 @@ try {
   assert.match(body,/disabled/);
   assert.match(page.headers.get("cache-control")??"",/no-store/);
   assert.equal(page.headers.get("referrer-policy"),"no-referrer");
-  const account=await fetch(origin+"/account",{redirect:"manual"});
-  assert.equal(account.status,307);
-  assert.match(account.headers.get("location")??"",/status=config/);
+  for(const route of ["/account","/account/admin","/account/audit","/staff"]){
+    const protectedPage=await fetch(origin+route,{redirect:"manual"});
+    assert.equal(protectedPage.status,307,route);
+    assert.match(protectedPage.headers.get("location")??"",/status=config/);
+    assert.match(protectedPage.headers.get("cache-control")??"",/no-store/);
+  }
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");
   assert.equal(confirm.status,200);
   assert.match(await confirm.text(),/Confirmar mi correo/);
-  console.log("PASS web smoke: login, protected account, confirmation and privacy headers");
+  console.log("PASS web smoke: login, protected account/admin/audit/staff, confirmation and privacy headers");
 } finally {
   if(server.exitCode===null){server.kill();await once(server,"exit");}
 }

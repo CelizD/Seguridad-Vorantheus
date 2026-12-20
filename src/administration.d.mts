@@ -1,0 +1,12 @@
+export const STAFF_ROLES: readonly string[];
+export const ACCOUNT_STATUSES: readonly string[];
+export const PLAN_CODES: readonly string[];
+export function isStaffRole(role:unknown): role is string;
+export function canManageCompanies(role:unknown): boolean;
+export function canManageStaff(role:unknown): boolean;
+export function canAdministerCompany(role:unknown): boolean;
+export function canAuditCompany(role:unknown): boolean;
+export function isStatus(value:unknown): value is string;
+export function isPlan(value:unknown): value is string;
+export function isEntityName(value:unknown): value is string;
+export function isAssignableRole(role:unknown): boolean;

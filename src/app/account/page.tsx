@@ -1,4 +1,7 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { staffRole } from "../../lib/staff";
+import { canAdministerCompany,canAuditCompany } from "../../administration.mjs";
 import { authConfig } from "../../lib/config";
 import { loadContext } from "../../lib/context";
 import { roleLabels, inviteLabels } from "../../lib/labels";
@@ -6,6 +9,7 @@ import { acceptInvitation, chooseOrganization, logout, revokeInvitation } from "
 import { InviteForm } from "./invite-form";
 export const dynamic = "force-dynamic";
 const messages: Record<string,string> = {
+  forbidden: "No tienes acceso a ese panel.",
   selection: "Empresa no disponible. Selecciona una empresa a la que pertenezcas.",
   invite: "No se pudo canjear el código. Confirma que corresponde a tu correo verificado y sigue vigente.",
   accepted: "Invitación aceptada. Ya puedes acceder a la empresa.",
@@ -16,6 +20,7 @@ type Invitation = { invitation_id: string; email: string; role: string; status: 
 export default async function AccountPage({searchParams}: {searchParams: Promise<{status?: string}>}) {
   if (!authConfig()) redirect("/?status=config");
   const { supabase, user, memberships, selected } = await loadContext();
+  const platformRole = await staffRole(supabase);
   const { status } = await searchParams;
   const message = typeof status === "string" && Object.hasOwn(messages,status) ? messages[status] : null;
   let invitations: Invitation[] = [];
@@ -29,6 +34,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     <header className="topbar"><div className="brand"><span className="brand-mark">V</span><span>Seguridad Vorantheus</span></div><div className="account-user"><span>{user.email}</span><form action={logout}><button className="secondary">Cerrar sesión</button></form></div></header>
     <div className="account-content">
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
+      <nav className="section-nav" aria-label="Paneles disponibles">
+        {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
+        {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
+        {selected&&canAuditCompany(selected.role)&&<Link className="nav-link" href="/account/audit">Auditoría empresarial</Link>}
+      </nav>
       {message && <div className="notice" role="status">{message}</div>}
       <div className="account-grid">
         <section className="card"><h2>Mis empresas</h2>

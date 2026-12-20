@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "provision": "node --env-file-if-exists=.env.local scripts/provision-organization.mjs",
     "test:db:local": "node scripts/test-db-local.mjs",
-    "test:web": "node scripts/smoke-web.mjs"
+    "test:web": "node scripts/smoke-web.mjs",
+    "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

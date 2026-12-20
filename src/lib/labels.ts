@@ -3,3 +3,7 @@ export const roleLabels: Record<string, string> = {
   auditor: "Auditor", supervisor: "Supervisor", monitor: "Monitorista", guard: "Operador / guardia", hr: "Recursos Humanos",
 };
 export const inviteLabels: Record<string,string> = { pending:"Pendiente", accepted:"Aceptada", revoked:"Revocada", expired:"Vencida" };
+export const staffLabels: Record<string,string> = { superadmin:"Superadministrador",platform_admin:"Administrador de plataforma",support:"Soporte" };
+export const statusLabels: Record<string,string> = { active:"Activo",suspended:"Suspendido" };
+export const planLabels: Record<string,string> = { pilot:"Piloto",standard:"Estándar" };
+export const moduleLabels: Record<string,string> = { visitors:"Control de visitantes",monitoring:"Centro de monitoreo",client_portal:"Portal del cliente" };

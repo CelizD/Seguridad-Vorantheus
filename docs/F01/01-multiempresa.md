@@ -34,3 +34,5 @@ La autorización del frontend nunca sustituye RLS. El servidor debe validar las 
 Las pruebas SQL comprueban aislamiento entre dos organizaciones ficticias, alcance por instalación, revocación de membresía, imposibilidad de escalar roles, restricciones de enlaces cruzados y comprobación del rol de servidor para crear empresas. La simulación de auth.uid() no sustituye la prueba con Supabase real y sus JWT.
 
 > F01.02 sustituye la creación directa de membresías por invitaciones y agrega verificación obligatoria de correo en RLS. Consultar [identidad e invitaciones](02-identidad.md).
+
+> F01.03 incorpora el estado activo/suspendido de empresas, actualización de miembros por RPC del propietario y auditoría. Véase [Staff y auditoría](03-staff-auditoria.md).

@@ -8,3 +8,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200001_core
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/isolation.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200002_identity_invitations.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/identity.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200003_staff_audit.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/staff_audit.sql
