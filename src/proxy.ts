@@ -31,4 +31,4 @@ export async function proxy(request: NextRequest) {
   response.headers.set("pragma", "no-cache");
   return response;
 }
-export const config = { matcher: ["/", "/account/:path*", "/auth/:path*"] };
+export const config = { matcher: ["/", "/account/:path*", "/auth/:path*", "/staff/:path*"] };

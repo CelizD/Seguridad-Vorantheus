@@ -6,7 +6,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 
 - F01.01 — Núcleo multiempresa: organizaciones, clientes, instalaciones, puestos, roles, RLS y preferencias empresariales.
 - F01.02 — Acceso web, Supabase Auth, correo confirmado, registro autorizado de empresas, invitaciones y selección de empresa.
-- Siguiente: F01.03, configuración empresarial, Staff y auditoría.
+- F01.03 — Staff independiente, gestión de empresas y miembros, configuración, estructura y auditoría.
+- Siguiente: F02, PWA instalable, personal, asistencia, turnos y sincronización offline.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -42,4 +43,4 @@ Requiere `psql` y `DATABASE_URL`. El arnés simula identidad Supabase y jamás d
 
 No subir claves, fotos de operación, información real de guardias o visitantes, archivos .env ni tokens. La clave service_role pertenece exclusivamente al entorno de provisioning autorizado, no a la aplicación web. Las pruebas emplean identidades ficticias. No se ha desplegado un entorno ni conectado un proyecto Supabase real.
 
-[Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md)
+[Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md) · [Staff y auditoría](docs/F01/03-staff-auditoria.md)
