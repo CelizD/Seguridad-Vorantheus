@@ -1,12 +1,13 @@
 import { SHIFT_STATUS,LOCATION_STATUS,requiresReview,shiftRange,validDateRange } from "../../../attendance.mjs";
 import { cancelShift } from "./actions";
-import { AttendanceButton } from "./attendance-button";
+import { AttendanceControls } from "./attendance-button";
 export type Shift={
  shift_id:string;user_id:string;display_name:string;employee_number:string;site_name:string;post_name:string;
  starts_at:string;ends_at:string;time_zone:string;grace_minutes:number;shift_status:string;
  check_in_at:string|null;check_out_at:string|null;entry_status:string|null;late_minutes:number|null;worked_minutes:number|null;
  location_required:boolean;in_location:string|null;out_location:string|null;in_distance_m:number|null;out_distance_m:number|null;in_accuracy_m:number|null;out_accuracy_m:number|null;
  attendance_available:boolean;can_check_in:boolean;can_check_out:boolean;can_cancel:boolean;
+ in_source:string|null;out_source:string|null;in_received_at:string|null;out_received_at:string|null;
 };
 export type Range={from:string;to:string;invalid:boolean};
 export function resolveRange(query:{from?:string;to?:string}):Range{
@@ -36,12 +37,12 @@ export function ShiftList({rows,org,actor,own,manager,range}:{rows:Shift[];org:s
   <small className="muted">{s.time_zone} · Tolerancia {s.grace_minutes} min</small>
   {!s.attendance_available&&s.shift_status!=="completed"&&s.shift_status!=="cancelled"&&<p className="shift-review">Personal o asignación no vigente. Revisar con administración.</p>}
   <div className="shift-attendance"><div><small>Entrada registrada</small><strong>{formatShiftTime(s.check_in_at,s.time_zone)}</strong>
+  {s.in_source==="offline_reviewed"&&<small className="shift-review">Hora declarada y revisada · recibida {formatShiftTime(s.in_received_at,s.time_zone)}</small>}
   {s.entry_status&&<small>{s.entry_status==="late"?"Retardo: "+s.late_minutes+" min desde inicio":"Dentro de tolerancia"}</small>}
   <LocationLabel state={s.in_location} distance={s.in_distance_m} accuracy={s.in_accuracy_m}/></div>
-  <div><small>Salida registrada</small><strong>{formatShiftTime(s.check_out_at,s.time_zone)}</strong><LocationLabel state={s.out_location} distance={s.out_distance_m} accuracy={s.out_accuracy_m}/></div></div>
+  <div><small>Salida registrada</small><strong>{formatShiftTime(s.check_out_at,s.time_zone)}</strong>{s.out_source==="offline_reviewed"&&<small className="shift-review">Hora declarada y revisada · recibida {formatShiftTime(s.out_received_at,s.time_zone)}</small>}<LocationLabel state={s.out_location} distance={s.out_distance_m} accuracy={s.out_accuracy_m}/></div></div>
   {s.worked_minutes!==null&&<p><strong>{Math.floor(s.worked_minutes/60)} h {s.worked_minutes%60} min</strong> de tiempo transcurrido entre marcas.</p>}
-  {own&&s.can_check_in&&<AttendanceButton organization={org} actor={actor} shift={s.shift_id} kind="in" locationRequired={s.location_required}/>}
-  {own&&s.can_check_out&&<AttendanceButton organization={org} actor={actor} shift={s.shift_id} kind="out" locationRequired={s.location_required}/>}
+  {own&&<AttendanceControls shift={s.shift_id} startsAt={s.starts_at} endsAt={s.ends_at} locationRequired={s.location_required} confirmedIn={Boolean(s.check_in_at)} confirmedOut={Boolean(s.check_out_at)} available={s.attendance_available} cancelled={s.shift_status==="cancelled"}/>}
   {manager&&s.can_cancel&&<form className="inline-form" action={cancelShift}><input type="hidden" name="organization" value={org}/><input type="hidden" name="shift" value={s.shift_id}/><input type="hidden" name="from" value={range.from}/><input type="hidden" name="to" value={range.to}/><button className="secondary">Cancelar turno sin marcas</button></form>}
  </section>)}</div>
  </>;

@@ -5,33 +5,7 @@ import { serverSupabase } from "../../../../lib/supabase";
 import { validCheckPayload,validIsoTime } from "../../../../guard-queue.mjs";
 const headers={"Cache-Control":"private, no-store, max-age=0","Pragma":"no-cache"};
 const reject=(status:number,reason:string)=>NextResponse.json({ok:false,reason},{status,headers});
-async function readSmallJSON(request:NextRequest):Promise<unknown>{
-  const length=request.headers.get("content-length");
-  if(length!==null&&(!/^\d+$/.test(length)||Number(length)>2048))throw new Error("Oversized request");
-  if(!request.body)throw new Error("Missing body");
-  const reader=request.body.getReader();let size=0,text="";
-  const decoder=new TextDecoder("utf-8",{fatal:true});
-  try{
-    for(;;){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;
-      if(size>2048){await reader.cancel();throw new Error("Oversized request");}
-      text+=decoder.decode(value,{stream:true});
-    }
-    return JSON.parse(text+decoder.decode());
-  }finally{reader.releaseLock();}
-}
-function hasTrustedOrigin(request:NextRequest){
-  const raw=request.headers.get("origin");
-  if(!raw)return false;
-  try{
-    const origin=new URL(raw);
-    if(origin.origin!==raw||origin.username||origin.password)return false;
-    const local=["localhost","127.0.0.1","[::1]"].includes(origin.hostname);
-    if(origin.protocol!=="https:"&&!(local&&origin.protocol==="http:"))return false;
-    // Explicit public origin for reverse proxies that rewrite Host; otherwise require the actual Host.
-    const configured=process.env.GUARD_APP_ORIGIN;
-    return configured?origin.origin===configured:origin.host===request.headers.get("host")?.toLowerCase();
-  }catch{return false;}
-}
+import { readSmallJSON,hasTrustedOrigin } from "../../../../lib/guard-request";
 export async function POST(request:NextRequest){
   if(!hasTrustedOrigin(request)||
     request.headers.get("sec-fetch-site")==="cross-site"||

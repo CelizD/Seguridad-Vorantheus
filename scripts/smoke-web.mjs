@@ -22,7 +22,7 @@ try {
   assert.match(body,/disabled/);
   assert.match(page.headers.get("cache-control")??"",/no-store/);
   assert.equal(page.headers.get("referrer-policy"),"no-referrer");
-  for(const route of ["/account","/account/admin","/account/audit","/account/personnel","/account/personnel/card","/account/personnel/verify","/account/shifts","/account/shifts/mine","/account/shifts/locations","/staff","/guard","/guard/shifts"]){
+  for(const route of ["/account","/account/admin","/account/audit","/account/personnel","/account/personnel/card","/account/personnel/verify","/account/shifts","/account/shifts/mine","/account/shifts/locations","/account/shifts/sync","/staff","/guard","/guard/shifts"]){
     const protectedPage=await fetch(origin+route,{redirect:"manual"});
     assert.equal(protectedPage.status,307,route);
     assert.match(protectedPage.headers.get("location")??"",/status=config/);
@@ -39,6 +39,8 @@ try {
   const worker=await fetch(origin+"/guard-sw.js");assert.equal(worker.status,200);assert.match(worker.headers.get("cache-control")??"",/no-store/);
   const wrongOrigin=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});
   assert.equal(wrongOrigin.status,403);
+  const attendanceWrong=await fetch(origin+"/api/guard/attendance",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});assert.equal(attendanceWrong.status,403);
+  const attendanceNoConfig=await fetch(origin+"/api/guard/attendance",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});assert.equal(attendanceNoConfig.status,503);assert.match(attendanceNoConfig.headers.get("cache-control")??"",/no-store/);
   const noConfig=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});
   assert.equal(noConfig.status,503);assert.match(noConfig.headers.get("cache-control")??"",/no-store/);
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");

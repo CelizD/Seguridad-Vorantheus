@@ -29,7 +29,8 @@ export default async function ShiftsPage({searchParams}:{searchParams:Promise<{f
  }
  const status=typeof query.status==="string"&&Object.hasOwn(messages,query.status)?messages[query.status]:null;
  return <AdminShell title="Turnos y asistencia" description={selected.name} email={user.email??""}>
-  <nav className="section-nav">{manager?<><Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y puestos</Link><Link className="nav-link" href="/account/shifts/locations" prefetch={false}>Ubicación de instalaciones</Link></>:<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}</nav>
+  <nav className="section-nav">{manager?<><Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y puestos</Link><Link className="nav-link" href="/account/shifts/locations" prefetch={false}>Ubicación de instalaciones</Link></>:<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}<Link className="nav-link" href="/account/shifts/sync" prefetch={false}>Revisión y conflictos</Link></nav>
+  <p className="muted">Los estados se basan en marcas oficiales; consulta Revisiones y conflictos antes de interpretar un turno sin entrada.</p>
   {status&&<p className="notice" role="status">{status}</p>}
   {manager&&<section className="card section-card"><h2>Programar turno</h2><p className="muted">Elige una asignación vigente. Para un turno nocturno, selecciona la fecha del día siguiente en la salida. Las fechas se interpretan en la zona elegida.</p>
    {!options.length?<p className="notice">Primero crea un expediente y asigna al colaborador a una instalación y un puesto.</p>:<form className="form shift-create" action={scheduleShift}>

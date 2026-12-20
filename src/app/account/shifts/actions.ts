@@ -1,9 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { loadContext } from "../../../lib/context";
 import { isUuid } from "../../../identity.mjs";
-import { canManageShifts,canMarkAttendance,SHIFT_ZONES,validLocalMinute,validGpsSample,validSiteLocation,validDateRange,type GpsSample } from "../../../attendance.mjs";
+import { canManageShifts,SHIFT_ZONES,validLocalMinute,validSiteLocation,validDateRange } from "../../../attendance.mjs";
 const field=(f:FormData,k:string)=>{const v=f.get(k);return typeof v==="string"?v:"";};
 async function manager(f:FormData,path:string){
  const {supabase,selected}=await loadContext();
@@ -36,15 +35,10 @@ export async function saveLocation(form:FormData){
  const {error}=await supabase.rpc("set_attendance_location",{p_org:org,p_site:site,p_lat:remove?null:lat,p_lon:remove?null:lon,p_radius:remove?null:radius});
  finish(path,error?"failed":"saved");
 }
-export type AttendanceResult={ok:true;recordedAt:string;locationStatus:string}|{ok:false;reason:string};
-export async function markAttendance(input:{organization:string;actor:string;shift:string;kind:"in"|"out";requestId:string;sample:GpsSample|null}):Promise<AttendanceResult>{
- if(!input||!isUuid(input.organization)||!isUuid(input.actor)||!isUuid(input.shift)||!isUuid(input.requestId)||!["in","out"].includes(input.kind)||(input.sample!==null&&!validGpsSample(input.sample)))return {ok:false,reason:"invalid"};
- const {supabase,selected,user}=await loadContext();
- if(!selected||selected.id!==input.organization||user.id!==input.actor||!canMarkAttendance(selected.role))return {ok:false,reason:"forbidden"};
- const {data,error}=await supabase.rpc("submit_attendance",{p_org:selected.id,p_shift:input.shift,p_kind:input.kind,p_request:input.requestId,p_lat:input.sample?.latitude??null,p_lon:input.sample?.longitude??null,p_accuracy:input.sample?.accuracy??null});
- const row=data?.[0];
- if(error||!row||typeof row.recorded_at!=="string"||row.kind!==input.kind)return {ok:false,reason:error?.code==="42501"?"forbidden":error?.code==="22023"?"conditions":"failed"};
- revalidatePath("/account/shifts/mine");
- revalidatePath("/guard/shifts");
- return {ok:true,recordedAt:row.recorded_at,locationStatus:row.location_status};
+export async function reviewAttendance(form:FormData){
+ const path="/account/shifts/sync",{supabase,org}=await manager(form,path);
+ const operation=field(form,"operation"),decision=field(form,"decision");
+ if(!isUuid(operation)||!["approve","reject"].includes(decision))finish(path,"invalid");
+ const {data,error}=await supabase.rpc("review_attendance_operation",{p_org:org,p_operation:operation,p_approve:decision==="approve"});
+ finish(path,error?"failed":data==="confirmed"?"confirmed":data==="rejected"?"rejected":data==="conflict"?"conflict":"failed");
 }

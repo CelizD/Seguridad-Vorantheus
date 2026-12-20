@@ -1,0 +1,41 @@
+# F02.04 — Sincronización operativa y conflictos
+
+## Flujo operativo
+1. Iniciar sesión en línea, seleccionar empresa y abrir Mis turnos (PWA /guard/shifts). El monitorista también puede acceder desde la cuenta.
+2. Pulsar Marcar entrada/salida. Antes de transmitir se guarda una operación en IndexedDB, con UUID, organización, usuario, turno, tipo y hora UTC declarada por el dispositivo. No se escriben nombres, fotos, credenciales ni coordenadas GPS en la cola.
+3. Si se pierde internet con la pantalla verificada abierta, pueden registrarse entrada y salida pendientes (la salida puede seguir a una entrada local aún no confirmada). La interfaz usa el reloj del dispositivo para orientar la ventana del turno; no otorga autoridad de servidor. La pantalla abierta tiene un límite local de 24 horas; debe revalidarse en línea.
+4. Al reconectar, la pantalla activa intenta sincronizar automáticamente en orden de inserción, al evento online y cada 30 segundos mientras hay red. También existe un botón manual. La cola conserva los elementos si falla red, sesión, respuesta o validación.
+5. Si se cierra o recarga sin conexión, el worker muestra únicamente la pantalla pública offline, no reabre una sesión ni revela turnos. Los pendientes permanecen en IndexedDB. Al ingresar de nuevo con la misma cuenta/empresa en línea, se reintentan. No se promete Background Sync con el navegador cerrado ni captura nueva tras reapertura sin sesión.
+6. El servidor devuelve recibo duradero, vinculado al UUID, usuario, empresa, turno, tipo y hora declarada. Solo se elimina la operación local si coincide exactamente. Recibida no significa confirmada.
+7. En Revisión y conflictos, dueño/admin revisan hora declarada frente a hora recibida; supervisor ve sus instalaciones sin decidir. El personal ve sus recibos. Una captura offline válida queda pendiente hasta decisión humana.
+
+## Contrato e integridad
+- Endpoint POST /api/guard/attendance: JSON máximo 2 KiB, comprobación de origen, sesión real verificada y empresa seleccionada. RPC revalida rol, membresía, pertenencia al turno y asignación. No existe ruta alternativa de escritura directa mediante el RPC online anterior.
+- Tabla privada attendance_operations: id de recibo, request_id, empresa, usuario, turno, tipo, captura, recepción, estado, motivo, referencia a evento oficial y decisión. RLS habilitado; sin acceso directo desde el cliente. Inserciones/decisiones auditadas sin coordenadas ni contenido del dispositivo.
+- Confirmada en línea: solicitud inmediata con reloj razonable (hasta 60 s anterior o 30 s futuro respecto a recepción); el servidor usa su propia hora para la marca. GPS puntual transitorio si disponible. No se toma la hora del cliente como prueba de que la conexión existía.
+- Recibida pendiente: captura sin red o entrega retrasada, cuya hora declarada cumple ventana y plazo máximo de 168 h (7 días) a recepción y no es futura. Conserva evidencia, no modifica asistencia oficial. Una salida provisional espera que se resuelva la entrada.
+- Conflicto: turno cancelado, hora futura/caducada/fuera de ventana, asignación retirada, marca oficial o evidencia pendiente duplicada, secuencia incompatible u otra condición. El conflicto se registra en el servidor y no bloquea todas las demás operaciones válidas. Error de protocolo (UUID reutilizado con contenido distinto), autorización, red o respuesta inválida detiene la cola FIFO y conserva los pendientes; requiere corregir sesión o soporte si el dato está corrupto. No se elimina evidencia sin recibo.
+- Aprobación: solo dueño/admin; revalida trabajador activo, turno no cancelado, horario y asignación (entrada), secuencia de salida y ausencia de conflicto con otras marcas. No se sobrescribe ni se duplica asistencia oficial. Se registra source=offline_reviewed, hora declarada, fecha de recepción y decisión. Se muestra la procedencia junto al historial. Un conflicto se puede volver a evaluar (p. ej., aprobar entrada antes de salida) o rechazar, sin borrar evidencia. Si ya existe asistencia posterior incompatible, no backdatear arbitrariamente: queda conflicto para proceso de corrección futuro.
+- Rechazada: conserva recibo, sin generar marca oficial. Los retardos/ausencias de F02.03 se derivan de marcas oficiales; las revisiones pendientes no son ausencias definitivas ni decisiones laborales. No hay nómina ni sanciones automatizadas.
+- Colas separadas por usuario y empresa; máximo 250 marcas locales por ámbito, sin descarte al llenarse. Las transacciones de IndexedDB evitan doble tap de la misma marca pendiente; un recibo viejo no puede borrar una captura nueva. La base de datos serializa operaciones por membresía y tiene claves únicas por solicitud y evento/turno/tipo.
+- Cuando se detecta cambio de contexto entre pestañas, cierre de sesión (señal local) o restauración desde historial, se bloquea la pantalla de captura y se conservan los pendientes. Es una protección de interfaz, no cifrado ni sustituto de autorización. Navegadores compartidos, herramientas de desarrollo, borrado de datos, evicción de almacenamiento o pérdida de dispositivo pueden exponer metadatos locales o destruir pendientes; usar dispositivos administrados y políticas de retención. No guardar secretos/tokens de sesión en IndexedDB.
+
+## Privacidad de ubicación
+La muestra GPS exacta solo se usa para intentar el envío inmediato y se mantiene en memoria transitoria, nunca en IndexedDB. Si se pierde/conserva una operación para reenvío, no se reenvía la muestra. Las aprobadas offline se clasifican como ubicación no disponible, o sin regla si no existe referencia. No existe validación GPS offline ni seguimiento continuo. Las marcas en línea siguen el cálculo de distancia/precisión de F02.03. Revisar configuración de logs y privacidad en el entorno de prueba real; el GPS no demuestra presencia ni impide suplantación.
+
+## Validación local y piloto
+- Aplicar migración 007 después de 006 en sandbox; actualiza el historial con procedencia y recepción, añade recibos/decisiones y revoca escritura directa antigua. Las marcas anteriores se migran como online, con recibido=registrado.
+- npm test: contrato, recibos alterados, duplicados, orden FIFO pese al cambio del reloj, rechazo de GPS offline, aislamiento y capacidad sin descarte.
+- npm run test:db:local: PGlite; cinco suites previas de núcleo/identidad/staff/cola/personal, turnos y sincronización (siete en total); CI PostgreSQL 16.
+- npm run test:web: rutas protegidas y rechazo de origen, entorno sin configurar. Chromium: IndexedDB real, capturas sintéticas entrada/salida, recarga sin red, aislamiento entre empresas, entrega simulada con revisión/conflicto, regresión de worker/cache y GPS simulado. No se ha usado un proyecto Supabase real ni se ha desplegado a producción.
+
+### Checklist de campo con datos ficticios (pendiente)
+- [ ] En Android/iOS instalar PWA por HTTPS, crear dos organizaciones y dos usuarios; verificar pantalla y contexto.
+- [ ] Abrir turno autorizado, cortar red, marcar entrada y salida, verificar dos pendientes y reiniciar solo después de haber guardado. Verificar que la primera pantalla offline no revela datos.
+- [ ] Reconectar con cuenta original y comprobar recibos con hora de captura/recepción distintas, reproducir corte justo después del commit del servidor; ninguna duplicación.
+- [ ] Cambiar cuenta/empresa en segunda pestaña y suspender guardia; confirmar bloqueo, aislamiento, pendientes intactos y permisos revalidados al volver.
+- [ ] En admin intentar aprobar salida primero (conflicto), aprobar entrada y luego salida; verificar procedencia, tiempos y auditoría. Probar duplicado, rechazo, turno cancelado, reloj alterado y revisión con marcas posteriores.
+- [ ] GPS físico de envío inmediato, permiso denegado, modo avión, transición red móvil/WiFi, cuota/evicción y dos dispositivos; no tomar datos de visitantes ni empleados reales.
+- [ ] Verificar retención, configuración de logs, autorización y privacidad del piloto; medir recuperación y registrar anomalías antes de desplegar.
+
+Siguiente F03: puntos de control QR e impresión, recorridos, evidencias fotográficas, ubicación por punto y PDF de rondín <= 5 MB. Reutilizar el patrón de recibos y colas, no almacenar imágenes sin la política específica de evidencias.
