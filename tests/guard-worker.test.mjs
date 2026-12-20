@@ -32,8 +32,11 @@ test("guard nav respeta HTTP y solo utiliza fallback si falla la red",async()=>{
  const h=harness();await h.lifecycle("install");
  h.setNetwork(async()=>new Response("Unauthorized",{status:403}));
  assert.equal((await h.request("/guard")).status,403);
+ assert.equal((await h.request("/guard/shifts")).status,403);
  h.setNetwork(async()=>{throw new Error("offline");});
  assert.match(await (await h.request("/guard")).text(),/public:.*offline.html/);
+ assert.match(await (await h.request("/guard/shifts?from=2026-12-20&to=2026-12-21")).text(),/public:.*offline.html/);
+ assert.equal((await h.request("/guard/private")),null);
  assert.match(await (await h.request("/guard-assets/offline.css","cors")).text(),/offline.css/);
  assert.equal((await h.request("/account")),null);assert.equal((await h.request("/staff")),null);
  assert.equal((await h.request("/api/guard/sync","cors","POST")),null);

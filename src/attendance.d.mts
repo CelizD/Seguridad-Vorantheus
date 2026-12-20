@@ -1,0 +1,15 @@
+export const SHIFT_ZONES:readonly string[];
+export const SHIFT_STATUS:Readonly<Record<string,string>>;
+export const LOCATION_STATUS:Readonly<Record<string,string>>;
+export type GpsSample={latitude:number;longitude:number;accuracy:number};
+export function canManageShifts(role:unknown):boolean;
+export function canSuperviseShifts(role:unknown):boolean;
+export function canMarkAttendance(role:unknown):boolean;
+export function requiresReview(status:unknown):boolean;
+export function validDate(value:unknown):value is string;
+export function validLocalMinute(value:unknown):value is string;
+export function validDateRange(from:unknown,to:unknown):boolean;
+export function shiftRange(now?:Date):{from:string;to:string};
+export function validGpsSample(sample:unknown):sample is GpsSample;
+export function validSiteLocation(lat:unknown,lon:unknown,radius:unknown):boolean;
+export function captureAttendanceLocation(geolocation?:Geolocation|null):Promise<GpsSample|null>;
