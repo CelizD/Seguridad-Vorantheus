@@ -8,7 +8,11 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F01.02 — Acceso web, Supabase Auth, correo confirmado, registro autorizado de empresas, invitaciones y selección de empresa.
 - F01.03 — Staff independiente, gestión de empresas y miembros, configuración, estructura y auditoría.
 - F02.01 — PWA de guardia/supervisor, pantalla offline segura y cola de comprobaciones técnicas con recibos.
-- Siguiente: F02.02, personal y credenciales digitales.
+- F02.02 — Personal y credenciales digitales.
+- F02.03 — Asistencia y turnos.
+- F02.04 — Sincronización operativa y revisión de conflictos.
+- F03.01 — Puntos de control, etiquetas QR e historial de recorridos.
+- Siguiente: F03.02, ejecución de rondines con GPS puntual.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -57,3 +61,7 @@ Programación por puesto y zona horaria, marcas de entrada y salida en línea, r
 
 ### F02.04 — Sincronización operativa
 Cola de marcas de asistencia persistente por empresa/usuario, sincronización automática/manual, recibos exactos, conflictos y revisión de capturas offline. [Reglas y checklist de campo](docs/F02/04-sincronizacion-operativa.md). Aplicar migración 007 luego de 006. Requiere abrir Mis turnos en línea antes de perder conexión; los pendientes sobreviven recargas, pero no se cachea una sesión privada.
+
+
+### F03.01 — Puntos de control, QR y recorridos
+Catálogo por instalación, códigos opacos revocables, etiquetas A4 imprimibles y PNG, rutas ordenadas con frecuencia e historial de versiones. [Guía y alcance](docs/F03/01-puntos-qr-recorridos.md). Aplicar migración 008 después de 007.

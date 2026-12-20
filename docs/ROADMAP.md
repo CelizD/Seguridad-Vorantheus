@@ -15,7 +15,10 @@
 | F02.02 | Personal y credenciales digitales |
 | F02.03 | Asistencia y gestión de turnos |
 | F02.04 | Sincronización operativa, conflictos y validación de campo |
-| F03 | Puntos QR, impresión, rondines, fotos, GPS y PDF por recorrido (≤ 5 MB) |
+| F03.01 | Puntos de control, QR revocables, impresión y recorridos versionados |
+| F03.02 | Ejecución de rondines en turno, escaneo ordenado y GPS puntual |
+| F03.03 | Evidencias, ocultamiento manual y PDF por rondín (≤ 5 MB) |
+| F03.04 | Sincronización de rondines y pruebas integrales |
 | F04 | Consignas, bitácora, visitantes e incidentes |
 | F05 | Entrega/recepción, fotos de ambos guardias, firmas y PDF maestro |
 | F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
