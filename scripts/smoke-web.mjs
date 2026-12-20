@@ -22,12 +22,13 @@ try {
   assert.match(body,/disabled/);
   assert.match(page.headers.get("cache-control")??"",/no-store/);
   assert.equal(page.headers.get("referrer-policy"),"no-referrer");
-  for(const route of ["/account","/account/admin","/account/audit","/staff","/guard"]){
+  for(const route of ["/account","/account/admin","/account/audit","/account/personnel","/account/personnel/card","/account/personnel/verify","/staff","/guard"]){
     const protectedPage=await fetch(origin+route,{redirect:"manual"});
     assert.equal(protectedPage.status,307,route);
     assert.match(protectedPage.headers.get("location")??"",/status=config/);
     assert.match(protectedPage.headers.get("cache-control")??"",/no-store/);
   }
+  const photo=await fetch(origin+"/api/personnel/photo");assert.equal(photo.status,503);assert.match(photo.headers.get("cache-control")??"",/no-store/);
   const manifest=await fetch(origin+"/guard-assets/manifest.webmanifest");
   assert.equal(manifest.status,200);
   const info=await manifest.json();

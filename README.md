@@ -48,3 +48,6 @@ Requiere `psql` y `DATABASE_URL`. El arnés simula identidad Supabase y jamás d
 No subir claves, fotos de operación, información real de guardias o visitantes, archivos .env ni tokens. La clave service_role pertenece exclusivamente al entorno de provisioning autorizado, no a la aplicación web. Las pruebas emplean identidades ficticias. No se ha desplegado un entorno ni conectado un proyecto Supabase real.
 
 [Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md) · [Staff y auditoría](docs/F01/03-staff-auditoria.md) · [PWA y cola offline](docs/F02/01-pwa-offline.md)
+
+### F02.02 — Personal y credenciales
+Expedientes operativos, fotografías privadas, asignación a puestos y credenciales QR revocables por empresa. [Guía funcional y validación del sandbox](docs/F02/02-personal-credenciales.md). Aplicar migración 005 después de 004.
