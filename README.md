@@ -15,7 +15,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F03.02 — Ejecución de rondines con turno activo, QR secuencial, ubicación y progreso.
 - F03.03 — Evidencias con ocultamiento manual, informe PDF y limpieza transaccional.
 - F03.04 — Cola local de rondines, fotos protegidas, recuperación y recibos.
-- Siguiente: F04, consignas, bitácora, visitantes e incidentes.
+- F04.01 — Consignas por instalación/puesto, versiones y confirmación de lectura.
+- Siguiente: F04.02, bitácora digital.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -79,3 +80,6 @@ Fotografía por punto, ocultamiento manual antes de enviar, compresión y PDF pr
 
 ### F03.04 — Sincronización de rondines
 Una ruta iniciada y abierta en línea admite capturas offline; cola IndexedDB, reenvío ordenado con recibos, JPEG ya ocultados y solicitud persistente de PDF. Conflictos se conservan para revisión; no se aceptan nuevas visitas fuera de turno. [Guía de recuperación, límites y pruebas](docs/F03/04-sincronizacion-rondines.md). Aplicar migración 011 después de 010.
+
+### F04.01 — Consignas operativas
+Publicación de indicaciones por instalación o puesto, revisiones inmutables y confirmaciones únicas de lectura; consulta de supervisor por asignación y PWA de operador. [Guía y alcance](docs/F04/01-consignas-operativas.md). Aplicar migración 012 después de 011.

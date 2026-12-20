@@ -4,6 +4,7 @@ import { SessionSignal } from "../session-signal";
 import { canUseGuardWorkspace,makeScope } from "../../guard-queue.mjs";
 import { canManagePersonnel,canVerifyPersonnel,isPersonnelRole } from "../../personnel.mjs";
 import { canMarkAttendance,canSuperviseShifts } from "../../attendance.mjs";
+import { canSuperviseInstructions, canReadInstructions } from "../../instructions.mjs";
 import { canViewPatrols } from "../../patrol.mjs";
 import { staffRole } from "../../lib/staff";
 import { canAdministerCompany,canAuditCompany } from "../../administration.mjs";
@@ -47,6 +48,8 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         {selected&&canSuperviseShifts(selected.role)&&<Link className="nav-link" href="/account/shifts" prefetch={false}>Turnos y asistencia</Link>}
         {selected&&canMarkAttendance(selected.role)&&<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}
         {selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols" prefetch={false}>Puntos y recorridos QR</Link>}{selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols/runs" prefetch={false}>Historial de rondines</Link>}{selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard/patrols" prefetch={false}>Mis rondines</Link>}
+        {selected&&canSuperviseInstructions(selected.role)&&<Link className="nav-link" href="/account/instructions" prefetch={false}>Consignas operativas</Link>}
+        {selected&&canReadInstructions(selected.role)&&<Link className="nav-link" href="/guard/instructions" prefetch={false}>Mis consignas</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
         {selected&&canAuditCompany(selected.role)&&<Link className="nav-link" href="/account/audit">Auditoría empresarial</Link>}
