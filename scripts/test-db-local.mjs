@@ -1,0 +1,16 @@
+import { PGlite } from "@electric-sql/pglite";
+import { readFile } from "node:fs/promises";
+const db = new PGlite();
+try {
+  for (const file of [
+    "tests/sql/bootstrap.sql",
+    "supabase/migrations/202612200001_core_multi_tenant.sql",
+    "tests/sql/isolation.sql",
+    "supabase/migrations/202612200002_identity_invitations.sql",
+    "tests/sql/identity.sql",
+  ]) {
+    const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
+    await db.exec(sql);
+    console.log("PASS",file);
+  }
+} finally { await db.close(); }

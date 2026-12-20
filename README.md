@@ -1,37 +1,45 @@
 # Seguridad Vorantheus
 
-SaaS multiempresa para empresas de seguridad privada. El producto contemplará panel administrativo, PWA del guardia y supervisor, portal del cliente y Vorantheus Staff.
+SaaS multiempresa para empresas de seguridad privada, con panel administrativo, PWA del guardia y supervisor, portal del cliente y Vorantheus Staff.
 
-## Estado del proyecto
+## Estado
 
-- F01.01: esquema inicial multiempresa, permisos, asignaciones por instalación y configuración de módulos opcionales.
-- Siguiente: autenticación, onboarding controlado y panel administrativo.
-- El MVP cubre 16 de los 32 módulos del documento maestro. El resto se incorpora por fases.
+- F01.01 — Núcleo multiempresa: organizaciones, clientes, instalaciones, puestos, roles, RLS y preferencias empresariales.
+- F01.02 — Acceso web, Supabase Auth, correo confirmado, registro autorizado de empresas, invitaciones y selección de empresa.
+- Siguiente: F01.03, configuración empresarial, Staff y auditoría.
 
-## Tecnología propuesta
+MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
-Next.js + TypeScript para las interfaces, Supabase Auth y PostgreSQL para identidad y datos, Supabase Storage para los PDF. No hay frontend desplegado todavía.
+## Inicio local (Node.js 22+)
 
-## Pruebas de la base
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
 
-Las migraciones se escriben para Supabase. El arnés de integración usa PostgreSQL 16 con una emulación mínima de la identidad de Supabase, exclusivamente para pruebas.
+La interfaz puede abrirse sin credenciales para verificar el diseño; el registro y el acceso quedan inhabilitados hasta configurar Supabase. Configuración, migraciones, email y alta de una empresa: [F01.02](docs/F01/02-identidad.md).
 
-En una **base de datos vacía y desechable**, con `psql` y `DATABASE_URL` configurados:
+## Validación
+
+```sh
+npm test
+npm run test:db:local
+npm run typecheck
+npm run build
+npm run test:web
+```
+
+Integración real con PostgreSQL 16 (**solo en una base vacía y desechable**):
 
 ```sh
 ALLOW_DISPOSABLE_DB_TEST=1 npm run test:db
 ```
 
-Para verificar el catálogo de roles y módulos:
-
-```sh
-npm test
-```
-
-No requiere instalar dependencias de npm en este incremento. Nunca ejecutar el arnés de prueba en producción.
+Requiere `psql` y `DATABASE_URL`. El arnés simula identidad Supabase y jamás debe ejecutarse en un proyecto real.
 
 ## Seguridad
 
-No subir claves, fotos de operación, información real de guardias o visitantes, archivos .env ni tokens. La clave service_role debe vivir exclusivamente en el servidor. Los scripts de prueba contienen identidades ficticias.
+No subir claves, fotos de operación, información real de guardias o visitantes, archivos .env ni tokens. La clave service_role pertenece exclusivamente al entorno de provisioning autorizado, no a la aplicación web. Las pruebas emplean identidades ficticias. No se ha desplegado un entorno ni conectado un proyecto Supabase real.
 
-Más información: [plan de desarrollo](docs/ROADMAP.md), [modelo de permisos](docs/F01/01-multiempresa.md).
+[Roadmap](docs/ROADMAP.md) · [Modelo multiempresa](docs/F01/01-multiempresa.md)
