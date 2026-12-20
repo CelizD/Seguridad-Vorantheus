@@ -14,3 +14,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200004_guar
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/guard_queue.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200005_personnel_credentials.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/personnel.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200006_shifts_attendance.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/attendance.sql

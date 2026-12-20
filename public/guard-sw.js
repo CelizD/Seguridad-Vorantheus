@@ -23,7 +23,7 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
-  if(request.mode==="navigate"&&(url.pathname==="/guard"||url.pathname==="/guard/")){
+  if(request.mode==="navigate"&&(["/guard","/guard/","/guard/shifts","/guard/shifts/"].includes(url.pathname))){
     // HTTP errors and redirects are NOT offline: respect the server's authorization decision.
     event.respondWith(fetch(request,{cache:"no-store"}).catch(async()=>{
       const cached=await (await caches.open(CACHE)).match(OFFLINE);

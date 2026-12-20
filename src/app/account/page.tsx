@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SessionSignal } from "../session-signal";
 import { canUseGuardWorkspace,makeScope } from "../../guard-queue.mjs";
 import { canManagePersonnel,canVerifyPersonnel,isPersonnelRole } from "../../personnel.mjs";
+import { canMarkAttendance,canSuperviseShifts } from "../../attendance.mjs";
 import { staffRole } from "../../lib/staff";
 import { canAdministerCompany,canAuditCompany } from "../../administration.mjs";
 import { authConfig } from "../../lib/config";
@@ -42,6 +43,8 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         {selected&&canManagePersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y credenciales</Link>}
         {selected&&isPersonnelRole(selected.role)&&<Link className="nav-link" href="/account/personnel/card" prefetch={false}>Mi credencial</Link>}
         {selected&&canVerifyPersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel/verify" prefetch={false}>Verificar credencial</Link>}
+        {selected&&canSuperviseShifts(selected.role)&&<Link className="nav-link" href="/account/shifts" prefetch={false}>Turnos y asistencia</Link>}
+        {selected&&canMarkAttendance(selected.role)&&<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
         {selected&&canAuditCompany(selected.role)&&<Link className="nav-link" href="/account/audit">Auditoría empresarial</Link>}

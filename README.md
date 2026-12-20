@@ -51,3 +51,6 @@ No subir claves, fotos de operación, información real de guardias o visitantes
 
 ### F02.02 — Personal y credenciales
 Expedientes operativos, fotografías privadas, asignación a puestos y credenciales QR revocables por empresa. [Guía funcional y validación del sandbox](docs/F02/02-personal-credenciales.md). Aplicar migración 005 después de 004.
+
+### F02.03 — Asistencia y turnos
+Programación por puesto y zona horaria, marcas de entrada y salida en línea, recibos idempotentes, estados de asistencia, revisión de ubicación puntual y panel por alcance. [Guía y reglas del MVP](docs/F02/03-asistencia-turnos.md). Aplicar migración 006 luego de 005.

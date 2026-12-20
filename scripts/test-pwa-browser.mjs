@@ -41,9 +41,17 @@ try{
  }
  assert.ok(ready,"Next server ready");
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:["--no-sandbox"]});
- const context=await browser.newContext();
+ const context=await browser.newContext({geolocation:{latitude:32.5,longitude:-117,accuracy:12},permissions:["geolocation"]});
  const page=await context.newPage();
  await page.goto(origin);
+ const attendanceSource=await readFile(new URL("../src/attendance.mjs",import.meta.url),"utf8");
+ const sample=await page.evaluate(async source=>{
+   const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+   try{const {captureAttendanceLocation}=await import(url);return await captureAttendanceLocation(navigator.geolocation);}
+   finally{URL.revokeObjectURL(url);}
+ },attendanceSource);
+ assert.deepEqual(sample,{latitude:32.5,longitude:-117,accuracy:12});
+
  // The authenticated guard screen is not available without Supabase; install the actual worker
  // explicitly in this test context, without weakening the production route authorization.
  await page.evaluate(async()=>{await navigator.serviceWorker.register("/guard-sw.js",{scope:"/guard"});});
@@ -63,11 +71,15 @@ try{
  await offline.reload();
  assert.deepEqual(await exerciseQueue(offline,"read"),{count:1,other:1});
  await assert.rejects(offline.goto(origin+"/account",{waitUntil:"domcontentloaded",timeout:5000}));
+ const shiftsOffline=await context.newPage();
+ await shiftsOffline.goto(origin+"/guard/shifts?from=2026-12-20&to=2026-12-21",{waitUntil:"load"});
+ assert.match(await shiftsOffline.locator("h1").innerText(),/Conéctate para continuar/);
+ await shiftsOffline.close();
  await context.setOffline(false);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
  await context.close();
- console.log("PASS Chromium PWA: worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
+ console.log("PASS Chromium PWA: one-shot geolocation, attendance offline fallback, worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
 }finally{
  if(browser)await browser.close();
  if(server.exitCode===null){server.kill();await once(server,"exit");}
