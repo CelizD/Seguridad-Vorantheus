@@ -16,5 +16,5 @@ export async function POST(request:NextRequest){
  const {data,error}=await ctx.supabase.rpc("save_patrol_evidence",{p_org:org,p_run:run,p_position:position,p_request:id,p_jpeg_b64:jpeg.toString("base64"),p_redactions:redactions,p_signature:signature});
  if(error)return rpcEvidenceError(error);
  if(!data||data.run_id!==run||data.position!==position||data.request_id!==id||data.sha256!==sha)return evidenceError(503,"receipt");
- return Response.json({ok:true,receipt:data},{headers:privateHeaders});
+ return Response.json({ok:true,receipt:{...data,userId:ctx.actor,organizationId:org}},{headers:privateHeaders});
 }

@@ -83,6 +83,7 @@ export async function buildPatrolPdf(manifest){
    let yy=textBlock(p,bold,heading,42,top-9,headingSize,506,ink,headingSize+3,Infinity);
    yy=textBlock(p,regular,point.recorded_at?"QR registrado · "+time(point.recorded_at,manifest.time_zone):"QR pendiente",42,yy-2,10,506,ink,14,2);
    yy=textBlock(p,regular,point.recorded_at?(gpsLabels[point.location_status]+(point.accuracy_m!=null?" · Precisión ±"+point.accuracy_m+" m":"")+(point.distance_m!=null?" · Distancia "+point.distance_m+" m":"")):"Sin registro de ubicación",42,yy,10,506,muted,14,2);
+   if(point.capture_source==="deferred")yy=textBlock(p,regular,"Captura diferida · "+time(point.captured_at,manifest.time_zone)+" (hora del dispositivo, por revisar)",42,yy,9,506,muted,12,2);
    if(point.latitude!=null&&point.longitude!=null){
     if(!Number.isFinite(Number(point.latitude))||!Number.isFinite(Number(point.longitude)))throw Error("Invalid coordinates");
     yy=textBlock(p,regular,"Ubicación: "+Number(point.latitude).toFixed(5)+", "+Number(point.longitude).toFixed(5),42,yy,10,506,muted,14);

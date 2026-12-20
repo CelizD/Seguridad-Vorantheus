@@ -24,6 +24,8 @@ try {
     "tests/sql/patrol_execution.sql",
     "supabase/migrations/202612200010_patrol_evidence_reports.sql",
     "tests/sql/patrol_evidence.sql",
+    "supabase/migrations/202612200011_patrol_sync.sql",
+    "tests/sql/patrol_sync.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

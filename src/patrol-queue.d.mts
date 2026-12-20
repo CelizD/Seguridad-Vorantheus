@@ -1,0 +1,15 @@
+import type {makeScope} from "./guard-queue.mjs";
+import type {PatrolOperation} from "./patrol-execution.mjs";
+export type Scope=ReturnType<typeof makeScope>;
+type Base={id:string;userId:string;organizationId:string;runId:string;capturedAt:string};
+export type PatrolItem=Base&({type:"operation";operation:PatrolOperation;offline:boolean}|{type:"photo";position:number;redactions:number;blob:Blob}|{type:"report"});
+export type PatrolRow={scope:string;slot:string;sequence:number;item:PatrolItem};
+export type PatrolQueue={list(s:Scope):Promise<PatrolRow[]>;enqueue(s:Scope,item:PatrolItem):Promise<PatrolRow>;discard(s:Scope,runId:string,expectedSequences:number[]):Promise<number>;acknowledge(s:Scope,row:PatrolRow,receipt:unknown):Promise<boolean>};
+export const MAX_PATROL_PENDING:number,MAX_LOCAL_JPEG:number;
+export function validPatrolItem(v:unknown):v is PatrolItem;
+export function operationItem(op:PatrolOperation,offline?:boolean,capturedAt?:string):PatrolItem;
+export function photoItem(scope:Scope,runId:string,position:number,redactions:number,blob:Blob,id?:string,capturedAt?:string):PatrolItem;
+export function matchesItemReceipt(v:PatrolItem,r:unknown):boolean;
+export function createPatrolQueue(idb:IDBFactory,dbName?:string):PatrolQueue;
+export function syncPatrolQueue(q:PatrolQueue,s:Scope,send:(v:PatrolItem)=>Promise<{ok:boolean;reason?:string;receipt?:unknown}>,shouldContinue?:()=>boolean,onReceipt?:(v:PatrolItem,r:unknown)=>void):Promise<{acknowledged:number;reason:string|null}>;
+export function projectPatrol<T extends {position:number;visit_id:string|null}>(steps:T[],positions:number[],rows:PatrolRow[],runId:string):{next:T|null;missing:T|null;closing:boolean};

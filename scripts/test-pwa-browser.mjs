@@ -9,7 +9,7 @@ const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","
  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","ignore","inherit"]
 });
 let browser;
-const modules=await Promise.all(["access","identity","guard-queue","attendance","attendance-queue"].map(name=>readFile(new URL("../src/"+name+".mjs",import.meta.url),"utf8")));
+const modules=await Promise.all(["access","identity","guard-queue","attendance","attendance-queue","patrol","patrol-execution","patrol-evidence","patrol-queue"].map(name=>readFile(new URL("../src/"+name+".mjs",import.meta.url),"utf8")));
 // Run the actual queue module (not a mock) against browser IndexedDB. Blob URLs keep
 // this fixture out of the deployed public assets and do not bypass guard authentication.
 async function exerciseQueue(page,phase){
@@ -58,6 +58,40 @@ async function exerciseAttendanceQueue(page,phase){
   }finally{for(const url of urls)URL.revokeObjectURL(url);}
  },{modules,phase});
 }
+async function exercisePatrolQueue(page,phase){
+ return page.evaluate(async ({modules,phase})=>{
+  const urls=[];const urlFor=s=>{const u=URL.createObjectURL(new Blob([s],{type:"text/javascript"}));urls.push(u);return u;};
+  const id=n=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0"),time="2026-12-20T22:00:00.000Z";
+  try{
+   const access=urlFor(modules[0]),identity=urlFor(modules[1].replace("./access.mjs",access)),guard=urlFor(modules[2].replace("./identity.mjs",identity)),attendance=urlFor(modules[3]),patrol=urlFor(modules[5].replace("./identity.mjs",identity)),execution=urlFor(modules[6].replace("./identity.mjs",identity).replace("./attendance.mjs",attendance).replace("./guard-queue.mjs",guard).replace("./patrol.mjs",patrol)),evidence=urlFor(modules[7].replace("./identity.mjs",identity));
+   const {makeScope}=await import(guard),{paintMaskedImage}=await import(evidence);
+   const {createPatrolQueue,operationItem,photoItem,syncPatrolQueue}=await import(urlFor(modules[8].replace("./guard-queue.mjs",guard).replace("./patrol-execution.mjs",execution).replace("./identity.mjs",identity).replace("./patrol-evidence.mjs",evidence)));
+   const q=createPatrolQueue(indexedDB,"sv-patrol-browser-test"),scope=makeScope(id(31),id(32)),other=makeScope(id(31),id(33)),runId=id(34),op=(kind,n,extra,s=scope)=>operationItem({kind,id:id(n),userId:s.userId,organizationId:s.organizationId,runId,...extra},true,time);
+   if(phase==="write"){
+    await q.enqueue(scope,op("visit",35,{position:1,qr:"SV-POINT:v1:"+id(39),sample:null}));
+    const source=document.createElement("canvas");source.width=100;source.height=100;const ctx=source.getContext("2d");ctx.fillStyle="#f00";ctx.fillRect(0,0,100,100);
+    const cv=document.createElement("canvas");paintMaskedImage(cv,source,[{x:.2,y:.2,w:.6,h:.6}]);
+    const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.85));
+    await q.enqueue(scope,photoItem(scope,runId,1,1,blob,id(36),time));await q.enqueue(scope,op("finish",37,{complete:true}));
+    await q.enqueue(other,op("visit",38,{position:1,qr:"SV-POINT:v1:"+id(39),sample:null},other));
+    const failed=await syncPatrolQueue(q,scope,async()=>{throw Error("offline");});return {count:(await q.list(scope)).length,other:(await q.list(other)).length,reason:failed.reason};
+   }
+   if(phase==="read"){
+    const rows=await q.list(scope),photo=rows[1].item.blob,bmp=await createImageBitmap(photo),cv=document.createElement("canvas");cv.width=bmp.width;cv.height=bmp.height;const ctx=cv.getContext("2d");ctx.drawImage(bmp,0,0);bmp.close();
+    return {count:rows.length,other:(await q.list(other)).length,masked:Array.from(ctx.getImageData(50,50,1,1).data).slice(0,3).every(x=>x<8)};
+   }
+   const order=[];
+   const r=await syncPatrolQueue(q,scope,async v=>{
+    order.push(v.type==="operation"?v.operation.kind:v.type);
+    const base={userId:v.userId,organizationId:v.organizationId};
+    if(v.type==="photo")return {ok:true,receipt:{...base,run_id:v.runId,position:v.position,request_id:v.id,sha256:"a".repeat(64)}};
+    if(v.type==="report")return {ok:true,receipt:{...base,run_id:v.runId,sha256:"b".repeat(64),size_bytes:100,image_count:1,generated_at:time}};
+    return {ok:true,receipt:{...v.operation,runId:v.runId,...(v.operation.kind==="visit"?{visitId:id(99),recordedAt:time,capturedAt:v.capturedAt,captureSource:"deferred",locationStatus:"missing"}:{status:"completed"})}};
+   });
+   return {count:(await q.list(scope)).length,other:(await q.list(other)).length,acknowledged:r.acknowledged,order};
+  }finally{for(const u of urls)URL.revokeObjectURL(u);}
+ },{modules,phase});
+}
 try{
  let ready=false;
  for(let n=0;n<40;n++){
@@ -84,7 +118,7 @@ try{
  await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration("/guard"))?.active),{},{timeout:15000});
  await page.goto(origin+"/guard");assert.match(page.url(),/status=config/);
  const cached=await page.evaluate(async()=>{
-  const cache=await caches.open("sv-guard-shell-v2");
+  const cache=await caches.open("sv-guard-shell-v3");
   return (await cache.keys()).map(req=>new URL(req.url).pathname).sort();
  });
  assert.deepEqual(cached,["/guard-assets/icon-192.png","/guard-assets/icon-512.png","/guard-assets/manifest.webmanifest","/guard-assets/offline.css","/guard-assets/offline.html"].sort());
@@ -107,11 +141,16 @@ try{
  const patrolOffline=await context.newPage();
  await patrolOffline.goto(origin+"/guard/patrols/00000000-0000-4000-8000-000000000001",{waitUntil:"load"});
  assert.match(await patrolOffline.locator("h1").innerText(),/Conéctate para continuar/);
+ assert.deepEqual(await exercisePatrolQueue(patrolOffline,"write"),{count:4,other:1,reason:"network"});
+ await patrolOffline.reload();
+ assert.deepEqual(await exercisePatrolQueue(patrolOffline,"read"),{count:4,other:1,masked:true});
  await patrolOffline.close();
  await context.setOffline(false);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
  assert.deepEqual(await exerciseAttendanceQueue(offline,"confirm"),{count:0,other:1,acknowledged:2,statuses:["pending_review","conflict"]});
+ assert.deepEqual(await exercisePatrolQueue(offline,"confirm"),{count:0,other:1,acknowledged:4,order:["visit","photo","finish","report"]});
+ console.log("PASS Chromium patrol queue: masked JPEG persisted across reload; scoped ordered replay and PDF job");
  // Exercise the production renderer on a synthetic fixture, including the CSP-authorized print action.
  const printPage=await context.newPage();
  const uuid=n=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0");

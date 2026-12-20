@@ -12,7 +12,7 @@ export function RunHistory({rows,own}:{rows:RunSummary[];own:boolean}){
 }
 function Visit({step,zone}:{step:RunStep;zone:string}){
  if(!step.visit_id||!step.location_status)return <span className="state-pill neutral">Pendiente</span>;
- return <div className="patrol-visit"><span className={"state-pill "+(needsPatrolReview(step.location_status)?"warning":"positive")}>{PATROL_LOCATION[step.location_status]}</span><small>{patrolTime(step.recorded_at,zone)}{step.accuracy_m!==null?" · Precisión ±"+step.accuracy_m+" m":""}{step.distance_m!==null?" · Distancia "+step.distance_m+" m":""}</small></div>;
+ return <div className="patrol-visit"><span className={"state-pill "+(needsPatrolReview(step.location_status)?"warning":"positive")}>{PATROL_LOCATION[step.location_status]}</span>{step.capture_source==="deferred"&&<small>Captura diferida · {patrolTime(step.captured_at??null,zone)} (hora del dispositivo, por revisar)</small>}<small>Confirmado {patrolTime(step.recorded_at,zone)}{step.accuracy_m!==null?" · Precisión ±"+step.accuracy_m+" m":""}{step.distance_m!==null?" · Distancia "+step.distance_m+" m":""}</small></div>;
 }
 export function RunDetails({run,children}:{run:RunDetail;children?:React.ReactNode}){
  const next=nextPatrolStep(run.steps);
