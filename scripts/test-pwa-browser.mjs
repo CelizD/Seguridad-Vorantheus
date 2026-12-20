@@ -3,6 +3,7 @@ import {spawn} from "node:child_process";
 import {once} from "node:events";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {renderPatrolLabelSheet,labelCsp} from "../src/patrol-labels.mjs";
 const port=3110,origin=`http://127.0.0.1:${port}`;
 const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)],{
  env:{...process.env,SUPABASE_URL:"",SUPABASE_PUBLISHABLE_KEY:"",GUARD_APP_ORIGIN:"",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","ignore","inherit"]
@@ -107,6 +108,32 @@ try{
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
  assert.deepEqual(await exerciseAttendanceQueue(offline,"confirm"),{count:0,other:1,acknowledged:2,statuses:["pending_review","conflict"]});
+ // Exercise the production renderer on a synthetic fixture, including the CSP-authorized print action.
+ const printPage=await context.newPage();
+ const uuid=n=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0");
+ const labels=Array.from({length:7},(_,i)=>({point_id:uuid(i+1),point_code:i===0?"P"+"X".repeat(31):"P-"+(i+1),name:i===0?"L".repeat(100):"Punto "+(i+1),site_name:"Instalación ficticia",code:uuid(i+51)}));
+ const html=await renderPatrolLabelSheet(labels,uuid(999));
+ const fixtureUrl=origin+"/__synthetic-qr-label-test";
+ await printPage.route(fixtureUrl,route=>route.fulfill({status:200,contentType:"text/html; charset=utf-8",headers:{"Content-Security-Policy":labelCsp},body:html}));
+ await printPage.goto(fixtureUrl);
+ await printPage.waitForFunction(()=>Array.from(document.querySelectorAll(".qr")).every(img=>img.complete&&img.naturalWidth===384));
+ assert.equal(await printPage.locator(".label").count(),7);
+ await printPage.evaluate(()=>{window.print=()=>{window.__printCalled=true;};});
+ await printPage.locator("#print").click();
+ assert.equal(await printPage.evaluate(()=>window.__printCalled),true);
+ await printPage.emulateMedia({media:"print"});
+ assert.ok(await printPage.locator(".label").evaluateAll(labels=>labels.every(label=>{
+  const box=label.getBoundingClientRect();
+  return Array.from(label.children).filter(child=>getComputedStyle(child).display!=="none").every(child=>{
+   const r=child.getBoundingClientRect();
+   return r.top>=box.top-1&&r.bottom<=box.bottom+1&&r.left>=box.left-1&&r.right<=box.right+1;
+  });
+ })),"label content fits even with maximum-length point names and codes");
+ const pdf=await printPage.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.match(pdf.toString("latin1",0,8),/^%PDF/);
+ assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,2,"exactly two A4 sheets");
+ await printPage.close();
+ console.log("PASS Chromium QR labels: seven real QR images, CSP print action, maximum-length labels, two-page A4 PDF");
  await context.close();
  console.log("PASS Chromium PWA: one-shot geolocation, attendance queue reload/replay/scope, offline fallback, worker install, public-only cache, offline navigation, real IndexedDB persistence and scoped receipt simulation, protected online redirect");
 }finally{

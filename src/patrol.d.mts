@@ -1,0 +1,11 @@
+export const MAX_PATROL_STEPS:number,MAX_PRINT_LABELS:number;
+export function canManagePatrols(role:unknown):boolean;
+export function canViewPatrols(role:unknown):boolean;
+export function normalizePointCode(value:unknown):string|null;
+export function validPatrolName(value:unknown):value is string;
+export function validPointInstructions(value:unknown):value is string;
+export function validPointLocation(lat:unknown,lon:unknown,radius:unknown):boolean;
+export function validOrderedPoints(points:unknown,max?:number):points is string[];
+export function pointQrPayload(code:string):string;
+export function parsePointQr(payload:unknown):string|null;
+export function movePoint<T>(points:T[],index:number,direction:number):T[];

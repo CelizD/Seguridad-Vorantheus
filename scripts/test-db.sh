@@ -18,3 +18,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200006_shif
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/attendance.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200007_attendance_sync.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/attendance_sync.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200008_patrol_configuration.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/patrol_configuration.sql
