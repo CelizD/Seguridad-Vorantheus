@@ -154,6 +154,23 @@ try{
   }finally{URL.revokeObjectURL(url);}
  },{scannerSource,png});
  assert.deepEqual(decoded,{value:"SV-POINT:v1:"+uuid(51),invalid:null});
+ // Exercise the same irreversible rectangle painter used by the operator in a real canvas.
+ const evidenceSource=await readFile(new URL("../src/patrol-evidence.mjs",import.meta.url),"utf8");
+ const mask=await scannerPage.evaluate(async({evidenceSource,accessSource,identitySource})=>{
+  const urls=[];const moduleUrl=s=>{const u=URL.createObjectURL(new Blob([s],{type:"text/javascript"}));urls.push(u);return u;};
+  try{
+   const access=moduleUrl(accessSource),identity=moduleUrl(identitySource.replace("./access.mjs",access));
+   const {paintMaskedImage,rectFromDrag}=await import(moduleUrl(evidenceSource.replace("./identity.mjs",identity)));
+   const original=document.createElement("canvas");original.width=100;original.height=100;const c=original.getContext("2d");c.fillStyle="#ff0000";c.fillRect(0,0,100,100);
+   const output=document.createElement("canvas");paintMaskedImage(output,original,[rectFromDrag({x:.2,y:.2},{x:.8,y:.8})]);
+   const blob=await new Promise(resolve=>output.toBlob(resolve,"image/jpeg",.95));
+   const bitmap=await createImageBitmap(blob);const flattened=document.createElement("canvas");flattened.width=100;flattened.height=100;const ctx=flattened.getContext("2d");ctx.drawImage(bitmap,0,0);bitmap.close();
+   return {inside:Array.from(ctx.getImageData(50,50,1,1).data),outside:Array.from(ctx.getImageData(5,5,1,1).data),source:Array.from(c.getImageData(50,50,1,1).data)};
+  }finally{for(const u of urls)URL.revokeObjectURL(u);}
+ },{evidenceSource,accessSource:modules[0],identitySource:modules[1]});
+ assert.ok(mask.inside.slice(0,3).every(x=>x<8),"masked pixels baked into JPEG");
+ assert.ok(mask.outside[0]>245&&mask.outside[1]<8&&mask.source[0]===255);
+ console.log("PASS Chromium evidence masking: exported JPEG permanently contains black pixels");
  await scannerPage.close();
  console.log("PASS Chromium patrol scanner: real generated QR decoded locally; invalid image rejected");
  await printPage.close();

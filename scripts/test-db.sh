@@ -22,3 +22,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200008_patr
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/patrol_configuration.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200009_patrol_execution.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/patrol_execution.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200010_patrol_evidence_reports.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/patrol_evidence.sql

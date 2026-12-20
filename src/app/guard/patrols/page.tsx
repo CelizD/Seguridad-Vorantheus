@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {redirect} from "next/navigation";
+import {evidenceKey} from "../../../lib/patrol-evidence-server";
 import {authConfig} from "../../../lib/config";
 import {loadContext} from "../../../lib/context";
 import {canExecutePatrol,patrolDateRange} from "../../../patrol-execution.mjs";
@@ -18,7 +19,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{from?:s
  if(options.error||history.error||active.error)throw Error("Failed to load patrols");
  return <main className="guard-shell"><header className="guard-header"><div className="brand"><span className="brand-mark">V</span>Seguridad Vorantheus</div><Link href="/guard" className="guard-link" prefetch={false}>Operación</Link></header>
  <div className="guard-main"><PatrolSession key={user.id+":"+org} actor={user.id} organization={org}><div className="guard-heading"><div><h1>Mis rondines</h1><p className="muted">{selected.name}</p></div></div>
- <StartPatrols options={(options.data??[]) as RunOption[]} active={active.data??null}/>
+ <StartPatrols configured={!!evidenceKey()} options={(options.data??[]) as RunOption[]} active={active.data??null}/>
  <HistoryFilters range={range} action="/guard/patrols"/><RunHistory rows={(history.data??[]) as RunSummary[]} own/>
  </PatrolSession></div></main>;
 }

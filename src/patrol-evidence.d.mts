@@ -1,0 +1,10 @@
+export const MAX_EVIDENCE_INPUT:number,MAX_EVIDENCE_BYTES:number,MAX_PATROL_PDF_BYTES:number,MAX_MASKS:number;
+export const sha256Pattern:RegExp;
+export type Mask={x:number;y:number;w:number;h:number};
+export type ReportMeta={run_id:string;sha256:string;size_bytes:number;image_count:number;generated_at:string};
+export type EvidenceState={required:boolean;positions:number[];report:ReportMeta|null};
+export function validEvidenceKey(key:unknown):key is string;
+export function validMask(value:unknown):value is Mask;
+export function rectFromDrag(a:{x:number;y:number},b:{x:number;y:number}):Mask|null;
+export function paintMaskedImage(canvas:HTMLCanvasElement,source:HTMLCanvasElement,masks:Mask[]):HTMLCanvasElement;
+export function validReportMeta(value:unknown,runId:string):value is ReportMeta;
