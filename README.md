@@ -157,4 +157,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F09/01-registro-supervisiones.md). Migración 033; módulo opt-in, checklist por instalación, registro inmutable y auditoría. Integrada; CI #163, #164 y #165 aprobados.
 
 ### F09.02 — Planificación de visitas
-[Guía y validación](docs/F09/02-planificacion-visitas.md). Migración 034; agenda de supervisores por instalación, ventanas horarias, seguimiento y cierre atómico con checklist. Pendiente CI.
+[Guía y validación](docs/F09/02-planificacion-visitas.md). Migración 034; agenda de supervisores por instalación, ventanas horarias, seguimiento y cierre atómico con checklist. Integrada; CI #166, #167 y #168 aprobados.
+
+### F09.03 — Hallazgos y acciones correctivas
+[Guía y validación](docs/F09/03-hallazgos-correctivas.md). Migración 035; hallazgos ligados a observaciones, responsables, fecha límite, verificación y reapertura auditada. Pendiente CI.
