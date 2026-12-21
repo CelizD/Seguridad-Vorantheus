@@ -6,6 +6,7 @@ import { canManagePersonnel,canVerifyPersonnel,isPersonnelRole } from "../../per
 import { canMarkAttendance,canSuperviseShifts } from "../../attendance.mjs";
 import {canViewTeamLogbook,canWriteLogbook} from "../../logbook.mjs";
 import { canSuperviseInstructions, canReadInstructions } from "../../instructions.mjs";
+import { canViewMonitoring } from "../../monitoring.mjs";
 import { canViewPatrols } from "../../patrol.mjs";
 import { staffRole } from "../../lib/staff";
 import { canAdministerCompany,canAuditCompany } from "../../administration.mjs";
@@ -30,6 +31,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
   const platformRole = await staffRole(supabase);
   const { status } = await searchParams;
   const message = typeof status === "string" && Object.hasOwn(messages,status) ? messages[status] : null;
+  let monitoringEnabled=false;
+  if(selected&&canViewMonitoring(selected.role)){
+    const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","monitoring").maybeSingle();
+    monitoringEnabled=!m.error&&m.data?.enabled===true;
+  }
   let invitations: Invitation[] = [];
   let invitationsError = false;
   if (selected?.role === "owner") {
@@ -42,6 +48,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     <div className="account-content">
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
+        {monitoringEnabled&&<Link className="nav-link" href="/account/monitoring" prefetch={false}>Centro de monitoreo</Link>}
         {selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard" prefetch={false}>Aplicación del guardia</Link>}
         {selected&&canManagePersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y credenciales</Link>}
         {selected&&isPersonnelRole(selected.role)&&<Link className="nav-link" href="/account/personnel/card" prefetch={false}>Mi credencial</Link>}

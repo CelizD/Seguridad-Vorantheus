@@ -29,7 +29,11 @@
 | F05.03 | Firmas operativas de entrega y recepción |
 | F05.04 | PDF maestro del turno |
 | F05.05 | Validación integral y cierre |
-| F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
+| F06.01 | Centro de monitoreo operativo por instalación y puesto |
+| F06.02 | Última ubicación puntual, sin seguimiento continuo |
+| F06.03 | Portal del cliente con permisos propios |
+| F06.04 | Alertas y estadísticas operativas |
+| F06.05 | Validación integral y preparación del piloto |
 
 ## Fase 2 (11 módulos)
 
