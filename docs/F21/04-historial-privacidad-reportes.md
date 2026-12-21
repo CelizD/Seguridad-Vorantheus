@@ -1,6 +1,6 @@
 # F21.04 — Historial, privacidad y reportes autorizados exclusivamente preliminares
 
-Estado: en validación, solo sandbox. Migración 091 tras 090. No es nómina, cálculo salarial, pago, horas pagaderas ni reporte fiscal.
+Estado: integrada (PR #104, CI #421/#422 aprobados), solo sandbox. Migración 091 tras 090. No es nómina, cálculo salarial, pago, horas pagaderas ni reporte fiscal.
 
 - `list_prepayroll_revision_history(org,period,before)`: historial descendente por versión, máximo 51 registros, cursor entero positivo. Metadatos mínimos (id de revisión, ordinal, fecha, estado, si es la última y periodo retirado). No devuelve trabajadores, turnos, actores, conteos ni proyecciones. Permite consultar periodos retirados, etiquetados exclusivamente históricos.
 - `get_prepayroll_preliminary_report(org,period,revision)`: informe agregado de una versión inmutable, incluso histórica, con estado, fechas, revisión, indicador de retiro/última versión y fecha de consulta y source_status (current, changed, historical o limit_exceeded); una autorización histórica nunca certifica que siguen vigentes los datos. No devuelve filas individuales, datos identificadores de trabajadores, GPS, motivos o actores.

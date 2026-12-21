@@ -86,3 +86,10 @@ race "$owner" "$owner" "$exportA" "update public.organization_modules set enable
 "${db[@]}" -c "begin; set local role authenticated; select set_config('request.jwt.claim.sub','$owner',true); $denyExport commit;"
 [[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_preliminary_report'") == 1 ]]
 echo "F21.04 stale repeatable-read export, suspension and module disable serialization passed"
+
+# Retirement wins before export can acquire the period lock.
+"${db[@]}" -c "update public.organization_modules set enabled=true where organization_id='$org' and module_key='prepayroll';"
+retireA="set local role authenticated; select public.retire_prepayroll_period('$org','$period');"
+race "$owner" "$owner" "$retireA" "$denyExport"
+[[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_preliminary_report'") == 1 ]]
+echo "F21.05 concurrent retirement prevents export"

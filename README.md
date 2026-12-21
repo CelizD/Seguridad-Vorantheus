@@ -361,4 +361,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y límites](docs/F21/03-revision-autorizacion-preliminar.md). Migración 090; versiones de proyección inmutables, revisión independiente, autorización preliminar separada y auditoría atómica. Sin cálculo de salarios, exportación, dispersión ni autorización laboral. Integrada (PR #103; CI #415/#416 aprobados).
 
 ### F21.04 — Historial, privacidad y reportes autorizados exclusivamente preliminares
-[Contratos y riesgos](docs/F21/04-historial-privacidad-reportes.md). Migración 091; historial por versión sin identidades, proyección agregada con supresión por trabajadores distintos y exportación auditada exclusivamente para la última versión activa autorizada y vigente. Sin dispersión, cálculo salarial ni datos reales. En validación.
+[Contratos y riesgos](docs/F21/04-historial-privacidad-reportes.md). Migración 091; historial por versión sin identidades, proyección agregada con supresión por trabajadores distintos y exportación auditada exclusivamente para la última versión activa autorizada y vigente. Sin dispersión, cálculo salarial ni datos reales. Integrada (PR #104; CI #421/#422 aprobados).
+
+### F21.05 — Auditoría integral y puerta de cierre técnico de prenómina
+[Matriz y riesgos residuales](docs/F21/05-auditoria-cierre.md). Migración 092; invariantes defensivos de decisión, consistencia de bloqueadores, caducidad explícita por límite, contrato de 11 RPC y pruebas integrales y concurrentes. Candidato sandbox, pendiente de revisión y CI; sin autorización de producción, pago, cálculo fiscal ni datos reales.
