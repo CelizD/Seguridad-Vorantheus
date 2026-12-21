@@ -75,7 +75,7 @@ select set_config('ph.r',public.create_prepayroll_revision(current_setting('pc.a
 do $$ declare a uuid:=current_setting('pc.a')::uuid;p uuid:=current_setting('pc.period')::uuid;r uuid:=current_setting('ph.r')::uuid;v jsonb;
 begin
  v:=public.get_prepayroll_preliminary_report(a,p,r);
- if v->>'privacy_status'<>'suppressed' or v->'summary'<>'null'::jsonb or v->>'state'<>'draft' then raise exception 'Small group privacy';end if;
+ if v->>'privacy_status'<>'suppressed' or v->'summary'<>'null'::jsonb or v->>'state'<>'draft' or v->>'source_status'<>'current' then raise exception 'Small group privacy';end if;
  begin perform public.export_prepayroll_preliminary_report(a,p,r);raise exception 'Draft export';exception when object_not_in_prerequisite_state then null;end;
  begin perform public.list_prepayroll_revision_history(a,p,0);raise exception 'Invalid cursor';exception when invalid_parameter_value then null;end;
  if exists(select 1 from public.list_prepayroll_revision_history(a,p) x where to_jsonb(x) ?| array['projection','worker_id','created_by','actor_id','blocker_count','row_count']) then raise exception 'History leaks details';end if;
@@ -102,7 +102,7 @@ begin
  if v->>'state'<>'authorized_preliminary' or v->'summary'<>'null'::jsonb or (v->>'preliminary_only')::boolean is not true then raise exception 'Export contract';end if;
  n:=public.create_prepayroll_revision(a,p,gen_random_uuid());
  if (select count(*) from public.list_prepayroll_revision_history(a,p))<>2 or (select count(*) from public.list_prepayroll_revision_history(a,p,2))<>1 then raise exception 'History cursor';end if;
- if (public.get_prepayroll_preliminary_report(a,p,r)->>'is_latest')::boolean is not false then raise exception 'Historical version metadata';end if;
+ if (public.get_prepayroll_preliminary_report(a,p,r)->>'is_latest')::boolean is not false or public.get_prepayroll_preliminary_report(a,p,r)->>'source_status'<>'historical' then raise exception 'Historical version metadata';end if;
  begin perform public.export_prepayroll_preliminary_report(a,p,r);raise exception 'Superseded export';exception when object_not_in_prerequisite_state then null;end;
  perform public.retire_prepayroll_period(a,p);
  if not exists(select 1 from public.list_prepayroll_revision_history(a,p) where period_retired) then raise exception 'Retired history not labelled';end if;
@@ -132,7 +132,7 @@ begin
  v:=public.get_prepayroll_preliminary_report(a,p,current_setting('ph.repeat')::uuid);
  if v->'summary'<>'null'::jsonb then raise exception 'Repeated worker counted as separate persons';end if;
  v:=public.get_prepayroll_preliminary_report(a,p,current_setting('ph.smallcell')::uuid);
- if v->'summary'<>'null'::jsonb then raise exception 'Small cell inferable';end if;
+ if v->'summary'<>'null'::jsonb or v->>'source_status'<>'changed' then raise exception 'Small cell inferable or stale flag missing';end if;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003292',true);
 do $$ begin

@@ -64,3 +64,25 @@ race "$owner" "$owner" "update public.organization_members set status='suspended
 [[ $("${db[@]}" -Atc "select count(*) from sv_private.prepayroll_decisions where organization_id='$org' and decision='authorized_preliminary'") == 0 ]]
 [[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_revision' and action='authorized_preliminary'") == 0 ]]
 echo "F21.03 stale repeatable read and reviewer suspension serialization passed"
+
+# Restore reviewer and authorize the latest revision.
+"${db[@]}" -c "update public.organization_members set status='active' where organization_id='$org' and user_id='$admin';"
+"${db[@]}" -c "begin; set local role authenticated; select set_config('request.jwt.claim.sub','$owner',true); select public.decide_prepayroll_revision('$org','$period','$latest','authorized_preliminary',gen_random_uuid()); commit;"
+# Superseding revision wins against a stale repeatable-read export.
+staleExport="do \$\$ begin begin perform public.export_prepayroll_preliminary_report('$org','$period','$latest');raise exception 'Stale export accepted';exception when serialization_failure then null;end;end \$\$;"
+race "$owner" "$owner" "$createA" "$staleExport" "repeatable read"
+[[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_preliminary_report'") == 0 ]]
+latest=$("${db[@]}" -Atc "select id from sv_private.prepayroll_revisions where organization_id='$org' and period_id='$period' order by revision desc limit 1")
+[[ "$latest" =~ ^[0-9a-f-]{36}$ ]]
+"${db[@]}" -c "begin; set local role authenticated; select set_config('request.jwt.claim.sub','$admin',true); select public.decide_prepayroll_revision('$org','$period','$latest','reviewed',gen_random_uuid()); select set_config('request.jwt.claim.sub','$owner',true); select public.decide_prepayroll_revision('$org','$period','$latest','authorized_preliminary',gen_random_uuid()); commit;"
+# Suspension wins before a blocked exporter can obtain the manager lock.
+denyExport="do \$\$ begin begin perform public.export_prepayroll_preliminary_report('$org','$period','$latest');raise exception 'Suspended exporter accepted';exception when insufficient_privilege then null;end;end \$\$;"
+race "$owner" "$admin" "update public.organization_members set status='suspended' where organization_id='$org' and user_id='$admin';" "$denyExport"
+[[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_preliminary_report'") == 0 ]]
+"${db[@]}" -c "update public.organization_members set status='active' where organization_id='$org' and user_id='$admin';"
+# Export commits before concurrent module disable; later export must be denied.
+exportA="set local role authenticated; select public.export_prepayroll_preliminary_report('$org','$period','$latest');"
+race "$owner" "$owner" "$exportA" "update public.organization_modules set enabled=false where organization_id='$org' and module_key='prepayroll';"
+"${db[@]}" -c "begin; set local role authenticated; select set_config('request.jwt.claim.sub','$owner',true); $denyExport commit;"
+[[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='prepayroll_preliminary_report'") == 1 ]]
+echo "F21.04 stale repeatable-read export, suspension and module disable serialization passed"

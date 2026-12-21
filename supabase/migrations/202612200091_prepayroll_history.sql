@@ -28,7 +28,7 @@ end $$;
 create function sv_private.prepayroll_preliminary_report(p_org uuid,p_period uuid,p_revision uuid) returns jsonb
 language plpgsql stable set search_path='' as $$
 declare r sv_private.prepayroll_revisions%rowtype;p sv_private.prepayroll_periods%rowtype;
- v_state text;v_latest boolean;v_safe boolean;v_summary jsonb;
+ v_state text;v_latest boolean;v_safe boolean;v_summary jsonb;v_source_status text;
 begin
  perform sv_private.require_prepayroll_history(p_org,p_period);
  select * into p from sv_private.prepayroll_periods x where x.organization_id=p_org and x.id=p_period;
@@ -36,6 +36,16 @@ begin
  if not found then raise exception 'Forbidden revision' using errcode='42501';end if;
  select d.decision into v_state from sv_private.prepayroll_decisions d where d.organization_id=p_org and d.revision_id=r.id order by d.step desc limit 1;
  select not exists(select 1 from sv_private.prepayroll_revisions x where x.organization_id=p_org and x.period_id=p_period and x.revision>r.revision) into v_latest;
+ -- A historical authorization does not attest to the current operational sources.
+ if not v_latest or p.retired_at is not null then
+  v_source_status:='historical';
+ else
+  begin
+   v_source_status:=case when sv_private.prepayroll_projection(p_org,p_period)=r.projection then 'current' else 'changed' end;
+  exception when program_limit_exceeded then
+   v_source_status:='limit_exceeded';
+  end;
+ end if;
  -- Suppress the whole quantitative section if any positive status or blocker group
  -- contains fewer than five distinct workers. Repeated shifts are not independent people.
  with rows as (
@@ -56,7 +66,7 @@ begin
   'organization_id',p_org,'period_id',p_period,'revision_id',r.id,'revision',r.revision,
   'starts_on',p.starts_on,'ends_before',p.ends_before,'snapshot_created_at',r.created_at,'as_of',statement_timestamp(),
   'state',coalesce(v_state,'draft'),'is_latest',v_latest,'period_retired',p.retired_at is not null,
-  'privacy_status',case when v_safe then 'ok' else 'suppressed' end,'summary',case when v_safe then v_summary else null end);
+  'source_status',v_source_status,'privacy_status',case when v_safe then 'ok' else 'suppressed' end,'summary',case when v_safe then v_summary else null end);
 end $$;
 
 create function public.get_prepayroll_preliminary_report(p_org uuid,p_period uuid,p_revision uuid) returns jsonb
