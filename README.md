@@ -313,4 +313,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y controles](docs/F18/02-movimientos-documentacion.md). Migración 077; observaciones independientes de entrada/salida por turno propio confirmado, cantidades discretas y documento declarado, recibo idempotente, auditoría e inmutabilidad. Sin autorización física ni inventario. Integrada; CI #353/#354 aprobados.
 
 ### F18.03 — Validaciones de acceso, autorización y trazabilidad
-[Alcance y controles](docs/F18/03-autorizacion-trazabilidad.md). Migración 078; pase administrativo de un uso, ámbito exacto, vigencia, revocación y consumo auditado enlazado a observación. Sin acceso físico automático; CI pendiente.
+[Alcance y controles](docs/F18/03-autorizacion-trazabilidad.md). Migración 078; pase administrativo de un uso, ámbito exacto, vigencia, revocación y consumo auditado enlazado a observación. Sin acceso físico automático. Integrada mediante PR #87; CI #359 aprobado.
+
+### F18.04 — Historial, seguimiento, privacidad y reportes autorizados
+[Alcance y controles](docs/F18/04-historial-reportes.md). Migración 079; historial acotado por instalación, reportes de observaciones y pases minimizados y exportación JSON auditada. Pendiente de CI.

@@ -60,3 +60,21 @@ test("Proyecciones de pases y movimientos distinguen consumo de observación",()
  assert.equal(validGoodsMovementAccess({...m,document_kind:"none",document_ref:null}),false);
  assert.equal(validGoodsMovementAccess({...m,authorized:true}),false);
 });
+
+import {goodsReportKeys,validGoodsReport,validGoodsHistory,validGoodsReportDays} from "../src/goods.mjs";
+test("Historial de bienes omite folios, actores y pases",()=>{
+ const row={movement_id:"00000000-0000-4000-8000-000000000001",item_code:"A-1",item_label:"Herramienta",item_kind:"asset",unit:"piece",direction:"exit",quantity:2,recorded_at:"2026-12-21T00:00:00Z",linked:true};
+ assert.equal(validGoodsHistory(row),true);
+ for(const extra of [{document_ref:"DOC-1"},{actor_user_id:"hidden"},{authorization_id:"hidden"},{linked:"true"}])assert.equal(validGoodsHistory({...row,...extra}),false);
+});
+test("Reporte de bienes: proyección exacta y supresión",()=>{
+ const org="00000000-0000-4000-8000-000000000001",site="00000000-0000-4000-8000-000000000002";
+ const row={format:"vorantheus-goods-report-v1",privacy_threshold:5,organization_id:org,site_id:site,days:7,from_day:"2026-12-15",to_day:"2026-12-21",as_of:"2026-12-21T00:00:00Z",rows:goodsReportKeys.map(key=>({key,status:"ok",count:0}))};
+ assert.equal(validGoodsReportDays("7"),true);assert.equal(validGoodsReportDays("8"),false);
+ assert.equal(validGoodsReport(row,org,site,7),true);
+ const altered=(value)=>({...row,rows:[value,...row.rows.slice(1)]});
+ assert.equal(validGoodsReport(altered({...row.rows[0],count:3}),org,site,7),false);
+ assert.equal(validGoodsReport(altered({...row.rows[0],status:"suppressed",count:null}),org,site,7),true);
+ assert.equal(validGoodsReport(altered({...row.rows[0],status:"suppressed",count:2}),org,site,7),false);
+ assert.equal(validGoodsReport({...row,actor:"hidden"},org,site,7),false);
+});

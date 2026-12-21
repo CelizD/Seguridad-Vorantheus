@@ -58,3 +58,19 @@ export function validGoodsMovementAccess(x){
  const {authorization_id,...row}=x;
  return validGoodsMovement(row)&&(authorization_id===null||(isUuid(authorization_id)&&row.document_kind!=="none"));
 }
+
+export const goodsReportKeys=Object.freeze(["available","consumed","entry_linked","entry_unlinked","exit_linked","exit_unlinked","expired","revoked","unavailable"]);
+export const validGoodsReportDays=x=>x==="7"||x==="30";
+export function validGoodsHistory(x){
+ if(!x||typeof x!=="object"||Array.isArray(x))return false;
+ const {linked,...row}=x;
+ return typeof linked==="boolean"&&validGoodsMovement({...row,document_kind:"none",document_ref:null})&&Object.keys(row).length===8&&!Object.hasOwn(row,"document_kind")&&!Object.hasOwn(row,"document_ref");
+}
+export function validGoodsReport(x,org,site,days){
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==9||!isUuid(org)||!isUuid(site)||x.organization_id!==org||x.site_id!==site||x.format!=="vorantheus-goods-report-v1"||x.privacy_threshold!==5||![7,30].includes(days)||x.days!==days||typeof x.as_of!=="string"||!Number.isFinite(Date.parse(x.as_of))||!Array.isArray(x.rows)||x.rows.length!==goodsReportKeys.length)return false;
+ const date=new Date(x.as_of);
+ if(x.to_day!==date.toISOString().slice(0,10))return false;
+ date.setUTCDate(date.getUTCDate()-days+1);
+ if(x.from_day!==date.toISOString().slice(0,10))return false;
+ return x.rows.every((r,i)=>r&&typeof r==="object"&&!Array.isArray(r)&&Object.keys(r).length===3&&r.key===goodsReportKeys[i]&&((r.status==="suppressed"&&r.count===null)||(r.status==="ok"&&Number.isSafeInteger(r.count)&&(r.count===0||r.count>=5))));
+}
