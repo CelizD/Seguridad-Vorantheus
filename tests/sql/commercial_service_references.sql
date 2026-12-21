@@ -61,7 +61,7 @@ begin
  if public.register_commercial_service_reference(a,c,'SYN-01','guarding',k) is distinct from i then raise exception 'Replay';end if;
  begin perform public.register_commercial_service_reference(a,c,'SYN-01','patrol',k);raise exception 'Conflicting replay';exception when unique_violation then null;end;
  begin perform public.register_commercial_service_reference(a,c2,'SYN-01','guarding',k);raise exception 'Cross client replay';exception when unique_violation then null;end;
- begin perform public.register_commercial_service_reference(a,c,'SYN-01','guarding',gen_random_uuid());raise exception 'Duplicate code';exception when unique_violation then null;end;
+ begin perform public.register_commercial_service_reference(a,c,'SYN-01','guarding',gen_random_uuid());raise exception 'Duplicate code';exception when unique_violation then if sqlerrm is distinct from 'Request conflict' then raise exception 'Raw unique-key error leaked';end if;end;
  j:=public.register_commercial_service_reference(a,c2,'SYN-01','patrol',gen_random_uuid());
  if j=i or (select count(*) from public.list_commercial_service_references(a,c,null,'active'))<>1 then raise exception 'Client scope';end if;
  begin perform public.retire_commercial_service_reference(a,c2,i);raise exception 'Wrong client retire';exception when insufficient_privilege then null;end;

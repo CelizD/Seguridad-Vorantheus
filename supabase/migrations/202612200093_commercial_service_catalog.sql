@@ -77,7 +77,9 @@ begin
  if not found then
   insert into sv_private.commercial_service_references(organization_id,client_id,service_code,service_kind,created_by,request_id)
   values(p_org,p_client,p_code,p_kind,auth.uid(),p_request)
-  on conflict(organization_id,created_by,request_id) do nothing returning * into r;
+  -- Both the request key and permanent business code can collide concurrently.
+  -- Re-read the receipt and return a uniform conflict, not raw unique-key details.
+  on conflict do nothing returning * into r;
   if found then
    insert into sv_private.audit_events(organization_id,scope,actor_user_id,action,entity_type,entity_id,details)
    values(p_org,'tenant',auth.uid(),'register','commercial_service_reference',r.id::text,jsonb_build_object('sandbox_only',true));
