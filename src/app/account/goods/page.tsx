@@ -32,6 +32,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  const href=(cursor?:string)=>"/account/goods?"+new URLSearchParams({site:site?.id??"",state,...(kind?{kind}:{}),...(cursor?{after:cursor}:{})});
  return <AdminShell title="Activos y mercancías" description={selected.name+" · Catálogo por instalación"} email={user.email??""}>
  <p className="notice">Catálogo de referencias para futuro control de acceso de bienes. No registra existencias, entradas, salidas ni autoriza el movimiento físico. No es el inventario de equipos internos.</p>
+ {manager&&<p><Link href={"/account/goods/authorizations"+(site?"?"+new URLSearchParams({site:site.id}):"")} prefetch={false}>Pases administrativos de bienes</Link></p>}
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status">{messages[q.status]}</p>}
  {!site?<p>No hay instalaciones disponibles.</p>:<>
  <section className="card"><form method="get" className="shift-filters"><label>Instalación<select name="site" defaultValue={site.id}>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Estado<select name="state" defaultValue={state}><option value="all">Todos</option><option value="active">Activos</option><option value="retired">Retirados</option></select></label><label>Tipo<select name="kind" defaultValue={kind??""}><option value="">Todos</option><option value="asset">Activo</option><option value="merchandise">Mercancía</option></select></label><button>Consultar</button></form></section>

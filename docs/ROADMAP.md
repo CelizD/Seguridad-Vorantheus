@@ -158,7 +158,7 @@
 | Incremento | Alcance propuesto |
 | --- | --- |
 | F18.01 | Fundamentos: catálogo de referencias, tipos, unidades y permisos (CI #348/#350) |
-| F18.02 | Registro de movimientos de bienes y documentación mínima |
+| F18.02 | Registro de movimientos de bienes y documentación mínima (CI #353/#354) |
 | F18.03 | Validaciones de acceso, autorización y trazabilidad |
 | F18.04 | Historial, seguimiento, privacidad y reportes autorizados |
 | F18.05 | Auditoría integral y cierre técnico sandbox |

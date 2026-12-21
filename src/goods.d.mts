@@ -20,3 +20,11 @@ export const movementDirectionLabels:Readonly<Record<GoodsDirection,string>>;
 export const movementDocumentLabels:Readonly<Record<GoodsDocumentKind,string>>;
 export function normalizeGoodsMovement(code:unknown,direction:unknown,quantity:unknown,documentKind:unknown,documentRef:unknown):{code:string;direction:GoodsDirection;quantity:number;documentKind:GoodsDocumentKind;documentRef:string|null}|null;
 export function validGoodsMovement(x:unknown):x is GoodsMovement;
+
+export type GoodsAuthorizationPreview={authorization_id:string;item_code:string;item_label:string;item_kind:GoodsKind;unit:GoodsUnit;direction:GoodsDirection;quantity:number;document_kind:Exclude<GoodsDocumentKind,"none">;document_ref:string;expires_at:string};
+export type GoodsAuthorization=GoodsAuthorizationPreview&{post_name:string;created_at:string;state:"available"|"expired"|"revoked"|"consumed"|"unavailable";movement_id:string|null};
+export type GoodsMovementAccess=GoodsMovement&{authorization_id:string|null};
+export function normalizeGoodsAuthorization(code:unknown,direction:unknown,quantity:unknown,kind:unknown,ref:unknown,minutes:unknown):{code:string;direction:GoodsDirection;quantity:number;documentKind:Exclude<GoodsDocumentKind,"none">;documentRef:string;minutes:number}|null;
+export function validGoodsAuthorizationPreview(x:unknown):x is GoodsAuthorizationPreview;
+export function validGoodsAuthorization(x:unknown):x is GoodsAuthorization;
+export function validGoodsMovementAccess(x:unknown):x is GoodsMovementAccess;
