@@ -178,8 +178,8 @@
 | Incremento | Alcance propuesto |
 | --- | --- |
 | F20.01 | Fundamentos: módulo opt-in, referencias de coordinación y permisos (CI #388/#389) |
-| F20.02 | Registro estructurado de eventos simulados y documentación mínima (en desarrollo) |
-| F20.03 | Seguimiento y coordinación autorizada exclusivamente simulados |
+| F20.02 | Registro estructurado de eventos simulados y documentación mínima (CI #391/#392) |
+| F20.03 | Seguimiento y coordinación autorizada exclusivamente simulados (en desarrollo) |
 | F20.04 | Historial, privacidad y reportes autorizados |
 | F20.05 | Auditoría integral y cierre técnico sandbox |
 

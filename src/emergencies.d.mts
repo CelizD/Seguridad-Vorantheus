@@ -17,3 +17,10 @@ export const emergencyModeLabels:Readonly<Record<EmergencyExerciseMode,string>>;
 export const emergencyDocumentationLabels:Readonly<Record<EmergencyDocumentationKind,string>>;
 export function validEmergencySimulationInput(scenario:unknown,mode:unknown,documentation:unknown):boolean;
 export function validEmergencySimulation(x:unknown):x is EmergencySimulation;
+
+export type EmergencyCoordinationState="registered"|"reviewed"|"closed";
+export type EmergencyCoordination=EmergencySimulation&{state:EmergencyCoordinationState;version:0|1|2;state_at:string};
+export const emergencyCoordinationStates:readonly EmergencyCoordinationState[];
+export const emergencyCoordinationLabels:Readonly<Record<EmergencyCoordinationState,string>>;
+export function emergencyNextState(version:unknown):"reviewed"|"closed"|null;
+export function validEmergencyCoordination(x:unknown):x is EmergencyCoordination;

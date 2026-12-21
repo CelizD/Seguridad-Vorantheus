@@ -22,3 +22,13 @@ export function validEmergencySimulation(x){
  const keys=["event_id","scenario_kind","exercise_mode","documentation_kind","simulation_only","recorded_at"];
  return !!x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))&&isUuid(x.event_id)&&validEmergencySimulationInput(x.scenario_kind,x.exercise_mode,x.documentation_kind)&&x.simulation_only===true&&typeof x.recorded_at==="string"&&Number.isFinite(Date.parse(x.recorded_at));
 }
+
+export const emergencyCoordinationStates=Object.freeze(["registered","reviewed","closed"]);
+export const emergencyCoordinationLabels=Object.freeze({registered:"Registrado",reviewed:"Revisado (simulación)",closed:"Cerrado (simulación)"});
+export function emergencyNextState(version){return version===0?"reviewed":version===1?"closed":null;}
+export function validEmergencyCoordination(x){
+ const keys=["event_id","scenario_kind","exercise_mode","documentation_kind","simulation_only","recorded_at","state","version","state_at"];
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k)))return false;
+ const {state,version,state_at,...event}=x;
+ return validEmergencySimulation(event)&&Number.isInteger(version)&&version>=0&&version<=2&&state===emergencyCoordinationStates[version]&&typeof state_at==="string"&&Number.isFinite(Date.parse(state_at))&&Date.parse(state_at)>=Date.parse(event.recorded_at)&&(version!==0||state_at===event.recorded_at);
+}
