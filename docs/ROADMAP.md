@@ -163,6 +163,16 @@
 | F18.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #362/#363) |
 | F18.05 | Auditoría integral y cierre técnico sandbox (CI #365/#366; [acta](F18/05-auditoria-cierre.md)) |
 
+### F19 — Paquetería (en desarrollo, sandbox)
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F19.01 | Fundamentos: módulo opt-in, puestos de recepción y permisos |
+| F19.02 | Registro de recepción y documentación mínima |
+| F19.03 | Custodia, entrega autorizada y trazabilidad |
+| F19.04 | Historial, seguimiento, privacidad y reportes autorizados |
+| F19.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Criterios de piloto
 
 - 90 % o más de rondines con todos los puntos.
