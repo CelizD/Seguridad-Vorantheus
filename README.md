@@ -193,4 +193,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía](docs/F11/03-llegada.md). Migración 044; confirmación física explícita, consumo único, vínculo transaccional y auditoría. Integrada; CI #215 y #216 aprobados.
 
 ### F11.04 — Historial, seguimiento y reportes
-[Guía](docs/F11/04-seguimiento-reportes.md). Migración 045; consulta por instalación, fechas y puesto; indicadores y exportación JSON auditada sin nombres. Pendiente CI.
+[Guía](docs/F11/04-seguimiento-reportes.md). Migración 045; consulta por instalación, fechas y puesto; indicadores y exportación JSON auditada sin nombres. Integrada; CI #218 y #219 aprobados.
+
+### F11.05 — Auditoría integral y puerta de cierre
+[Acta y criterios](docs/F11/05-auditoria-cierre.md). Migración 046; vínculo recíproco, salida irreversible, limpieza de referencia en UI y cinco carreras PostgreSQL. Cierre técnico sujeto a CI y fusión; piloto pendiente.

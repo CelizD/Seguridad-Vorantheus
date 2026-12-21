@@ -70,6 +70,16 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000793'
 select public.submit_attendance_operation(current_setting('visitors.a')::uuid,current_setting('vi.shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000794',true);
 select public.submit_attendance_operation(current_setting('visitors.a')::uuid,current_setting('vi.other_shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
+
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000791',true);
+do $$ declare a uuid:=current_setting('visitors.a')::uuid;si uuid:=current_setting('visitors.site')::uuid;p uuid:=current_setting('visitors.post')::uuid;t timestamp:=date_trunc('minute',clock_timestamp() at time zone 'UTC');i uuid;n integer;r jsonb;
+begin
+ for n in 1..3 loop
+  i:=public.create_visitor_preregistration(a,si,p,gen_random_uuid(),'Concurrent synthetic '||n,'meeting',t-interval '5 minutes',t+interval '1 hour','UTC');
+  r:=public.issue_visitor_invitation(a,si,i,gen_random_uuid());
+  perform set_config('vi.race_id'||n,i::text,true);perform set_config('vi.race_ref'||n,r->>'reference',true);
+ end loop;
+end $$;
 reset role;
-select concat_ws('|',current_setting('visitors.a'),current_setting('visitors.site'),current_setting('vi.shift'),current_setting('vi.other_shift'),current_setting('vi.i'),current_setting('vi.ref'),current_setting('vi.other'),(select preregistration_id::text from sv_private.visitor_invitations where reference_hash=sha256(convert_to(current_setting('vi.other'),'UTF8'))),(select id::text from sv_private.visitor_invitations where reference_hash=sha256(convert_to(current_setting('vi.other'),'UTF8'))));
+select concat_ws('|',current_setting('visitors.a'),current_setting('visitors.site'),current_setting('vi.shift'),current_setting('vi.other_shift'),current_setting('vi.i'),current_setting('vi.ref'),current_setting('vi.other'),(select preregistration_id::text from sv_private.visitor_invitations where reference_hash=sha256(convert_to(current_setting('vi.other'),'UTF8'))),(select id::text from sv_private.visitor_invitations where reference_hash=sha256(convert_to(current_setting('vi.other'),'UTF8'))),current_setting('vi.race_id1'),current_setting('vi.race_ref1'),current_setting('vi.race_id2'),current_setting('vi.race_ref2'),current_setting('vi.race_id3'),current_setting('vi.race_ref3'));
 commit;
