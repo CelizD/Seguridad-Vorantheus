@@ -1,6 +1,6 @@
 # F13.05 — Auditoría integral y puerta de cierre
 
-Estado: candidata al cierre técnico exclusivamente para sandbox y simulacros. No autoriza piloto ni producción. No existe servicio de alerta real ni se acredita atención de emergencias.
+Estado: cerrado técnicamente el 2026-12-21 exclusivamente para sandbox y simulacros. No autoriza piloto ni producción. No existe servicio de alerta real ni se acredita atención de emergencias.
 
 F13.04 integrada: [PR #62](https://github.com/CelizD/Seguridad-Vorantheus/pull/62), [CI #251](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50831142109), [CI #252](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50831166257), commit `3d0d16541da1adf67060cee48319ae24b9c77e3c`; [CI #253 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50831500770) aprobado.
 
@@ -22,7 +22,7 @@ F13.04 integrada: [PR #62](https://github.com/CelizD/Seguridad-Vorantheus/pull/6
 - Exportaciones agregadas de toda la instalación por periodo máximo 31 días, estados actuales, no reconstrucción histórica. Pueden revelar conteos pequeños o inferencias por diferencias; no anonimización. Copias descargadas no revocables. No se acredita cumplimiento legal.
 - Los tiempos de simulacro no son tiempos garantizados de atención real. Antes de cualquier piloto real se requiere decisión explícita, protocolos humanos aprobados, responsabilidades, canales alternos, validación técnica y operativa independiente y revisión de privacidad. No se abre un piloto mediante el cierre de F13.
 
-## Puerta de cierre
-1. Aprobar domain y postgres del PR de F13.05, incluidas regresiones y carreras.
-2. Fusionar y aprobar CI de main; registrar SHA y ejecuciones en acta.
-3. Cerrar sólo sandbox/simulacros, mantener bloqueada la activación real. Próximo módulo de la Fase 2 según roadmap: Comunicación (F14), sujeto a su propio alcance.
+## Puerta de cierre acreditada
+1. CI del PR aprobado: domain y postgres, incluidas regresiones y carreras.
+2. Fusionado y CI de main aprobado. [PR #63](https://github.com/CelizD/Seguridad-Vorantheus/pull/63), [CI #254](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50832054952), [CI #255](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50832086621), commit `afd5ef7e756d08b623e0a13eb90733136436a05e` en main y [CI #256](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50832995291) aprobados (domain y postgres, 2026-12-21).
+3. F13 cerrada para sandbox/simulacros; sigue bloqueada la activación real. F14 Comunicación tiene alcance independiente.

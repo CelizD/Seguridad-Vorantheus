@@ -230,6 +230,11 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 [Guía y límites](docs/F13/04-historial-metricas.md). Migración 055; historial por periodo/puesto, métricas de entrenamiento y exportación agregada auditada sólo owner/admin, sin filas individuales. Integrada; CI #251/#252 aprobados.
 
-### F13.05 — Auditoría integral y puerta de cierre
+### F13.05 — Auditoría integral y cierre técnico sandbox
 
-[Matriz de aceptación y límites](docs/F13/05-auditoria-cierre.md). Migración 056; invariantes DB de independencia, cronología y cierre; contrato de seguridad y rollback integral. Cierre sólo para sandbox condicionado a CI y fusión; ninguna alerta real ni piloto autorizado.
+[Matriz de aceptación y límites](docs/F13/05-auditoria-cierre.md). Migración 056; invariantes DB de independencia, cronología y cierre; contrato de seguridad y rollback integral. Cierre técnico sandbox acreditado con CI #254/#255/#256; ninguna alerta real ni piloto autorizado.
+
+
+### F14.01 — Fundamentos de comunicación interna
+
+[Alcance y controles](docs/F14/01-fundamentos-comunicacion.md). Migración 057; catálogo privado de canales por instalación, administración y archivo auditados, lectura operativa limitada a asignaciones. Módulo deshabilitado por defecto; no existe envío de mensajes, alertas ni recepción en tiempo real.
