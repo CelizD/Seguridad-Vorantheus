@@ -3,3 +3,8 @@ export type IndicatorKey="coverage_gap_posts"|"maintenance_open_count"|"patrol_c
 export type IndicatorDefinition={metric_key:IndicatorKey;definition_version:1;source_module:"monitoring"|"equipment";unit:"count"|"percent";temporal_kind:"snapshot"|"period";source_enabled:boolean};
 export const INDICATOR_DEFINITIONS:Readonly<Record<IndicatorKey,Readonly<{source_module:IndicatorDefinition["source_module"];unit:IndicatorDefinition["unit"];temporal_kind:IndicatorDefinition["temporal_kind"];label:string;definition:string}>>>;
 export function validIndicatorCatalog(x:unknown):x is IndicatorDefinition[];
+
+export type IndicatorValue=IndicatorDefinition&{status:"ok"|"no_data"|"source_disabled";value:number|null;numerator:number|null;denominator:number|null};
+export type IndicatorSnapshot={as_of:string;from_day:string;to_day:string;days:7|30;rows:IndicatorValue[]};
+export function indicatorDays(x:unknown):7|30;
+export function validIndicatorSnapshot(x:unknown):x is IndicatorSnapshot;
