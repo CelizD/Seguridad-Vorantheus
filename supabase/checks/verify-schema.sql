@@ -20,6 +20,7 @@ declare
     'sv_private.coverage_weekly_slots',
     'sv_private.equipment_assets',
     'sv_private.equipment_custodies',
+    'sv_private.equipment_maintenance',
     'sv_private.guard_connectivity_checks',
     'sv_private.handover_master_reports',
     'sv_private.handover_photos',
@@ -104,7 +105,11 @@ begin
     ('public.return_equipment(uuid,uuid,uuid,text)','authenticated'),
     ('public.get_equipment_asset(uuid,uuid)','authenticated'),
     ('public.list_equipment_custodies(uuid,uuid,uuid)','authenticated'),
-    ('public.list_equipment_guards(uuid,uuid,text)','authenticated')
+    ('public.list_equipment_guards(uuid,uuid,text)','authenticated'),
+    ('public.open_equipment_maintenance(uuid,uuid,uuid,text)','authenticated'),
+    ('public.complete_equipment_maintenance(uuid,uuid,uuid,text)','authenticated'),
+    ('public.get_equipment_maintenance(uuid,uuid)','authenticated'),
+    ('public.list_equipment_maintenance(uuid,uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -115,5 +120,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 49 as expected_rls_tables, 30 as checked_rpc_permissions;
+select 'PASS' as result, 50 as expected_rls_tables, 34 as checked_rpc_permissions;
 commit;
