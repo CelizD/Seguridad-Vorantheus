@@ -190,4 +190,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía](docs/F11/02-invitaciones.md). Migración 043; referencias opacas con hash, emisión y revocación, QR local y consulta con turno confirmado. Integrada; CI #212 y #213 aprobados.
 
 ### F11.03 — Validación de llegada
-[Guía](docs/F11/03-llegada.md). Migración 044; confirmación física explícita, consumo único, vínculo transaccional y auditoría; pendiente validación CI.
+[Guía](docs/F11/03-llegada.md). Migración 044; confirmación física explícita, consumo único, vínculo transaccional y auditoría. Integrada; CI #215 y #216 aprobados.
+
+### F11.04 — Historial, seguimiento y reportes
+[Guía](docs/F11/04-seguimiento-reportes.md). Migración 045; consulta por instalación, fechas y puesto; indicadores y exportación JSON auditada sin nombres. Pendiente CI.
