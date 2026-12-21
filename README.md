@@ -160,4 +160,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F09/02-planificacion-visitas.md). Migración 034; agenda de supervisores por instalación, ventanas horarias, seguimiento y cierre atómico con checklist. Integrada; CI #166, #167 y #168 aprobados.
 
 ### F09.03 — Hallazgos y acciones correctivas
-[Guía y validación](docs/F09/03-hallazgos-correctivas.md). Migración 035; hallazgos ligados a observaciones, responsables, fecha límite, verificación y reapertura auditada. Pendiente CI.
+[Guía y validación](docs/F09/03-hallazgos-correctivas.md). Migración 035; hallazgos ligados a observaciones, responsables, fecha límite, verificación y reapertura auditada. Integrada; CI #169, #170 y #171 aprobados.
+
+### F09.04 — Evidencias e historial
+[Guía y validación](docs/F09/04-evidencias-historial.md). Migración 036; fotografías protegidas ligadas a revisión, hash, descarga autorizada e historial de acciones. Reutiliza la clave de evidencias de rondines. Pendiente CI.
