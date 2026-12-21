@@ -2,7 +2,8 @@
 import {redirect} from "next/navigation";
 import {loadContext} from "../../../lib/context";
 import {isUuid} from "../../../identity.mjs";
-import {canManageIntegrationDrafts,normalizeIntegrationDraft,validPlantRef,validAssetRef,normalizeLocalAssetCode} from "../../../integrations.mjs";
+import {canManageIntegrationDrafts,normalizeIntegrationDraft,validPlantRef,validAssetRef,normalizeLocalAssetCode,buildReconciliationBatch,validReconciliationReceipt} from "../../../integrations.mjs";
+import type {ReconciliationState} from "../../../integrations.mjs";
 const field=(f:FormData,k:string)=>{const v=f.get(k);return typeof v==="string"?v:"";};
 function finish(site:string,status:string):never{redirect("/account/integrations?"+new URLSearchParams({status,...(isUuid(site)?{site}:{})}));}
 async function owner(f:FormData){
@@ -44,4 +45,15 @@ export async function createAssetMapping(f:FormData){
  if(!code||!validAssetRef(ref))result("invalid");
  const {data,error}=await supabase.rpc("create_integration_asset_mapping",{p_org:org,p_site:site,p_draft:draft,p_request:request,p_asset_code:code,p_asset_ref:ref,p_version:1});
  result(error?.code==="42501"?"forbidden":error?.code==="23505"?"duplicate":error?.code==="22023"?"invalid":error?.code==="55000"?"plant":error||!isUuid(data)?"failed":"saved");
+}
+
+export async function reconcileDraft(_previous:ReconciliationState,f:FormData):Promise<ReconciliationState>{
+ const {supabase,org,site}=await owner(f),draft=field(f,"draft"),request=field(f,"request"),items=buildReconciliationBatch(field(f,"plant"),field(f,"references"));
+ if(!isUuid(draft)||!isUuid(request)||field(f,"confirm")!=="yes"||items===null)return {error:"Confirma la prueba y usa hasta 100 referencias ficticias distintas."};
+ const {data,error}=await supabase.rpc("reconcile_integration_draft",{p_org:org,p_site:site,p_draft:draft,p_request:request,p_items:items});
+ if(error?.code==="42501")return {error:"Sin autorización, borrador archivado o módulo deshabilitado."};
+ if(error?.code==="22023")return {error:"El lote no cumple el contrato sintético de la planta."};
+ if(error?.code==="23505")return {error:"La solicitud ya se usó con otro lote. Prepara una nueva prueba."};
+ if(error||!validReconciliationReceipt(data))return {error:"No se confirmó la prueba. Reintenta el mismo lote y solicitud."};
+ return {receipt:data};
 }

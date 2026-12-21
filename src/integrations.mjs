@@ -40,3 +40,16 @@ export function validIntegrationMappings(x){
  if((p===null||!x.equipment_enabled)&&x.assets.length)return false;
  return x.assets.every(a=>exact(a,["mapping_id","asset_code","asset_ref","contract_version","created_at","retired"])&&uuid(a.mapping_id)&&typeof a.asset_code==="string"&&/^[A-Z0-9-]{1,32}$/.test(a.asset_code)&&validAssetRef(a.asset_ref)&&a.contract_version===1&&date(a.created_at)&&typeof a.retired==="boolean");
 }
+
+export function buildReconciliationBatch(plantRef,lines){
+ if(!validPlantRef(plantRef)||typeof lines!=="string"||lines.length>4000)return null;
+ const refs=lines.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(refs.length>100||new Set(refs).size!==refs.length||!refs.every(validAssetRef))return null;
+ return refs.map(ref=>buildMaintenanceReference(plantRef,ref));
+}
+export function validReconciliationReceipt(x){
+ if(!exact(x,["run_id","evaluated_at","contract_version","local_count","input_count","matched_count","retired_count","missing_count","unknown_count","status","mode","effect"])||!uuid(x.run_id)||!date(x.evaluated_at)||x.contract_version!==1||x.mode!=="sandbox"||x.effect!=="none")return false;
+ const counts=["local_count","input_count","matched_count","retired_count","missing_count","unknown_count"];
+ if(!counts.every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||x.input_count>100||x.matched_count>x.local_count||x.matched_count>x.input_count||x.missing_count!==x.local_count-x.matched_count||x.unknown_count!==x.input_count-x.matched_count)return false;
+ return x.status===(x.local_count===0&&x.input_count===0?"no_data":x.missing_count===0&&x.unknown_count===0?"matched":"differences");
+}

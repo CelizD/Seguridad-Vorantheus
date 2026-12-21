@@ -281,3 +281,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F16.02 — Mapeo y contrato de datos
 [Alcance y controles](docs/F16/02-mapeo-contrato.md). Migración 068; correspondencias locales inmutables de instalación y activos, referencias ficticias y contrato v1 de mínimos datos. Sin conexión externa.
+
+### F16.03 — Validación y reconciliación simuladas
+[Alcance y controles](docs/F16/03-reconciliacion-simulada.md). Migración 069; lote ficticio acotado, validación exacta del contrato v1, comparación agregada, recibo idempotente y sin intercambio ni efectos operativos.

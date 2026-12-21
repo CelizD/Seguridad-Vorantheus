@@ -115,7 +115,7 @@ begin
    if has_function_privilege(r,'public.'||fn,'EXECUTE') is distinct from (r='authenticated') then raise exception 'RPC grant %',fn;end if;
   end loop;
  end loop;
- if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%integration%draft%')<>3 then raise exception 'Unexpected RPC';end if;
+ if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%integration%draft%')<>4 then raise exception 'Unexpected RPC';end if;
 end $$;
 rollback;
 select 'F16.01 optional QSS drafts, roles, tenant isolation, immutable disconnected state and audit passed' as result;

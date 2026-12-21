@@ -151,6 +151,7 @@ try {
     "supabase/migrations/202612200066_automation_integrity.sql",
     "supabase/migrations/202612200067_integration_drafts.sql",
     "supabase/migrations/202612200068_integration_mappings.sql",
+    "supabase/migrations/202612200069_integration_reconciliation.sql",
     "tests/sql/automation_rules.sql",
     "tests/sql/automation_simulations.sql",
     "tests/sql/automation_reviews.sql",
@@ -159,6 +160,7 @@ try {
     "tests/sql/f15_integral.sql",
     "tests/sql/integration_drafts.sql",
     "tests/sql/integration_mappings.sql",
+    "tests/sql/integration_reconciliation.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
