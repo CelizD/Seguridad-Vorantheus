@@ -136,3 +136,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F07.05 — Auditoría integral de cobertura
 [Matriz de aceptación y puerta de cierre](docs/F07/05-auditoria-cierre.md). Pruebas transversales y de permisos; F07 cerrada para sandbox con CI #140 y #141 aprobados.
+
+### F08.01 — Catálogo de equipo y activos
+[Alcance y validación](docs/F08/01-catalogo-equipo.md). Migración 029; módulo opt-in, permisos por instalación, alta y baja auditadas. Pendiente CI.

@@ -2,7 +2,7 @@
 export const ROLES = Object.freeze([
   "owner", "admin", "operations", "auditor", "supervisor", "monitor", "guard", "hr"
 ]);
-export const OPTIONAL_MODULES = Object.freeze(["visitors", "monitoring", "client_portal"]);
+export const OPTIONAL_MODULES = Object.freeze(["visitors", "monitoring", "client_portal", "equipment"]);
 const broad = new Set(["owner", "admin", "operations", "auditor"]);
 const scoped = new Set(["supervisor", "monitor", "guard"]);
 export function canManageStructure(membership) {
