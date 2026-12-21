@@ -14,7 +14,7 @@ supabase migration list
 supabase db push --dry-run
 ```
 
-Comprueba que el destino corresponde al proyecto nuevo y que las migraciones son precisamente las 26 de `supabase/migrations/`. Si hay una historia inesperada o una base no vacía, detente: no uses reset, repair ni include-all para forzar cambios. Cuando el destino y la lista hayan sido verificados:
+Comprueba que el destino corresponde al proyecto nuevo y que las migraciones son precisamente las 27 de `supabase/migrations/`. Si hay una historia inesperada o una base no vacía, detente: no uses reset, repair ni include-all para forzar cambios. Cuando el destino y la lista hayan sido verificados:
 
 ```sh
 supabase db push
@@ -23,7 +23,7 @@ supabase migration list
 
 Alternativa manual: aplica cada archivo SQL en orden solo en la base nueva de staging; si usas SQL Editor ten en cuenta que no registra automáticamente la historia del CLI. No mezcles métodos sin reconciliar la historia. No ejecutes `tests/sql/bootstrap.sql` o el arnés de CI contra Supabase.
 
-Ejecuta el contenido de [verify-schema.sql](../../supabase/checks/verify-schema.sql) en SQL Editor de staging. Es una comprobación de solo lectura para 45 tablas esperadas, RLS, privilegios directos y 14 permisos de RPC críticos. Si falla, no despliegues. Esta comprobación no sustituye el historial de migraciones, los tests multiempresa, los asesores del proveedor ni la validación Auth real.
+Ejecuta el contenido de [verify-schema.sql](../../supabase/checks/verify-schema.sql) en SQL Editor de staging. Es una comprobación de solo lectura para 46 tablas esperadas, RLS, privilegios directos y 19 permisos de RPC críticos. Si falla, no despliegues. Esta comprobación no sustituye el historial de migraciones, los tests multiempresa, los asesores del proveedor ni la validación Auth real.
 
 ## 2. Configurar Auth
 Activa confirmación de correo, deshabilita acceso anónimo, usa contraseña de al menos 12 caracteres y configura el origen HTTPS exacto del despliegue staging. Para confirmar altas, usa la plantilla documentada en [F01.02](../F01/02-identidad.md). Usa SMTP de pruebas autorizado. No expongas `sv_private` en los esquemas de la Data API.
