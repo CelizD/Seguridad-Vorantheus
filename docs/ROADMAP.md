@@ -180,8 +180,8 @@
 | F20.01 | Fundamentos: módulo opt-in, referencias de coordinación y permisos (CI #388/#389) |
 | F20.02 | Registro estructurado de eventos simulados y documentación mínima (CI #391/#392) |
 | F20.03 | Seguimiento y coordinación autorizada exclusivamente simulados (CI #394) |
-| F20.04 | Historial, privacidad y reportes autorizados (en desarrollo) |
-| F20.05 | Auditoría integral y cierre técnico sandbox |
+| F20.04 | Historial, privacidad y reportes autorizados (CI #397; PR #99 integrado) |
+| F20.05 | Auditoría integral y puerta de cierre técnico sandbox (en validación; [matriz](F20/05-auditoria-cierre.md)) |
 
 ## Criterios de piloto
 
