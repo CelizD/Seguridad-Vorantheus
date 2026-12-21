@@ -55,3 +55,7 @@ La suite transversal es tests/sql/f04_integral.sql. No se añade una migración 
 2. PR integrado con autorización y CI de main aprobado en el commit resultante.
 3. Documentar evidencias finales y dejar pendientes de campo abiertos; solo entonces considerar F04 cerrada para sandbox.
 4. F05: entrega/recepción de turnos, fotografías de ambos guardias, firmas y PDF maestro; no iniciar despliegue real por este cierre.
+
+## Hallazgo de auditoría — CI #65
+
+El CI #65 detectó una vulnerabilidad alta en la dependencia directa sharp 0.34.5. PostgreSQL y la suite transversal aprobaron. Se actualiza sharp a 0.35.6, ya presente en el lock como dependencia opcional de Next, consolidando los paquetes nativos y libvips de la misma versión a partir de sus registros e integridades existentes. No se deshabilita npm audit ni se usa audit fix --force. La corrección requiere nueva ejecución íntegra del CI, incluido procesamiento JPEG y PDF de rondines.
