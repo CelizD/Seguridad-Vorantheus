@@ -168,6 +168,7 @@ try {
     "supabase/migrations/202612200072_indicator_definitions.sql",
     "supabase/migrations/202612200073_indicator_values.sql",
     "supabase/migrations/202612200074_indicator_dashboard.sql",
+    "supabase/migrations/202612200075_indicator_reporting.sql",
     "tests/sql/indicator_definitions.sql",
     "tests/sql/indicator_values.sql",
   ]) {

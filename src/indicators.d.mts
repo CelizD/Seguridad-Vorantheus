@@ -12,3 +12,9 @@ export function validIndicatorSnapshot(x:unknown):x is IndicatorSnapshot;
 export type IndicatorDaily={day:string;numerator:number;denominator:number;status:"ok"|"no_data";value:number|null};
 export type IndicatorDashboard={snapshot:IndicatorSnapshot;patrol_daily:IndicatorDaily[]};
 export function validIndicatorDashboard(x:unknown):x is IndicatorDashboard;
+
+export type IndicatorReportRow=Omit<IndicatorValue,"status">&{status:IndicatorValue["status"]|"suppressed"};
+export type IndicatorReport={format:"vorantheus-indicator-report-v1";privacy_threshold:5;organization_id:string;site_id:string;as_of:string;from_day:string;to_day:string;days:7|30;rows:IndicatorReportRow[]};
+export const INDICATOR_PRIVACY_THRESHOLD:5;
+export function validIndicatorReportDays(x:unknown):x is "7"|"30";
+export function validIndicatorReport(x:unknown,org:string,site:string,days:number):x is IndicatorReport;

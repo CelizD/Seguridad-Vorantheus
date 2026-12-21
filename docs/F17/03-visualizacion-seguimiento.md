@@ -5,3 +5,5 @@ F17.02 integrada mediante PR #80; CI #330 y #331 (main) aprobados. Migración 07
 - Misma clasificación F17.02; porcentaje del periodo ponderado por total de rondines evaluables, no promedio simple de porcentajes diarios. Validación estricta cliente de fechas, orden, proyección, redondeo y reconciliación de conteos diarios con el resumen; nunca completar cifras faltantes.
 - Cobertura y mantenimiento son instantáneas al corte; no se reconstruye historia. Sin filtros por persona/puesto, perfiles, ranking, GPS, exportación o programación. Celdas pequeñas aún permiten inferencias; privacidad de reportes y política de supresión quedan para F17.04. No autoriza uso real, piloto ni producción.
 - Pruebas SQL de 7/30 días, límites UTC, ausencia de datos, cero real y reconciliación, roles, aislamiento y grants; dominio de contrato y manipulación; smoke existente de ruta protegida. El CI no acredita visualización autenticada en producción ni rendimiento bajo carga. QSS desconectado.
+
+Integrada mediante PR #81; CI #334/#335 (main) aprobados.

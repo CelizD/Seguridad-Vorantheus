@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {redirect} from "next/navigation";
 import {authConfig} from "../../../lib/config";
 import {loadContext} from "../../../lib/context";
@@ -55,6 +56,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  {row.value===null?<span className="muted">Sin datos</span>:<div className="indicator-bar"><progress value={row.value} max={100} aria-label={"Rondines completados el "+row.day}/><strong>{number(row.value)} %</strong></div>}
  </td></tr>)}</tbody></table></div></>}
  </section>
+ <p><Link className="nav-link" href={"/account/indicators/reports?"+new URLSearchParams({site:site.id,days:String(days)})} prefetch={false}>Reportes y exportación</Link></p>
  <p className="muted">Cobertura y mantenimiento describen el estado actual; no se reconstruyen ni se guardan históricos de esas instantáneas.</p>
  </>}
  </>}

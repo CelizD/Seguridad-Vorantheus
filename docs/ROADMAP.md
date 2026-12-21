@@ -145,7 +145,7 @@
 | --- | --- |
 | F17.01 | Fundamentos: catálogo v1 de indicadores, opt-in, roles y fuentes (CI #326) |
 | F17.02 | Motor de cálculo agregado, ventanas y manejo de ausencia de datos (CI #330/#331) |
-| F17.03 | Visualización y seguimiento por instalación y periodo |
+| F17.03 | Visualización y seguimiento por instalación y periodo (CI #334/#335) |
 | F17.04 | Reportes, privacidad y exportación autorizada |
 | F17.05 | Auditoría integral y cierre técnico sandbox |
 
