@@ -25,7 +25,7 @@ const count=x=>Number.isSafeInteger(x)&&x>=0;
 export function validIndicatorSnapshot(x){
  if(!exact(x,["as_of","from_day","to_day","days","rows"])||![7,30].includes(x.days)||typeof x.as_of!=="string"||!Number.isFinite(Date.parse(x.as_of))||!Array.isArray(x.rows))return false;
  const end=new Date(x.as_of);if(x.to_day!==end.toISOString().slice(0,10))return false;
- end.setUTCDate(end.getUTCDate()-x.days+1);if(x.from_day!==end.toISOString().slice(0,10))return false;
+ end.setUTCDate(end.getUTCDate()-x.days+1);if(!Number.isFinite(end.getTime())||x.from_day!==end.toISOString().slice(0,10))return false;
  const keys=["metric_key","definition_version","source_module","unit","temporal_kind","source_enabled","status","value","numerator","denominator"];
  if(!x.rows.every(r=>exact(r,keys)))return false;
  const definitions=x.rows.map(({status,value,numerator,denominator,...d})=>d);
@@ -42,4 +42,21 @@ export function validIndicatorSnapshot(x){
   const n=BigInt(r.numerator),d=BigInt(r.denominator);
   return r.value===Number((20000n*n+d)/(2n*d))/100;
  });
+}
+
+export function validIndicatorDashboard(x){
+ if(!exact(x,["snapshot","patrol_daily"])||!validIndicatorSnapshot(x.snapshot)||!Array.isArray(x.patrol_daily))return false;
+ const s=x.snapshot,patrol=s.rows.find(r=>r.metric_key==="patrol_completion_pct");
+ if(!patrol.source_enabled)return x.patrol_daily.length===0;
+ if(x.patrol_daily.length!==s.days)return false;
+ const day=new Date(s.from_day+"T00:00:00Z");if(!Number.isFinite(day.getTime()))return false;
+ let n=0n,d=0n;
+ for(const r of x.patrol_daily){
+  if(!exact(r,["day","numerator","denominator","status","value"])||r.day!==day.toISOString().slice(0,10)||!count(r.numerator)||!count(r.denominator)||r.numerator>r.denominator)return false;
+  const a=BigInt(r.numerator),b=BigInt(r.denominator);n+=a;d+=b;
+  if(r.denominator===0){if(r.status!=="no_data"||r.value!==null)return false;}
+  else if(r.status!=="ok"||r.value!==Number((20000n*a+b)/(2n*b))/100)return false;
+  day.setUTCDate(day.getUTCDate()+1);
+ }
+ return n===BigInt(patrol.numerator)&&d===BigInt(patrol.denominator);
 }

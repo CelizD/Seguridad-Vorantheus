@@ -165,6 +165,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f16_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f16_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200072_indicator_definitions.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200073_indicator_values.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200074_indicator_dashboard.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/indicator_definitions.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/indicator_values.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql

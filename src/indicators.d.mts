@@ -8,3 +8,7 @@ export type IndicatorValue=IndicatorDefinition&{status:"ok"|"no_data"|"source_di
 export type IndicatorSnapshot={as_of:string;from_day:string;to_day:string;days:7|30;rows:IndicatorValue[]};
 export function indicatorDays(x:unknown):7|30;
 export function validIndicatorSnapshot(x:unknown):x is IndicatorSnapshot;
+
+export type IndicatorDaily={day:string;numerator:number;denominator:number;status:"ok"|"no_data";value:number|null};
+export type IndicatorDashboard={snapshot:IndicatorSnapshot;patrol_daily:IndicatorDaily[]};
+export function validIndicatorDashboard(x:unknown):x is IndicatorDashboard;
