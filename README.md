@@ -16,7 +16,7 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F03.03 — Evidencias con ocultamiento manual, informe PDF y limpieza transaccional.
 - F03.04 — Cola local de rondines, fotos protegidas, recuperación y recibos.
 - F04.01 — Consignas por instalación/puesto, versiones y confirmación de lectura.
-- Siguiente: F04.02, bitácora digital.
+- F04.02 — Bitácora digital (implementación inicial; validación pendiente).
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -83,3 +83,6 @@ Una ruta iniciada y abierta en línea admite capturas offline; cola IndexedDB, r
 
 ### F04.01 — Consignas operativas
 Publicación de indicaciones por instalación o puesto, revisiones inmutables y confirmaciones únicas de lectura; consulta de supervisor por asignación y PWA de operador. [Guía y alcance](docs/F04/01-consignas-operativas.md). Aplicar migración 012 después de 011.
+
+### F04.02 — Bitácora digital
+Entradas vinculadas al turno confirmado y consulta por ámbito. [Guía inicial](docs/F04/02-bitacora-digital.md). Migración 013 tras 012; no aplicar en producción sin validación.
