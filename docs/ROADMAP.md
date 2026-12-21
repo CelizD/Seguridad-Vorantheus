@@ -136,8 +136,8 @@
 | F16.01 | Fundamentos: catálogo opt-in y borradores locales QSS sin conexión |
 | F16.02 | Mapeo autorizado de instalaciones y activos, contrato de datos mínimo |
 | F16.03 | Validación y reconciliación simuladas, sin intercambio real |
-| F16.04 | Historial, seguimiento y privacidad de integraciones |
-| F16.05 | Auditoría integral y cierre técnico sandbox; conexión real requiere autorización independiente |
+| F16.04 | Historial, seguimiento y privacidad de integraciones (CI #317/#318) |
+| F16.05 | Auditoría integral y puerta de cierre sandbox (en validación; [matriz](F16/05-auditoria-cierre.md)); conexión real requiere autorización independiente |
 
 ## Fase 3 (5 módulos)
 
