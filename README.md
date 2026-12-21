@@ -242,4 +242,9 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F14.02 — Mensajería interna autorizada
 
-[Alcance y controles](docs/F14/02-mensajeria-interna.md). Migración 058; mensajes de texto por canal activo, roles y ámbitos comprobados en servidor, recibo idempotente y auditoría sin contenido, hilos paginados y pruebas concurrentes. Sin entrega o lectura confirmada, alertas ni notificaciones.
+[Alcance y controles](docs/F14/02-mensajeria-interna.md). Migración 058; mensajes de texto por canal activo, roles y ámbitos comprobados en servidor, recibo idempotente y auditoría sin contenido, hilos paginados y pruebas concurrentes. Integrada; CI #262/#263/#264 aprobados. Sin entrega garantizada, alertas ni notificaciones.
+
+
+### F14.03 — Recepción, lectura y seguimiento operativo
+
+[Alcance y controles](docs/F14/03-recepcion-seguimiento.md). Migración 059; acuses explícitos de lectura, bandeja de pendientes personales y conteos limitados por rol, sin nombres de lectores ni entrega garantizada. Auditoría atómica, concurrencia y controles de ámbito.

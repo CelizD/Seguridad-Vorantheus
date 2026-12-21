@@ -14,5 +14,5 @@ F14.01 integrada mediante [PR #64](https://github.com/CelizD/Seguridad-Vorantheu
 ## Evidencias
 Pruebas de dominio y smoke de rutas protegidas; PostgreSQL: aislamiento entre dos empresas e instalaciones, permisos de comunicados, cursor, límites de entrada, rollback, proyección, auditoría sin cuerpo, archivo, revocación, inmutabilidad y grants. Tres pruebas concurrentes observan bloqueo real de Postgres: archivo antes de envío (REPEATABLE READ), envío antes de archivo y repetición simultánea del mismo UUID. No son pruebas de capacidad.
 
-## Límites y siguiente incremento
-No hay acuse de entrega o lectura, notificación externa, tiempo real, seguimiento de emergencia, adjuntos, moderación, eliminación/retención definida, límites de frecuencia, búsqueda ni exportación. El módulo sigue deshabilitado por defecto. No usar datos reales en sandbox. Previo a piloto se requieren controles de abuso/capacidad, privacidad y retención, Auth real, UX, recuperación y operación. F14.03 propondrá recepción y seguimiento explícito de lectura.
+## Límites de F14.02
+No hay acuse de entrega o lectura, notificación externa, tiempo real, seguimiento de emergencia, adjuntos, moderación, eliminación/retención definida, límites de frecuencia, búsqueda ni exportación. El módulo sigue deshabilitado por defecto. No usar datos reales en sandbox. Previo a piloto se requieren controles de abuso/capacidad, privacidad y retención, Auth real, UX, recuperación y operación. La recepción y confirmación explícita se documentan en [F14.03](03-recepcion-seguimiento.md).

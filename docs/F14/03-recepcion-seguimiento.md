@@ -1,0 +1,17 @@
+# F14.03 — Recepción, lectura y seguimiento operativo
+
+F14.02 integrada mediante [PR #65](https://github.com/CelizD/Seguridad-Vorantheus/pull/65); [CI #262](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50834747486), [CI #263](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50834770701) y [CI #264 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50835688868) aprobados.
+
+## Modelo y autorización
+- Migración 059: recibos inmutables de lectura explícita con FK compuesta empresa/instalación/canal/mensaje, actor y rol derivados de sesión y membresía vigente. Un acuse por usuario y mensaje ajeno. Sin acuse del propio mensaje ni en nombre de otra persona. El trigger impide acuse propio o anterior al almacenamiento, sin prometer defensa contra superusuarios.
+- Tres nuevas RPC SECURITY DEFINER con search_path vacío, acceso sólo authenticated, tabla privada con RLS sin grants directos. Se mantiene el contrato de F14.02. Helper compartido de bloqueo de alcance para publicación y confirmación, incluida la asignación de roles operativos. Las confirmaciones siguen permitidas al leer comunicados (aunque no se pueda publicar en ellos). Archivo y revocación impiden nuevas operaciones, incluso reintentos.
+- Confirmación deliberada mediante acción separada; abrir, actualizar o paginar un hilo no crea acuses. El reintento idéntico devuelve el mismo recibo; auditoría atómica sin contenido, actor registrado internamente. El servidor verifica la identidad; no se acredita comprensión o lectura física.
+- Bandeja por instalación y canal con pendientes personales de confirmar, excluye mensajes propios, muestra máximo 100+; incluye todos los mensajes accesibles sin acuse, incluso anteriores a la asignación. No hay destinatarios individuales ni lista de entrega esperada.
+- Hilo paginado con estado propio, hora de confirmación personal y número de confirmaciones registradas sólo para autor del mensaje o propietario/administrador. Sin identificadores de otros lectores ni historial individual de terceros. El conteo incluye confirmaciones históricas aunque la persona ya no esté asignada, no es una tasa de entrega o de cobertura. Inferencias por conteos pequeños son posibles; no es anonimización.
+- No se muestran pendientes de canales archivados; se preservan mensajes y acuses. Desactivar módulo bloquea consultas.
+
+## Pruebas
+SQL: pendiente inicial, apertura sin acuse, permisos de comunicado, rechazo propio y cruzado, idempotencia, rollback, conteos acotados, privacidad, revocaciones, archivo, inmutabilidad, cronología, auditoría y mínimo privilegio. Tres carreras PostgreSQL con bloqueo observado: archivo antes de acuse (REPEATABLE READ), acuse antes de archivo, acuse duplicado simultáneo. Pruebas de dominio para etiqueta de pendiente acotado y regresión web/PWA de rutas protegidas. No se acredita desempeño a escala ni uso autenticado en navegador con datos reales.
+
+## Límites
+Recepción por consulta manual, no entrega confirmada, push, despacho, tiempo real, emergencia, atención humana garantizada, cola offline, escalamiento o SLA. Las consultas actuales muestran estado al momento de la solicitud; no revocan datos ya vistos. El módulo conserva su opt-in y el entorno es sandbox, sin datos reales. F14.04 propondrá historial y privacidad, con alcance y retención revisados; protección contra abuso, capacidad, Auth real, moderación, dispositivos y políticas de privacidad siguen pendientes antes de piloto.
