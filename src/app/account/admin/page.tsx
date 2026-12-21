@@ -39,7 +39,7 @@ export default async function CompanyAdmin({searchParams}:{searchParams:Promise<
   const {status}=await searchParams;
   return <AdminShell title={selected.name} description={"Configuración empresarial · "+roleLabels[selected.role]} email={user.email??""}>
     {typeof status==="string"&&Object.hasOwn(messages,status)&&<div className="notice" role="status">{messages[status]}</div>}
-    <div className="section-nav"><Link className="nav-link" href="/account">Volver a empresas e invitaciones</Link><Link className="nav-link" href="/account/audit">Consultar auditoría</Link></div>
+    <div className="section-nav"><Link className="nav-link" href="/account">Volver a empresas e invitaciones</Link><Link className="nav-link" href="/account/audit">Consultar auditoría</Link>{owner&&<Link className="nav-link" href="/account/admin/client-access" prefetch={false}>Accesos de clientes</Link>}</div>
     <div className="account-grid">
       <section className="card"><h2>Datos de la empresa</h2><p className="muted">{owner?"Actualiza el nombre visible de la organización.":"Solo el propietario puede editar los datos de la empresa."}</p>
        <form className="form" action={saveCompanyName}><input type="hidden" name="organization" value={org}/><label>Nombre<input name="name" defaultValue={selected.name} required maxLength={160} disabled={!owner}/></label>{owner&&<button>Guardar nombre</button>}</form>

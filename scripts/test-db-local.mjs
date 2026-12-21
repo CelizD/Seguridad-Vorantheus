@@ -50,6 +50,8 @@ try {
     "tests/sql/monitoring.sql",
     "supabase/migrations/202612200022_monitoring_locations.sql",
     "tests/sql/monitoring_locations.sql",
+    "supabase/migrations/202612200023_client_portal.sql",
+    "tests/sql/client_portal.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
