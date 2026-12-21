@@ -316,4 +316,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F18/03-autorizacion-trazabilidad.md). Migración 078; pase administrativo de un uso, ámbito exacto, vigencia, revocación y consumo auditado enlazado a observación. Sin acceso físico automático. Integrada mediante PR #87; CI #359 aprobado.
 
 ### F18.04 — Historial, seguimiento, privacidad y reportes autorizados
-[Alcance y controles](docs/F18/04-historial-reportes.md). Migración 079; historial acotado por instalación, reportes de observaciones y pases minimizados y exportación JSON auditada. Pendiente de CI.
+[Alcance y controles](docs/F18/04-historial-reportes.md). Migración 079; historial acotado por instalación, reportes de observaciones y pases minimizados y exportación JSON auditada. Integrada; CI #362 aprobado.
+
+### F18.05 — Auditoría integral y puerta de cierre
+[Matriz de aceptación y riesgos](docs/F18/05-auditoria-cierre.md). Contrato de 14 RPC, pruebas de fallo de auditoría, paginación, privacidad, revocación y cuatro carreras concurrentes. Pendiente de CI y cierre formal sandbox; no autoriza piloto ni producción.
