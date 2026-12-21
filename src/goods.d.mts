@@ -28,3 +28,11 @@ export function normalizeGoodsAuthorization(code:unknown,direction:unknown,quant
 export function validGoodsAuthorizationPreview(x:unknown):x is GoodsAuthorizationPreview;
 export function validGoodsAuthorization(x:unknown):x is GoodsAuthorization;
 export function validGoodsMovementAccess(x:unknown):x is GoodsMovementAccess;
+
+export type GoodsHistory=Omit<GoodsMovement,"document_kind"|"document_ref">&{linked:boolean};
+export type GoodsReportKey="available"|"consumed"|"entry_linked"|"entry_unlinked"|"exit_linked"|"exit_unlinked"|"expired"|"revoked"|"unavailable";
+export type GoodsReport={format:"vorantheus-goods-report-v1";privacy_threshold:5;organization_id:string;site_id:string;days:7|30;from_day:string;to_day:string;as_of:string;rows:{key:GoodsReportKey;status:"ok"|"suppressed";count:number|null}[]};
+export const goodsReportKeys:readonly GoodsReportKey[];
+export function validGoodsReportDays(x:unknown):x is "7"|"30";
+export function validGoodsHistory(x:unknown):x is GoodsHistory;
+export function validGoodsReport(x:unknown,org:string,site:string,days:number):x is GoodsReport;

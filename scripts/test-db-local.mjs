@@ -177,6 +177,7 @@ try {
     "tests/sql/goods_catalog.sql",
     "supabase/migrations/202612200077_goods_movements.sql",
     "supabase/migrations/202612200078_goods_authorizations.sql",
+    "supabase/migrations/202612200079_goods_history.sql",
     "tests/sql/goods_movements.sql",
     "tests/sql/goods_authorizations.sql",
   ]) {

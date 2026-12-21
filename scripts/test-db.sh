@@ -175,6 +175,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200076_good
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/goods_catalog.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200077_goods_movements.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200078_goods_authorizations.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200079_goods_history.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/goods_movements.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/goods_authorizations.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql

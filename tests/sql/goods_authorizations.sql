@@ -146,7 +146,41 @@ begin
  begin perform public.revoke_goods_authorization(a,si,current_setting('ga.pass')::uuid);raise exception 'Consumed revoked';exception when object_not_in_prerequisite_state then null;end;
  if not exists(select 1 from public.list_goods_authorizations(a,si) where authorization_id=current_setting('ga.pass')::uuid and state='consumed' and movement_id=current_setting('ga.receipt')::uuid) then raise exception 'Consumed management missing';end if;
 end $$;
+-- F18.04: manager-only minimized history, report and transactional export.
+do $$ declare a uuid:=current_setting('ga.a')::uuid;si uuid:=current_setting('ga.site')::uuid;x jsonb;y jsonb;m record;
+begin
+ if (select count(*) from public.list_goods_history(a,si,7))<>3 then raise exception 'History count';end if;
+ select * into m from public.list_goods_history(a,si,7) limit 1;
+ if (select count(*) from public.list_goods_history(a,si,7,m.recorded_at,m.movement_id))<>2 then raise exception 'History cursor';end if;
+ if exists(select 1 from public.list_goods_history(a,si,7) h where to_jsonb(h) ?| array['document_ref','actor_user_id','request_id','authorization_id','shift_id']) then raise exception 'History leaked';end if;
+ x:=public.get_goods_report(a,si,7);y:=public.export_goods_report(a,si,7);
+ if x is distinct from y or jsonb_array_length(x->'rows')<>9 or exists(select 1 from jsonb_array_elements(x->'rows') r where (r->>'count')::int between 1 and 4)
+ or not exists(select 1 from jsonb_array_elements(x->'rows') r where r->>'key'='exit_linked' and r->>'status'='suppressed' and r->'count'='null'::jsonb) then raise exception 'Report privacy';end if;
+ begin perform public.get_goods_report(a,si,8);raise exception 'Invalid period';exception when invalid_parameter_value then null;end;
+ begin perform public.export_goods_report(a,gen_random_uuid(),7);raise exception 'Cross site';exception when insufficient_privilege then null;end;
+ begin perform public.list_goods_history(current_setting('ga.b')::uuid,si,7);raise exception 'Cross tenant';exception when insufficient_privilege then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000893',true);
+do $$ declare a uuid:=current_setting('ga.a')::uuid;si uuid:=current_setting('ga.site')::uuid;
+begin
+ begin perform public.list_goods_history(a,si,7);raise exception 'Operator history';exception when insufficient_privilege then null;end;
+ begin perform public.get_goods_report(a,si,7);raise exception 'Operator report';exception when insufficient_privilege then null;end;
+ begin perform public.export_goods_report(a,si,7);raise exception 'Operator export';exception when insufficient_privilege then null;end;
+end $$;
 reset role;
+do $$ declare r text;s text;
+begin
+ foreach s in array array['list_goods_history(uuid,uuid,integer,timestamptz,uuid)','get_goods_report(uuid,uuid,integer)','export_goods_report(uuid,uuid,integer)'] loop
+  if not exists(select 1 from pg_proc p where p.oid=to_regprocedure('public.'||s) and p.prosecdef and exists(select 1 from unnest(p.proconfig) c(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')) then raise exception 'History RPC not hardened %',s;end if;
+  foreach r in array array['anon','authenticated','service_role'] loop
+   if has_function_privilege(r,'public.'||s,'EXECUTE') is distinct from (r='authenticated') then raise exception 'History RPC grant % %',s,r;end if;
+  end loop;
+ end loop;
+ foreach r in array array['anon','authenticated','service_role'] loop
+  if has_function_privilege(r,'sv_private.require_goods_history(uuid,uuid,integer)','EXECUTE') or has_function_privilege(r,'sv_private.goods_report(uuid,uuid,integer)','EXECUTE') then raise exception 'Private history grant %',r;end if;
+ end loop;
+ if (select count(*) from sv_private.audit_events where entity_type='goods_report' and action='export' and organization_id=current_setting('ga.a')::uuid)<>1 then raise exception 'Missing or duplicate export audit';end if;
+end $$;
 set constraints all immediate;
 do $$ declare a uuid:=current_setting('ga.a')::uuid;p uuid:=current_setting('ga.pass')::uuid;r text;f text;
 begin

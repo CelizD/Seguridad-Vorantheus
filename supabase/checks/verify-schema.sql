@@ -251,7 +251,10 @@ begin
     ('public.list_goods_authorizations(uuid,uuid)','authenticated'),
     ('public.validate_goods_authorization(uuid,uuid,uuid)','authenticated'),
     ('public.record_authorized_goods_movement(uuid,uuid,uuid,text,text,integer,text,text,boolean,uuid)','authenticated'),
-    ('public.list_shift_goods_movement_access(uuid,uuid)','authenticated')
+    ('public.list_shift_goods_movement_access(uuid,uuid)','authenticated'),
+    ('public.list_goods_history(uuid,uuid,integer,timestamptz,uuid)','authenticated'),
+    ('public.get_goods_report(uuid,uuid,integer)','authenticated'),
+    ('public.export_goods_report(uuid,uuid,integer)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -262,5 +265,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 82 as expected_rls_tables, 144 as checked_rpc_permissions;
+select 'PASS' as result, 82 as expected_rls_tables, 147 as checked_rpc_permissions;
 commit;
