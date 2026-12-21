@@ -23,5 +23,5 @@ export async function retireEquipment(f:FormData){
  const {supabase,org,site}=await manager(f),asset=field(f,"asset");
  if(!isUuid(asset)||field(f,"confirm")!=="yes")finish(site,"invalid");
  const {error}=await supabase.rpc("retire_equipment",{p_org:org,p_asset:asset});
- finish(site,error?"failed":"retired");
+ finish(site,error?.code==="55000"?"custody":error?"failed":"retired");
 }
