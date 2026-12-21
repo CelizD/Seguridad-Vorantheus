@@ -1,7 +1,7 @@
 # F17.05 — Auditoría integral y puerta de cierre formal
-Estado: en validación para cierre técnico exclusivamente en sandbox. No se autoriza piloto ni producción.
+Estado: cerrado técnicamente el 2026-12-21 exclusivamente en sandbox. No se autoriza piloto ni producción.
 F17.04 integrada mediante [PR #82](https://github.com/CelizD/Seguridad-Vorantheus/pull/82), [CI #338](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50884689670) y [CI #339 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50885043772) aprobados; commit `d6ce82a9e3b16c5190026601d62f3f6f5511c378`.
-| Control | Evidencia automatizada exigida en este PR |
+| Control | Evidencia automatizada acreditada |
 | --- | --- |
 | Contrato SQL | f17_contract.sql: cinco RPC SECURITY DEFINER con search_path vacío, grant authenticated exclusivo y volatilidad esperada; cuatro helpers no expuestos, seis fuentes/ledger privados RLS sin grants directos, trigger opt-in e índices válidos. |
 | F17.01 | Catálogo fijo v1, tres indicadores, fuentes independientes, empresa activa, instalación propia, membresía y rol actual mediante indicator_definitions.sql. |
@@ -17,7 +17,7 @@ F17.04 integrada mediante [PR #82](https://github.com/CelizD/Seguridad-Vorantheu
 - La lectura usa una instantánea de sentencia; exportación bloquea autorización, ámbito y módulos y recalcula antes de auditar. Las pruebas concurrentes verifican intercalaciones concretas, no garantizan ausencia total de carreras, revocación de tokens de Auth real, ni carga.
 - No se añade migración: la auditoría ejercita 072–075; los fixtures son sintéticos y se prohíbe dirigir las pruebas a producción. La prueba integral revierte su trigger de fallo de auditoría y todos sus datos.
 - Antes de piloto: probar Supabase Auth/Data API real, navegación autenticada y descarga real, revocación de sesiones, análisis de carga/consultas, abuso y límites, monitorización, restauración, retención, privacidad y reglas de acceso a copias. Requiere autorización independiente.
-## Puerta de cierre pendiente
-1. Acreditar todos los trabajos y pasos CI del PR de F17.05 (incluidas las tres carreras y los contratos).
-2. Fusionar sólo tras CI aprobado y autorización; validar CI de main y registrar evidencia exacta.
-3. Emitir acta final para sandbox, mantener QSS desconectado. La fase 3 queda sujeta al roadmap y a nuevo alcance autorizado.
+## Puerta de cierre acreditada
+1. [PR #83](https://github.com/CelizD/Seguridad-Vorantheus/pull/83), [CI #342](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50885854618): domain y postgres aprobados con todos sus pasos, incluida la suite SQL integral y las tres carreras.
+2. Fusión autorizada a main: commit `a055fac42ccec9680f4b5687061e7b0347139c02`. [CI #343 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50886502379): domain y postgres aprobados.
+3. Cierre exclusivamente sandbox. Sin piloto, producción ni conexión real QSS; se mantienen riesgos residuales y restricciones. F17 completa los once módulos previstos de Fase 2 a nivel técnico sandbox. Siguiente módulo del roadmap: F18 — Activos y mercancías.
