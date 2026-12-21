@@ -8,7 +8,7 @@ import {VEHICLE_TYPES,VEHICLE_USAGES,vehicleState} from "../../../vehicles.mjs";
 import {registerVehicle,retireVehicle} from "./actions";
 export const dynamic="force-dynamic";
 type Vehicle={vehicle_id:string;vehicle_code:string;plate:string;country_code:string;region_code:string;vehicle_type:string;usage_type:string;created_at:string;retired_at:string|null};
-const messages:Record<string,string>={saved:"Vehículo registrado.",retired:"Baja definitiva registrada. Se conserva el historial.",duplicate:"El código o matrícula de esa jurisdicción ya está reservado, o la solicitud tiene datos diferentes.",invalid:"Revisa los campos.",failed:"No se confirmó la operación. Consulta el catálogo antes de reintentar.",selection:"Cambió la empresa seleccionada."};
+const messages:Record<string,string>={saved:"Vehículo registrado.",retired:"Baja definitiva registrada. Se conserva el historial.",duplicate:"El código o matrícula de esa jurisdicción ya está reservado, o la solicitud tiene datos diferentes.",present:"El vehículo está presente. Registra su salida antes de darlo de baja.",invalid:"Revisa los campos.",failed:"No se confirmó la operación. Consulta el catálogo antes de reintentar.",selection:"Cambió la empresa seleccionada."};
 export default async function Page({searchParams}:{searchParams:Promise<{site?:string;state?:string;type?:string;usage?:string;after?:string;status?:string}>}){
  if(!authConfig())redirect("/?status=config");
  const {selected,user,supabase}=await loadContext(),q=await searchParams;

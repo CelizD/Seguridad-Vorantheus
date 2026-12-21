@@ -26,5 +26,5 @@ export async function retireVehicle(f:FormData){
  if(!isUuid(id)||field(f,"confirm")!=="yes")finish(site,"invalid");
  const {error}=await supabase.rpc("retire_vehicle",{p_org:org,p_site:site,p_vehicle:id});
  if(error?.code==="42501")redirect("/account?status=forbidden");
- finish(site,error?"failed":"retired");
+ finish(site,error?.code==="55000"?"present":error?"failed":"retired");
 }

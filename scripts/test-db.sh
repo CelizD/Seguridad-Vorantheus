@@ -94,6 +94,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200044_visi
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200045_visitor_reporting.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200046_visitor_integrity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200047_vehicle_catalog.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200048_vehicle_movements.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_templates.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_responses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_distribution.sql
@@ -107,6 +108,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/visitor_reporting.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f11_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f11_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/vehicle_catalog.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/vehicle_movements.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -115,3 +117,5 @@ bash scripts/test-db-supervision-concurrency.sh
 bash scripts/test-db-forms-concurrency.sh
 
 bash scripts/test-db-visitors-concurrency.sh
+
+bash scripts/test-db-vehicle-movements-concurrency.sh
