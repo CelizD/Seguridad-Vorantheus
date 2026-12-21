@@ -301,4 +301,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Panel, serie diaria y controles](docs/F17/03-visualizacion-seguimiento.md). Migración 074; resumen y serie diaria consistentes por instalación/ventana UTC, tabla accesible y barras, sin históricos inventados de instantáneas. Integrada; CI #334/#335 aprobados.
 
 ### F17.04 — Reportes, privacidad y exportación autorizada
-[Controles y privacidad](docs/F17/04-reportes-privacidad.md). Migración 075; reportes agregados, supresión de grupos pequeños y exportación JSON autorizada/auditada. Validación pendiente.
+[Controles y privacidad](docs/F17/04-reportes-privacidad.md). Migración 075; reportes agregados, supresión de grupos pequeños y exportación JSON autorizada/auditada. Integrada; CI #338/#339 aprobados.
+
+### F17.05 — Auditoría integral y puerta de cierre
+[Matriz de aceptación y riesgos](docs/F17/05-auditoria-cierre.md). Contrato de cinco RPC, privacidad de fuentes, auditoría fail-closed, pruebas integrales, concurrencia y seguridad HTTP. Cierre condicionado al CI completo y fusión; no autoriza piloto ni producción.
