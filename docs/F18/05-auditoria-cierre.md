@@ -1,9 +1,9 @@
 # F18.05 — Auditoría integral, pruebas de seguridad y puerta de cierre formal
-Estado: en revisión; no se declara cerrada F18 hasta aprobar el CI de este PR, integrarlo a main y acreditar el CI de main. Exclusivamente sandbox; no piloto ni producción.
+Estado: cerrado técnicamente el 2026-12-21 exclusivamente en sandbox. No se autoriza piloto ni producción.
 
-F18.04 integrada mediante [PR #88](https://github.com/CelizD/Seguridad-Vorantheus/pull/88), [CI #362](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50894064555) aprobado, commit `a3092f166b3221f03220e86c94e88207e2b3e2ab`. [CI #363 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50894461248): verificar conclusión antes de cierre.
+F18.04 integrada mediante [PR #88](https://github.com/CelizD/Seguridad-Vorantheus/pull/88), [CI #362](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50894064555) aprobado, commit `a3092f166b3221f03220e86c94e88207e2b3e2ab`. [CI #363 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50894461248): aprobado.
 
-| Control | Evidencia a acreditar en CI |
+| Control | Evidencia automatizada acreditada |
 | --- | --- |
 | Contrato SQL | f18_contract.sql: 14 RPC públicas con SECURITY DEFINER, search_path vacío, volatilidad y grants; 10 helpers privados; tres tablas de bienes y fuentes RLS sin acceso directo; opt-in, triggers, índices y FKs recíprocas. |
 | F18.01 | goods_catalog.sql: catálogo por empresa/instalación, opt-in, unidades y tipos acotados, alta idempotente, retiro irreversible y auditoría. |
@@ -22,7 +22,7 @@ F18.04 integrada mediante [PR #88](https://github.com/CelizD/Seguridad-Vorantheu
 - La concurrencia verifica cuatro intercalaciones concretas y no garantiza ausencia de todas las carreras, carga o abuso. La auditoría no cambia migraciones 076–079 ni habilita fuentes externas o datos reales.
 - Antes de piloto: verificar Supabase Auth/Data API y revocación reales, navegador autenticado y descarga autorizada, retención, monitoreo, recuperación, carga, pruebas de abuso y revisión de privacidad/procedimientos. Requiere autorización independiente.
 
-## Puerta de cierre
-1. Aprobar los trabajos domain y postgres del PR de F18.05, incluidas pruebas integrales y cuatro carreras.
-2. Fusionar a main sólo con CI aprobado, verificar nuevo CI y registrar PR, commits y evidencias.
-3. Emitir cierre técnico sandbox y conservar riesgos residuales; no declarar piloto/producción ni conexión QSS. Siguiente módulo: F19 — Paquetería, según roadmap.
+## Puerta de cierre acreditada
+1. [PR #89](https://github.com/CelizD/Seguridad-Vorantheus/pull/89), [CI #365](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50895132861): domain y postgres aprobados; 127/127 pruebas de dominio, npm audit sin vulnerabilidades detectadas, typecheck, build, web y PWA. Logs acreditan contrato de 14 RPC y diez helpers, pruebas integrales de rollback, paginación, privacidad, revocación y auditoría, y cuatro carreras concurrentes.
+2. Fusión autorizada a main: commit `5b4cb054c5782647e25ecc1f7fdd9e67e1b12366`. [CI #366 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50895661504) aprobado en ambos trabajos.
+3. Cierre exclusivamente sandbox. Se conservan riesgos residuales y restricciones; sin piloto, producción ni conexión QSS. Siguiente módulo: F19 — Paquetería.

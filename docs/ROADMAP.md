@@ -153,15 +153,15 @@
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
 
-### F18 — Activos y mercancías (en desarrollo, sandbox)
+### F18 — Activos y mercancías (cierre técnico sandbox)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
 | F18.01 | Fundamentos: catálogo de referencias, tipos, unidades y permisos (CI #348/#350) |
 | F18.02 | Registro de movimientos de bienes y documentación mínima (CI #353/#354) |
 | F18.03 | Validaciones de acceso, autorización y trazabilidad (CI #359) |
-| F18.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #362) |
-| F18.05 | Auditoría integral y puerta de cierre técnico sandbox (en revisión; [matriz](F18/05-auditoria-cierre.md)) |
+| F18.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #362/#363) |
+| F18.05 | Auditoría integral y cierre técnico sandbox (CI #365/#366; [acta](F18/05-auditoria-cierre.md)) |
 
 ## Criterios de piloto
 
