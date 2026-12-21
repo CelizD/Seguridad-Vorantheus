@@ -205,4 +205,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía](docs/F12/02-movimientos.md). Migración 048; entrada física confirmada por matrícula, presencia única, salida por turno del mismo puesto, trazabilidad e integridad transaccional. Integrada; CI #228 y #229 aprobados.
 
 ### F12.03 — Validación de accesos y vínculo con visitantes
-[Guía](docs/F12/03-validacion-accesos.md). Migración 049; consulta previa y revalidación, asociación inmutable de visita del puesto, política por uso y auditoría, pendiente CI.
+[Guía](docs/F12/03-validacion-accesos.md). Migración 049; consulta previa y revalidación, asociación inmutable de visita del puesto, política por uso y auditoría. Integrada; CI #231 y #232 aprobados.
+
+### F12.04 — Seguimiento, historial y reportes
+[Guía](docs/F12/04-seguimiento-reportes.md). Migración 050; historial, presencia actual, filtros y exportación JSON auditada y minimizada. Pendiente CI.
