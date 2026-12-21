@@ -20,7 +20,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F04.03 — Registro manual de visitantes, integrado; CI aprobado.
 - F04.04 — Gestión de incidentes, integrada; CI aprobado.
 - F04.05 — Auditoría transversal; F04 cerrada para sandbox (CI #68 aprobado).
-- F05.01 — Núcleo de preparación/recepción de relevos (implementación inicial; CI pendiente).
+- F05 — Preparación y recepción de relevos, fotos, firmas, PDF maestro y auditoría integral.
+- F06 — Monitoreo, ubicación puntual, portal del cliente, alertas y estadísticas; candidato de validación de piloto.
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -113,4 +114,7 @@ Trazado individual con consentimiento explícito, foto propia confirmada, regist
 Consolidación de asistencia, bitácora, conteos y movimientos de visitantes, incidentes, referencias verificables de rondines, fotografías y firmas. Acceso exclusivo de supervisión por instalación o administración. [Guía](docs/F05/04-pdf-maestro.md). Migración 019 tras 018; CI #87 y #88 aprobados; validación de campo pendiente.
 
 ### F05.05 — Auditoría integral y cierre
-[Acta de validación y matriz de aceptación](docs/F05/05-auditoria-cierre.md). Pruebas transversales, catálogo de permisos, revocación y hardening del commit del PDF maestro (migración 020). Cierre pendiente de CI e integración; no autoriza producción.
+[Acta de validación y matriz de aceptación](docs/F05/05-auditoria-cierre.md). Pruebas transversales, catálogo de permisos, revocación y hardening del commit del PDF maestro (migración 020). Integrado; no autoriza producción.
+
+### F06 — Monitoreo y piloto
+Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente, alertas y estadísticas. [Guía F06.04](docs/F06/04-monitoring-statistics.md). [Matriz de aceptación y preparación del piloto](docs/F06/05-validacion-piloto.md). Staging, dispositivos, rendimiento y aceptación del cliente todavía pendientes.
