@@ -8,3 +8,11 @@ export function normalizeChannel(code,kind){
  if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,31}$/.test(raw))return null;
  return {code:raw.toUpperCase(),kind};
 }
+
+export const canPostMessage=(role,kind)=>canReadChannels(role)&&(["operations","handover"].includes(kind)||(kind==="announcements"&&canManageChannels(role)));
+export function normalizeMessage(value){
+ if(typeof value!=="string"||new TextEncoder().encode(value).length>4000)return null;
+ const body=value.replace(/\r\n/g,"\n").replace(/^[ \n]+|[ \n]+$/g,"");
+ if(!body||Array.from(body).length>1000||/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/u.test(body))return null;
+ return body;
+}
