@@ -130,3 +130,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F07.03 — Sustituciones de turno
 [Solicitud, candidatos y aprobación administrativa](docs/F07/03-sustituciones.md), migración 027. Sin asignación automática ni cambios de infraestructura.
+
+### F07.04 — Ausencias administrativas
+[Registro, alertas en panel y cobertura proyectada](docs/F07/04-ausencias.md). Migración 028; las marcas oficiales de asistencia conservan prioridad.

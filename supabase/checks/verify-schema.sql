@@ -48,6 +48,7 @@ declare
     'sv_private.provision_approvals',
     'sv_private.shift_handovers',
     'sv_private.shift_substitutions',
+    'sv_private.shift_absences',
     'sv_private.visitor_visits',
     'sv_private.work_shifts'
   ];
@@ -90,7 +91,10 @@ begin
     ('public.substitution_candidates(uuid,uuid)','authenticated'),
     ('public.request_shift_substitution(uuid,uuid,uuid,text)','authenticated'),
     ('public.decide_shift_substitution(uuid,uuid,boolean)','authenticated'),
-    ('public.list_shift_substitutions(uuid,uuid)','authenticated')
+    ('public.list_shift_substitutions(uuid,uuid)','authenticated'),
+    ('public.record_shift_absence(uuid,uuid,text)','authenticated'),
+    ('public.withdraw_shift_absence(uuid,uuid)','authenticated'),
+    ('public.list_shift_absences(uuid,uuid,date,date)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -101,5 +105,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 46 as expected_rls_tables, 19 as checked_rpc_permissions;
+select 'PASS' as result, 47 as expected_rls_tables, 22 as checked_rpc_permissions;
 commit;
