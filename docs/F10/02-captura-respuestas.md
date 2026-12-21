@@ -8,4 +8,4 @@ F10.01 integrada mediante PR #44 con CI #181 y #182 aprobados.
 - Una tabla privada con RLS, sin acceso SQL directo de roles de aplicación, y una RPC autenticada. No hay listado de respuestas, consulta de terceros, evidencias ni exportación hasta F10.04; no se deben capturar secretos ni datos reales en sandbox.
 
 ## Evidencia
-Migración 038 después de 037. Pruebas de PostgreSQL y PGlite para datos inválidos, autorización, versión exacta, reintento, conflicto, atribución, auditoría, revocación, módulo apagado e inmutabilidad. CI y pruebas reales de staging pendientes. Concurrencia de sesiones y aceptación integral previstas para F10.05.
+Migración 038 después de 037. Pruebas de PostgreSQL y PGlite para datos inválidos, autorización, versión exacta, reintento, conflicto, atribución, auditoría, revocación, módulo apagado e inmutabilidad. CI #187 y #188 aprobados; integrada por PR #45. Pruebas reales de staging pendientes. Concurrencia de sesiones y aceptación integral previstas para F10.05.
