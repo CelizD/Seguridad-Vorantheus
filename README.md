@@ -278,3 +278,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F16.01 — Fundamentos de integraciones y QSS opcional
 [Alcance y controles](docs/F16/01-fundamentos-integraciones.md). Migración 067; catálogo local opt-in por empresa/instalación, QSS siempre desconectado, propietario configura y administrador consulta. No intercambio real, credenciales, endpoints ni órdenes de trabajo.
+
+### F16.02 — Mapeo y contrato de datos
+[Alcance y controles](docs/F16/02-mapeo-contrato.md). Migración 068; correspondencias locales inmutables de instalación y activos, referencias ficticias y contrato v1 de mínimos datos. Sin conexión externa.

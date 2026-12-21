@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic maintenance reference v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "operation",
+    "plant_ref",
+    "asset_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "const": "sandbox"
+    },
+    "operation": {
+      "const": "maintenance_reference"
+    },
+    "plant_ref": {
+      "type": "string",
+      "pattern": "^SIM-PLANT-[A-Z0-9][A-Z0-9-]{0,21}$"
+    },
+    "asset_ref": {
+      "type": "string",
+      "pattern": "^SIM-ASSET-[A-Z0-9][A-Z0-9-]{0,21}$"
+    }
+  }
+}
