@@ -65,7 +65,7 @@
 | --- | --- |
 | F09.01 | Registro de supervisiones por instalación y checklist fijo (CI #163/#164/#165) |
 | F09.02 | Planificación y seguimiento de visitas (CI #166/#167/#168) |
-| F09.03 | Hallazgos y acciones correctivas |
+| F09.03 | Hallazgos y acciones correctivas (CI #169/#170/#171) |
 | F09.04 | Evidencias e historial |
 | F09.05 | Auditoría integral y cierre técnico sandbox |
 
