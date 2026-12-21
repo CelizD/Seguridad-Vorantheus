@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {canManageRules,canReadRules,normalizeRule,validRuleCode,validSimulationReceipt,validSimulationResult,validReviewDecision} from "../src/automation.mjs";
+import {canManageRules,canReadRules,normalizeRule,validRuleCode,validSimulationReceipt,validSimulationResult,validReviewDecision,validHistoryRange,validHistoryEvent,validAutomationHistory} from "../src/automation.mjs";
 import {ROLES} from "../src/access.mjs";
 test("Automatización: gestores y supervisor de consulta",()=>{
  for(const r of [...ROLES,"support",null]){
@@ -37,4 +37,18 @@ test("Revisión explícita: decisión cerrada y recibo consistente",()=>{
  for(const x of ["execute","approve_live","__proto__",null,""])assert.equal(validReviewDecision(x),false);
  for(const p of [{review_id:null},{decision:null},{reviewed_at:null},{reviewed_at:"2026-12-19T00:00:00Z"},{effect:"sent"},{decision:"execute"}])assert.equal(validSimulationResult({...reviewed,...p}),false);
  assert.equal(validSimulationResult({...pending,decision:"dismissed"}),false);
+});
+
+test("Historial acotado y respuestas sin campos privados",()=>{
+ assert.equal(validHistoryRange("2026-12-01","2026-12-31"),true);
+ for(const [a,b] of [["2026-12-01","2027-01-01"],["2026-02-30","2026-03-01"],["2026-12-02","2026-12-01"],["1999-12-31","2000-01-01"],["2026-1-01","2026-01-02"],[null,"2026-01-02"]])assert.equal(validHistoryRange(a,b),false);
+ assert.equal(validHistoryRange("2024-02-29","2024-02-29"),true);
+ assert.equal(validHistoryEvent(""),true);assert.equal(validHistoryEvent("coverage_gap"),true);assert.equal(validHistoryEvent("__proto__"),false);
+ const row={run_id:"00000000-0000-4000-8000-000000000001",rule_id:"00000000-0000-4000-8000-000000000002",rule_code:"COV",event_kind:"coverage_gap",evaluated_at:"2026-12-20T00:00:00Z",examined_count:2,matched_count:1,status:"matched",mode:"simulation",effect:"none",decision:null,reviewed_at:null};
+ const v={summary:{total:1,matched:1,not_matched:0,no_data:0,pending:1,acknowledged:0,dismissed:0},rows:[row]};
+ assert.equal(validAutomationHistory(v),true);
+ assert.equal(validAutomationHistory({...v,rows:[{...row,actor_user_id:"private"}]}),false);
+ assert.equal(validAutomationHistory({...v,rows:[{...row,request_id:"private"}]}),false);
+ assert.equal(validAutomationHistory({...v,summary:{...v.summary,total:2}}),false);
+ assert.equal(validAutomationHistory({...v,rows:[{...row,decision:"execute"}]}),false);
 });

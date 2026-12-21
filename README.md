@@ -269,3 +269,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F15.03 — Seguimiento y revisión explícita
 [Alcance y controles](docs/F15/03-seguimiento-revision.md). Migración 064; resultados paginados por regla y decisión humana definitiva, con trazabilidad e idempotencia. Sin aceptación de ejecución ni efectos operativos.
+
+### F15.04 — Historial, métricas y privacidad
+[Alcance y controles](docs/F15/04-historial-metricas-privacidad.md). Migración 065; historial consolidado por instalación, filtros UTC y condición, resumen coherente y paginación. Identidades y datos originales excluidos; sin efectos operativos.
