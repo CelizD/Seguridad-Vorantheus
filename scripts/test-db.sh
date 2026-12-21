@@ -135,6 +135,13 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200059_comm
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_receipts.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200060_communication_history.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_history.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200061_communication_integrity.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_channels.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_messages.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_receipts.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_history.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f14_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f14_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -155,3 +162,5 @@ bash scripts/test-db-panic-followup-concurrency.sh
 bash scripts/test-db-communication-concurrency.sh
 
 bash scripts/test-db-communication-receipt-concurrency.sh
+
+bash scripts/test-db-f14-concurrency.sh
