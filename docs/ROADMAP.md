@@ -79,6 +79,16 @@
 | F10.04 | Consulta, evidencias y exportación autorizada (CI #195/#196) |
 | F10.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #201/#202/#203) |
 
+### F11 — Prerregistro de visitantes
+
+| Incremento | Alcance |
+| --- | --- |
+| F11.01 | Registro anticipado, ventana de llegada y cancelación |
+| F11.02 | Referencias de invitación revocables y consulta operativa |
+| F11.03 | Validación de llegada y vínculo transaccional con registro de visitantes |
+| F11.04 | Historial, seguimiento y reportes autorizados |
+| F11.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.

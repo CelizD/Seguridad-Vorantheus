@@ -90,12 +90,14 @@ try {
     "supabase/migrations/202612200039_form_distribution.sql",
     "supabase/migrations/202612200040_form_response_evidence.sql",
     "supabase/migrations/202612200041_form_integrity.sql",
+    "supabase/migrations/202612200042_visitor_preregistration.sql",
     "tests/sql/form_templates.sql",
     "tests/sql/form_responses.sql",
     "tests/sql/form_distribution.sql",
     "tests/sql/form_response_evidence.sql",
     "tests/sql/f10_contract.sql",
     "tests/sql/f10_integral.sql",
+    "tests/sql/visitor_preregistration.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
