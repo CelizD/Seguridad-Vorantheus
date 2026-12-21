@@ -337,4 +337,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y riesgos](docs/F19/05-auditoria-cierre.md). Contrato de 14 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro carreras concurrentes. Cierre técnico sandbox acreditado (PR #95, CI #385/#386); sin piloto ni producción.
 
 ### F20.01 — Fundamentos de Emergencias
-[Alcance y controles](docs/F20/01-fundamentos-emergencias.md). Migración 084, módulo opt-in, referencias administrativas de coordinación por instalación/puesto, versionado, permisos y auditoría. Sin alertas, llamadas ni despacho reales; CI pendiente.
+[Alcance y controles](docs/F20/01-fundamentos-emergencias.md). Migración 084, módulo opt-in, referencias administrativas de coordinación por instalación/puesto, versionado, permisos y auditoría. Sin alertas, llamadas ni despacho reales; integrada, CI #388/#389 aprobados.
+
+### F20.02 — Registro de eventos simulados y documentación mínima
+[Contratos y controles](docs/F20/02-eventos-simulados.md). Migración 085; evento ficticio inmutable por turno propio y punto habilitado, catálogo cerrado, documentación declarada sin texto libre, idempotencia y auditoría. CI pendiente.

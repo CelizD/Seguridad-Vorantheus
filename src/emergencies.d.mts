@@ -4,3 +4,16 @@ export function canReadEmergencyPoints(role:unknown):boolean;
 export function canManageEmergencyPoints(role:unknown):boolean;
 export function validEmergencyPoint(x:unknown):x is EmergencyPoint;
 
+
+export type EmergencyScenarioKind="fire"|"medical"|"evacuation"|"service_disruption"|"other";
+export type EmergencyExerciseMode="tabletop"|"synthetic";
+export type EmergencyDocumentationKind="none"|"checklist_declared";
+export type EmergencySimulation={event_id:string;scenario_kind:EmergencyScenarioKind;exercise_mode:EmergencyExerciseMode;documentation_kind:EmergencyDocumentationKind;simulation_only:true;recorded_at:string};
+export const emergencyScenarioKinds:readonly EmergencyScenarioKind[];
+export const emergencyExerciseModes:readonly EmergencyExerciseMode[];
+export const emergencyDocumentationKinds:readonly EmergencyDocumentationKind[];
+export const emergencyScenarioLabels:Readonly<Record<EmergencyScenarioKind,string>>;
+export const emergencyModeLabels:Readonly<Record<EmergencyExerciseMode,string>>;
+export const emergencyDocumentationLabels:Readonly<Record<EmergencyDocumentationKind,string>>;
+export function validEmergencySimulationInput(scenario:unknown,mode:unknown,documentation:unknown):boolean;
+export function validEmergencySimulation(x:unknown):x is EmergencySimulation;

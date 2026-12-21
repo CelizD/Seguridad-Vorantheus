@@ -8,3 +8,17 @@ export function validEmergencyPoint(x){
  return isUuid(x.point_id)&&isUuid(x.post_id)&&typeof x.post_name==="string"&&x.post_name.length>0&&typeof x.created_at==="string"&&Number.isFinite(Date.parse(x.created_at))&&(x.retired_at===null||(typeof x.retired_at==="string"&&Number.isFinite(Date.parse(x.retired_at))&&Date.parse(x.retired_at)>=Date.parse(x.created_at)));
 }
 
+
+export const emergencyScenarioKinds=Object.freeze(["fire","medical","evacuation","service_disruption","other"]);
+export const emergencyExerciseModes=Object.freeze(["tabletop","synthetic"]);
+export const emergencyDocumentationKinds=Object.freeze(["none","checklist_declared"]);
+export const emergencyScenarioLabels=Object.freeze({fire:"Incendio simulado",medical:"Evento médico simulado",evacuation:"Evacuación simulada",service_disruption:"Interrupción simulada",other:"Otro escenario simulado"});
+export const emergencyModeLabels=Object.freeze({tabletop:"Ejercicio de escritorio",synthetic:"Escenario sintético"});
+export const emergencyDocumentationLabels=Object.freeze({none:"Sin documentación declarada",checklist_declared:"Lista de comprobación ficticia declarada"});
+export function validEmergencySimulationInput(scenario,mode,documentation){
+ return emergencyScenarioKinds.includes(scenario)&&emergencyExerciseModes.includes(mode)&&emergencyDocumentationKinds.includes(documentation);
+}
+export function validEmergencySimulation(x){
+ const keys=["event_id","scenario_kind","exercise_mode","documentation_kind","simulation_only","recorded_at"];
+ return !!x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))&&isUuid(x.event_id)&&validEmergencySimulationInput(x.scenario_kind,x.exercise_mode,x.documentation_kind)&&x.simulation_only===true&&typeof x.recorded_at==="string"&&Number.isFinite(Date.parse(x.recorded_at));
+}

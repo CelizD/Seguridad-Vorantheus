@@ -89,7 +89,8 @@ declare
     'sv_private.parcel_receiving_points',
     'sv_private.parcel_receipts',
     'sv_private.parcel_delivery_authorizations',
-    'sv_private.emergency_coordination_points'
+    'sv_private.emergency_coordination_points',
+    'sv_private.emergency_simulated_events'
   ];
   item text;
   relation oid;
@@ -275,7 +276,10 @@ begin
     ('public.export_parcel_report(uuid,uuid,integer)','authenticated'),
     ('public.register_emergency_coordination_point(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.retire_emergency_coordination_point(uuid,uuid,uuid)','authenticated'),
-    ('public.list_emergency_coordination_points(uuid,uuid,uuid,text)','authenticated')
+    ('public.list_emergency_coordination_points(uuid,uuid,uuid,text)','authenticated'),
+    ('public.can_record_emergency_simulation(uuid,uuid)','authenticated'),
+    ('public.record_emergency_simulated_event(uuid,uuid,uuid,text,text,text,boolean)','authenticated'),
+    ('public.list_shift_emergency_simulated_events(uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
