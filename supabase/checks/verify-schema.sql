@@ -95,7 +95,8 @@ declare
     'sv_private.prepayroll_periods',
     'sv_private.prepayroll_period_days',
     'sv_private.prepayroll_revisions',
-    'sv_private.prepayroll_decisions'
+    'sv_private.prepayroll_decisions',
+    'sv_private.prepayroll_revision_fences'
   ];
   item text;
   relation oid;
@@ -308,5 +309,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 89 as expected_rls_tables, 169 as checked_rpc_permissions;
+select 'PASS' as result, 90 as expected_rls_tables, 169 as checked_rpc_permissions;
 commit;

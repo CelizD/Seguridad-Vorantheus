@@ -22,6 +22,21 @@ create table sv_private.prepayroll_decisions(
  foreign key(organization_id,revision_id) references sv_private.prepayroll_revisions(organization_id,id),
  unique(organization_id,revision_id,step), unique(organization_id,actor_id,request_id)
 );
+-- A physical change to this row forces stale REPEATABLE READ transactions to abort.
+create table sv_private.prepayroll_revision_fences(
+ organization_id uuid not null,period_id uuid not null,epoch bigint not null check(epoch>0),
+ primary key(organization_id,period_id),
+ foreign key(organization_id,period_id) references sv_private.prepayroll_periods(organization_id,id)
+);
+alter table sv_private.prepayroll_revision_fences enable row level security;
+revoke all on sv_private.prepayroll_revision_fences from public,anon,authenticated,service_role;
+create function sv_private.bump_prepayroll_revision_fence(p_org uuid,p_period uuid) returns void
+language sql set search_path='' as $fn$
+ insert into sv_private.prepayroll_revision_fences as f(organization_id,period_id,epoch)
+ values(p_org,p_period,1) on conflict(organization_id,period_id) do update set epoch=f.epoch+1
+$fn$;
+revoke all on function sv_private.bump_prepayroll_revision_fence(uuid,uuid) from public,anon,authenticated,service_role;
+
 alter table sv_private.prepayroll_revisions enable row level security;
 alter table sv_private.prepayroll_decisions enable row level security;
 revoke all on sv_private.prepayroll_revisions,sv_private.prepayroll_decisions from public,anon,authenticated,service_role;
@@ -69,6 +84,7 @@ begin
   if r.period_id<>p_period then raise exception 'Request conflict' using errcode='23505';end if;
   return r.id;
  end if;
+ perform sv_private.bump_prepayroll_revision_fence(p_org,p_period);
  v_snapshot:=sv_private.prepayroll_projection(p_org,p_period);
  v_blockers:=sv_private.prepayroll_blockers(v_snapshot);
  select coalesce(max(x.revision),0)+1 into v_version from sv_private.prepayroll_revisions x where x.organization_id=p_org and x.period_id=p_period;
@@ -97,6 +113,7 @@ begin
   if d.revision_id<>p_revision or d.decision<>p_decision then raise exception 'Request conflict' using errcode='23505';end if;
   return d.id;
  end if;
+ perform sv_private.bump_prepayroll_revision_fence(p_org,p_period);
  if exists(select 1 from sv_private.prepayroll_revisions x where x.organization_id=p_org and x.period_id=p_period and x.revision>r.revision) then raise exception 'Superseded revision' using errcode='40001';end if;
  v_step:=case when p_decision='authorized_preliminary' then 2 else 1 end;
  if exists(select 1 from sv_private.prepayroll_decisions x where x.organization_id=p_org and x.revision_id=r.id and x.step=v_step) then raise exception 'Decision already recorded' using errcode='55000';end if;
@@ -106,7 +123,8 @@ begin
   select * into v_review from sv_private.prepayroll_decisions x where x.organization_id=p_org and x.revision_id=r.id and x.step=1;
   if not found or v_review.decision<>'reviewed' then raise exception 'Review required' using errcode='55000';end if;
   if v_review.actor_id=auth.uid() then raise exception 'Independent authorization required' using errcode='42501';end if;
-  if not exists(select 1 from public.organization_members x where x.organization_id=p_org and x.user_id=v_review.actor_id and x.status='active' and x.role in ('owner','admin')) then raise exception 'Reviewer no longer authorized' using errcode='42501';end if;
+  perform 1 from public.organization_members x where x.organization_id=p_org and x.user_id=v_review.actor_id and x.status='active' and x.role in ('owner','admin') for share;
+  if not found then raise exception 'Reviewer no longer authorized' using errcode='42501';end if;
  end if;
  if p_decision<>'rejected' then
   if r.blocker_count<>0 or jsonb_array_length(r.projection)=0 then raise exception 'Unresolved or empty projection' using errcode='55000';end if;

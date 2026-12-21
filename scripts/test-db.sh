@@ -240,3 +240,5 @@ bash scripts/test-db-f18-concurrency.sh
 bash scripts/test-db-f19-concurrency.sh
 
 bash scripts/test-db-f20-concurrency.sh
+
+bash scripts/test-db-f21-review-concurrency.sh

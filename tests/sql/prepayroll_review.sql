@@ -159,7 +159,7 @@ begin
    if has_function_privilege(r,'public.'||f,'EXECUTE') is distinct from (r='authenticated') then raise exception 'Unexpected RPC grant';end if;
   end loop;
  end loop;
- foreach t in array array['prepayroll_revisions','prepayroll_decisions'] loop
+ foreach t in array array['prepayroll_revisions','prepayroll_decisions','prepayroll_revision_fences'] loop
   if not exists(select 1 from pg_class where oid=to_regclass('sv_private.'||t) and relrowsecurity) then raise exception 'Missing RLS';end if;
   foreach r in array array['anon','authenticated','service_role'] loop
    if has_table_privilege(r,'sv_private.'||t,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') or has_any_column_privilege(r,'sv_private.'||t,'SELECT,INSERT,UPDATE,REFERENCES') then raise exception 'Exposed table';end if;
