@@ -59,6 +59,16 @@
 | F08.04 | Extravíos, recuperación y bloqueo administrativo |
 | F08.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #159/#160/#161) |
 
+### F09 — Supervisiones
+
+| Incremento | Alcance |
+| --- | --- |
+| F09.01 | Registro de supervisiones por instalación y checklist fijo |
+| F09.02 | Planificación y seguimiento de visitas |
+| F09.03 | Hallazgos y acciones correctivas |
+| F09.04 | Evidencias e historial |
+| F09.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
