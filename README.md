@@ -167,3 +167,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F09.05 — Auditoría integral de supervisiones
 [Matriz de aceptación y puerta de cierre](docs/F09/05-auditoria-cierre.md). Contrato de seguridad, flujo transversal y concurrencia PostgreSQL. F09 cerrada para sandbox; CI #175, #176 y #177 aprobados.
+
+### F10.01 — Motor de formularios y plantillas
+[Guía y validación](docs/F10/01-motor-plantillas.md). Migración 037; plantillas por instalación, editor dinámico, borradores, publicación inmutable y vista previa. Pendiente CI.
