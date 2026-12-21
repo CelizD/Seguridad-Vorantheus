@@ -160,8 +160,8 @@
 | F18.01 | Fundamentos: catálogo de referencias, tipos, unidades y permisos (CI #348/#350) |
 | F18.02 | Registro de movimientos de bienes y documentación mínima (CI #353/#354) |
 | F18.03 | Validaciones de acceso, autorización y trazabilidad (CI #359) |
-| F18.04 | Historial, seguimiento, privacidad y reportes autorizados (en desarrollo) |
-| F18.05 | Auditoría integral y cierre técnico sandbox |
+| F18.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #362) |
+| F18.05 | Auditoría integral y puerta de cierre técnico sandbox (en revisión; [matriz](F18/05-auditoria-cierre.md)) |
 
 ## Criterios de piloto
 
