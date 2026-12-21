@@ -178,4 +178,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F10/03-distribucion.md). Migración 039; distribución individual a guardias y supervisores, bandeja personal y respuesta única por asignación. Integrada; CI #191 y #192 aprobados.
 
 ### F10.04 — Consulta, evidencias y exportación
-[Guía y validación](docs/F10/04-consulta-evidencias-exportacion.md). Migración 040; consulta autorizada, JPEG protegido y exportación JSON auditada. Pendiente CI.
+[Guía y validación](docs/F10/04-consulta-evidencias-exportacion.md). Migración 040; consulta autorizada, JPEG protegido y exportación JSON auditada. Integrada; CI #195 y #196 aprobados.
+
+### F10.05 — Auditoría integral de formularios
+[Matriz de aceptación y puerta de cierre](docs/F10/05-auditoria-cierre.md). Migración 041, contrato de seguridad, integridad transversal y seis carreras de PostgreSQL. Pendiente CI y fusión; cierre exclusivamente para sandbox.
