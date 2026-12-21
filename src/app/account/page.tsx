@@ -46,6 +46,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","supervision").maybeSingle();
     supervisionEnabled=!m.error&&m.data?.enabled===true;
   }
+  let integrationsEnabled=false;
+  if(selected&&["owner","admin"].includes(selected.role)){
+    const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","integrations").maybeSingle();
+    integrationsEnabled=!m.error&&m.data?.enabled===true;
+  }
   let automationEnabled=false;
   if(selected&&["owner","admin","supervisor"].includes(selected.role)){
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","automation").maybeSingle();
@@ -89,6 +94,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
         <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
+        {integrationsEnabled&&<Link className="nav-link" href="/account/integrations" prefetch={false}>Integraciones</Link>}
         {automationEnabled&&<Link className="nav-link" href="/account/automation" prefetch={false}>Automatización</Link>}
         {communicationEnabled&&<Link className="nav-link" href="/account/communication" prefetch={false}>Comunicación</Link>}
         {panicDrillsEnabled&&<Link className="nav-link" href="/account/panic-drills" prefetch={false}>Gestión de simulacros</Link>}

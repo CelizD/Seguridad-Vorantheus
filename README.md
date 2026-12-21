@@ -274,4 +274,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F15/04-historial-metricas-privacidad.md). Migración 065; historial consolidado por instalación, filtros UTC y condición, resumen coherente y paginación. Identidades y datos originales excluidos; sin efectos operativos.
 
 ### F15.05 — Auditoría integral y puerta de cierre
-[Acta y riesgos residuales](docs/F15/05-auditoria-cierre.md). Migración 066, contrato de seguridad, prueba integral y cinco carreras PostgreSQL. Cierre técnico sujeto a integración y CI main; no autoriza piloto o producción.
+[Acta y riesgos residuales](docs/F15/05-auditoria-cierre.md). Migración 066, contrato de seguridad, prueba integral y cinco carreras PostgreSQL. Cierre técnico sandbox acreditado (PR #73, CI #296/#297/#298); no autoriza piloto o producción.
+
+### F16.01 — Fundamentos de integraciones y QSS opcional
+[Alcance y controles](docs/F16/01-fundamentos-integraciones.md). Migración 067; catálogo local opt-in por empresa/instalación, QSS siempre desconectado, propietario configura y administrador consulta. No intercambio real, credenciales, endpoints ni órdenes de trabajo.

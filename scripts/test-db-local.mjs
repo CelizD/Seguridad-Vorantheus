@@ -149,12 +149,14 @@ try {
     "supabase/migrations/202612200064_automation_reviews.sql",
     "supabase/migrations/202612200065_automation_history.sql",
     "supabase/migrations/202612200066_automation_integrity.sql",
+    "supabase/migrations/202612200067_integration_drafts.sql",
     "tests/sql/automation_rules.sql",
     "tests/sql/automation_simulations.sql",
     "tests/sql/automation_reviews.sql",
     "tests/sql/automation_history.sql",
     "tests/sql/f15_contract.sql",
     "tests/sql/f15_integral.sql",
+    "tests/sql/integration_drafts.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

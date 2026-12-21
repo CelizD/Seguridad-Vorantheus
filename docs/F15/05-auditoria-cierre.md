@@ -1,7 +1,7 @@
 # F15.05 — Auditoría integral y puerta de cierre
-Estado: candidato a cierre técnico exclusivamente sandbox. La puerta exige CI completo del PR de cierre, su integración y CI de main aprobado. No se autoriza piloto ni producción.
+Estado: cerrado técnicamente el 2026-12-21 exclusivamente en sandbox. No se autoriza piloto ni producción.
 F15.04 integrada: [PR #72](https://github.com/CelizD/Seguridad-Vorantheus/pull/72), [CI #292](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50844634854), [CI #293](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50844660157), commit `f43cfd0eb3fc8d3c17558124f3e67c53e2c797d8`; [CI #294 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50845688268) aprobado.
-| Control | Evidencia requerida |
+| Control | Evidencia automatizada |
 | --- | --- |
 | Contrato | f15_contract.sql: tres tablas privadas RLS, siete RPC SECURITY DEFINER con search_path vacío y grant authenticated exclusivo, ocho helpers privados, seis triggers, tres FKs compuestas y restricción cronológica. |
 | Configuración | 062: opt-in, tipo y acción limitada, rol, alcance, idempotencia y archivo definitivo. |
@@ -18,7 +18,7 @@ F15.04 integrada: [PR #72](https://github.com/CelizD/Seguridad-Vorantheus/pull/7
 - No existe motor de ejecución, programación, entrega, destinos externos, tareas, avisos ni emergencias. Los agregados describen simulaciones; no representan personas únicas, incidentes reales ni desempeño. No sustituyen decisiones o protocolos humanos.
 - Grupos pequeños pueden permitir inferencias; no se garantiza anonimización. No se acredita retención/borrado definitivo, cumplimiento legal, carga, abuso, recuperación, autenticación real o funcionamiento en producción. Antes del piloto definir política de datos, acceso, retención, monitoreo y límites; validar en staging con autorización.
 - La validación de roles usa Auth sintético y PostgreSQL desechable. El smoke PWA no acredita flujos reales autenticados ni dispositivos operativos.
-## Puerta de cierre
-1. Domain y postgres aprobados para el PR F15.05, incluidas regresiones y carreras.
-2. Fusión autorizada y CI main aprobado; registrar evidencia de integración.
+## Puerta de cierre acreditada
+1. Domain y postgres aprobados para [PR #73](https://github.com/CelizD/Seguridad-Vorantheus/pull/73), incluidos contrato, integral, regresiones y cinco carreras: [CI #296](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50846289131), [CI #297](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50846308470).
+2. Fusión autorizada, commit `422e98261253d5b5a89e5d50c1d488512b3ccfbd`, [CI #298 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50847172468) aprobado.
 3. Cierre sólo sandbox y no activar automatizaciones. Siguiente módulo independiente del roadmap: integraciones opcionales/QSS.
