@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {ROLES} from "../src/access.mjs";
-import {canReadIndicators,INDICATOR_DEFINITIONS,validIndicatorCatalog,indicatorDays,validIndicatorSnapshot,validIndicatorDashboard} from "../src/indicators.mjs";
+import {canReadIndicators,INDICATOR_DEFINITIONS,validIndicatorCatalog,indicatorDays,validIndicatorSnapshot,validIndicatorDashboard,validIndicatorReport,validIndicatorReportDays} from "../src/indicators.mjs";
 const rows=()=>Object.entries(INDICATOR_DEFINITIONS).map(([metric_key,d])=>({metric_key,definition_version:1,source_module:d.source_module,unit:d.unit,temporal_kind:d.temporal_kind,source_enabled:true}));
 test("Indicadores: lectura limitada a propietario/admin",()=>{
  for(const r of [...ROLES,"staff","client",null])assert.equal(canReadIndicators(r),r==="owner"||r==="admin");
@@ -59,4 +59,31 @@ test("Serie diaria completa y consistente con el total ponderado",()=>{
  const s={...d.snapshot,days:30,from_day:"2026-11-22"};
  const thirty=Array.from({length:30},(_,i)=>{const t=new Date("2026-11-22T00:00:00Z");t.setUTCDate(t.getUTCDate()+i);return {day:t.toISOString().slice(0,10),numerator:i===0?2:0,denominator:i===0?2:i===29?1:0,status:i===0||i===29?"ok":"no_data",value:i===0?100:i===29?0:null};});
  assert.equal(validIndicatorDashboard({snapshot:s,patrol_daily:thirty}),true);
+});
+
+test("Reportes minimizados, umbral y proyección exacta",()=>{
+ const org="00000000-0000-4000-8000-000000000001",site="00000000-0000-4000-8000-000000000002";
+ const s=snapshot(),withheld={status:"suppressed",value:null,numerator:null,denominator:null};
+ const r={format:"vorantheus-indicator-report-v1",privacy_threshold:5,organization_id:org,site_id:site,as_of:s.as_of,from_day:s.from_day,to_day:s.to_day,days:7,rows:s.rows.map(v=>v.metric_key==="maintenance_open_count"?v:{...v,...withheld})};
+ assert.equal(validIndicatorReport(r,org,site,7),true);
+ const check=(key,p)=>validIndicatorReport({...r,rows:r.rows.map(x=>x.metric_key===key?{...x,...p}:x)},org,site,7);
+ const ok=(n,d,v)=>({status:"ok",value:v,numerator:n,denominator:d});
+ assert.equal(check("patrol_completion_pct",ok(5,10,50)),true);
+ assert.equal(check("patrol_completion_pct",ok(0,5,0)),true);
+ assert.equal(check("patrol_completion_pct",ok(5,5,100)),true);
+ assert.equal(check("patrol_completion_pct",ok(4,10,40)),false);
+ assert.equal(check("patrol_completion_pct",ok(5,9,55.56)),false);
+ assert.equal(check("coverage_gap_posts",ok(0,4,0)),false);
+ assert.equal(check("coverage_gap_posts",ok(5,10,5)),true);
+ assert.equal(check("maintenance_open_count",ok(4,null,4)),false);
+ assert.equal(check("maintenance_open_count",ok(5,null,5)),true);
+ assert.equal(check("patrol_completion_pct",{status:"no_data",value:null,numerator:null,denominator:null}),true);
+ for(const leak of [{value:0},{numerator:0},{denominator:0},{user_id:"private"}])assert.equal(check("patrol_completion_pct",leak),false);
+ assert.equal(check("maintenance_open_count",{source_enabled:false,status:"source_disabled",value:null,numerator:null,denominator:null}),true);
+ assert.equal(validIndicatorReport({...r,patrol_daily:[]},org,site,7),false);
+ assert.equal(validIndicatorReport({...r,privacy_threshold:1},org,site,7),false);
+ assert.equal(validIndicatorReport(r,org,"other",7),false);
+ assert.equal(validIndicatorReport(r,org,site,30),false);
+ for(const v of ["7","30"])assert.equal(validIndicatorReportDays(v),true);
+ for(const v of [7,30,"07","31",null,["7"]])assert.equal(validIndicatorReportDays(v),false);
 });

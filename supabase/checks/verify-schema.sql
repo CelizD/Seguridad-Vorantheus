@@ -235,7 +235,9 @@ begin
     ('public.list_integration_reconciliations(uuid,uuid,uuid,uuid,text)','authenticated'),
     ('public.list_indicator_definitions(uuid,uuid)','authenticated'),
     ('public.get_indicator_values(uuid,uuid,integer)','authenticated'),
-    ('public.get_indicator_dashboard(uuid,uuid,integer)','authenticated')
+    ('public.get_indicator_dashboard(uuid,uuid,integer)','authenticated'),
+    ('public.get_indicator_report(uuid,uuid,integer)','authenticated'),
+    ('public.export_indicator_report(uuid,uuid,integer)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

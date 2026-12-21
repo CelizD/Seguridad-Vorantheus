@@ -60,3 +60,27 @@ export function validIndicatorDashboard(x){
  }
  return n===BigInt(patrol.numerator)&&d===BigInt(patrol.denominator);
 }
+
+export const INDICATOR_PRIVACY_THRESHOLD=5;
+export const validIndicatorReportDays=x=>x==="7"||x==="30";
+export function validIndicatorReport(x,org,site,days){
+ if(!exact(x,["format","privacy_threshold","organization_id","site_id","as_of","from_day","to_day","days","rows"])||x.format!=="vorantheus-indicator-report-v1"||x.privacy_threshold!==INDICATOR_PRIVACY_THRESHOLD||x.organization_id!==org||x.site_id!==site||x.days!==days||![7,30].includes(days)||!Array.isArray(x.rows))return false;
+ // Reuse the strict window and catalog validation without inventing values for the protected report.
+ if(typeof x.as_of!=="string"||!Number.isFinite(Date.parse(x.as_of)))return false;
+ const end=new Date(x.as_of);if(x.to_day!==end.toISOString().slice(0,10))return false;
+ end.setUTCDate(end.getUTCDate()-days+1);if(!Number.isFinite(end.getTime())||x.from_day!==end.toISOString().slice(0,10))return false;
+ const keys=["metric_key","definition_version","source_module","unit","temporal_kind","source_enabled","status","value","numerator","denominator"];
+ if(!x.rows.every(r=>exact(r,keys))||!validIndicatorCatalog(x.rows.map(({status,value,numerator,denominator,...d})=>d)))return false;
+ return x.rows.every(r=>{
+  const withheld=r.value===null&&r.numerator===null&&r.denominator===null;
+  if(!r.source_enabled)return r.status==="source_disabled"&&withheld;
+  if(r.status==="suppressed")return withheld;
+  if(r.status==="no_data")return r.metric_key!=="maintenance_open_count"&&withheld;
+  if(r.status!=="ok"||!count(r.numerator))return false;
+  const n=r.numerator,d=r.denominator;
+  if(r.metric_key==="maintenance_open_count")return d===null&&r.value===n&&(n===0||n>=INDICATOR_PRIVACY_THRESHOLD);
+  if(!count(d)||d<INDICATOR_PRIVACY_THRESHOLD||n>d||(n>0&&n<INDICATOR_PRIVACY_THRESHOLD)||(d-n>0&&d-n<INDICATOR_PRIVACY_THRESHOLD))return false;
+  if(r.metric_key==="coverage_gap_posts")return r.value===n;
+  const a=BigInt(n),b=BigInt(d);return r.value===Number((20000n*a+b)/(2n*b))/100;
+ });
+}

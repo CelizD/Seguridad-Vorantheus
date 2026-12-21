@@ -90,7 +90,7 @@ begin
   if has_function_privilege(r,'public.list_indicator_definitions(uuid,uuid)','EXECUTE') is distinct from (r='authenticated') or has_function_privilege(r,'sv_private.seed_indicators_module()','EXECUTE') then raise exception 'RPC privileges';end if;
  end loop;
  if not exists(select 1 from pg_proc p where p.oid=to_regprocedure('public.list_indicator_definitions(uuid,uuid)') and p.prosecdef and p.provolatile='s' and exists(select 1 from unnest(p.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')) then raise exception 'RPC not hardened';end if;
- if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%indicator%')<>3 then raise exception 'Unexpected indicator RPC';end if;
+ if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%indicator%')<>5 then raise exception 'Unexpected indicator RPC';end if;
  if exists(select 1 from sv_private.integration_drafts) or exists(select 1 from sv_private.equipment_maintenance) or exists(select 1 from sv_private.automation_simulations) then raise exception 'Unexpected operational effect';end if;
 end $$;
 rollback;
