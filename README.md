@@ -175,4 +175,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F10/02-captura-respuestas.md). Migración 038; respuestas inmutables vinculadas a versiones publicadas, folio idempotente y auditoría. Integrada; CI #187 y #188 aprobados.
 
 ### F10.03 — Asignación y distribución
-[Guía y validación](docs/F10/03-distribucion.md). Migración 039; distribución individual a guardias y supervisores, bandeja personal y respuesta única por asignación. Pendiente CI.
+[Guía y validación](docs/F10/03-distribucion.md). Migración 039; distribución individual a guardias y supervisores, bandeja personal y respuesta única por asignación. Integrada; CI #191 y #192 aprobados.
+
+### F10.04 — Consulta, evidencias y exportación
+[Guía y validación](docs/F10/04-consulta-evidencias-exportacion.md). Migración 040; consulta autorizada, JPEG protegido y exportación JSON auditada. Pendiente CI.

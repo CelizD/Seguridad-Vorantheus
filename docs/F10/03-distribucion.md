@@ -8,4 +8,4 @@ F10.02 integrada mediante PR #45, CI #187 y #188 aprobados.
 - Tabla privada con RLS y sin grants directos, FK compuesta entre respuesta y destinatario/versión/alcance, siete RPC autenticadas. Captura directa de F10.02 se conserva para owner/admin/supervisor; guardia únicamente por asignación. No hay push, chat, email ni almacenamiento offline.
 
 ## Evidencia
-Migración 039 tras 038; pruebas SQL y PGlite de versionado, destinatarios, aislamiento, revocación, repetición, cancelación y auditoría; smoke de rutas protegidas. CI pendiente. Pruebas de carrera independientes y staging con Auth real reservadas para cierre F10.05. No autoriza piloto o producción.
+Migración 039 tras 038; pruebas SQL y PGlite de versionado, destinatarios, aislamiento, revocación, repetición, cancelación y auditoría; smoke de rutas protegidas. CI #191 y #192 aprobados; integrada por PR #46. Pruebas de carrera independientes y staging con Auth real reservadas para cierre F10.05. No autoriza piloto o producción.
