@@ -172,4 +172,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F10/01-motor-plantillas.md). Migración 037; plantillas por instalación, editor dinámico, borradores, publicación inmutable y vista previa. Integrada; CI #181 y #182 aprobados.
 
 ### F10.02 — Captura de respuestas
-[Guía y validación](docs/F10/02-captura-respuestas.md). Migración 038; respuestas inmutables vinculadas a versiones publicadas, folio idempotente y auditoría. Pendiente CI.
+[Guía y validación](docs/F10/02-captura-respuestas.md). Migración 038; respuestas inmutables vinculadas a versiones publicadas, folio idempotente y auditoría. Integrada; CI #187 y #188 aprobados.
+
+### F10.03 — Asignación y distribución
+[Guía y validación](docs/F10/03-distribucion.md). Migración 039; distribución individual a guardias y supervisores, bandeja personal y respuesta única por asignación. Pendiente CI.
