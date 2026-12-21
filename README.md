@@ -290,3 +290,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F16.05 — Auditoría integral y puerta de cierre
 [Matriz de aceptación y riesgos](docs/F16/05-auditoria-cierre.md). Migración 071; preflight y marca privada de actividad, integridad de archivo, contrato de seguridad y pruebas integrales/concurrentes. Cierre técnico sandbox acreditado (PR #78, CI #321/#322); no autoriza piloto, producción ni conexión real a QSS.
+
+### F17.01 — Fundamentos y catálogo autorizado de indicadores
+[Definiciones y límites](docs/F17/01-fundamentos-indicadores.md). Migración 072; catálogo v1 opt-in y por instalación, acceso propietario/admin, fuentes y unidades explícitas. Sin cálculo ni valores ficticios.

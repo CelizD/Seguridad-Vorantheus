@@ -232,7 +232,8 @@ begin
     ('public.create_integration_asset_mapping(uuid,uuid,uuid,uuid,text,text,integer)','authenticated'),
     ('public.get_integration_mappings(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.reconcile_integration_draft(uuid,uuid,uuid,uuid,jsonb)','authenticated'),
-    ('public.list_integration_reconciliations(uuid,uuid,uuid,uuid,text)','authenticated')
+    ('public.list_integration_reconciliations(uuid,uuid,uuid,uuid,text)','authenticated'),
+    ('public.list_indicator_definitions(uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
