@@ -48,3 +48,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f05_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f05_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200021_monitoring_overview.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/monitoring.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200022_monitoring_locations.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/monitoring_locations.sql
