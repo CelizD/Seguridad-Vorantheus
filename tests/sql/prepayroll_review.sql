@@ -100,25 +100,25 @@ begin
  begin perform public.decide_prepayroll_revision(a,p,r,'authorized_preliminary',gen_random_uuid());raise exception 'Self authorization';exception when insufficient_privilege then null;end;
 end $$;
 reset role;
-create function sv_private.pr_fail_audit() returns trigger language plpgsql set search_path='' as $
+create function sv_private.pr_fail_audit() returns trigger language plpgsql set search_path='' as $$
 begin
  if new.entity_type='prepayroll_revision' and new.action='authorized_preliminary' then raise exception 'Synthetic audit outage' using errcode='P2103';end if;
  return new;
-end $;
+end $$;
 create trigger pr_fail_audit before insert on sv_private.audit_events for each row execute function sv_private.pr_fail_audit();
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003291',true);
-do $ declare a uuid:=current_setting('pc.a')::uuid;p uuid:=current_setting('pc.period')::uuid;
+do $$ declare a uuid:=current_setting('pc.a')::uuid;p uuid:=current_setting('pc.period')::uuid;
 begin
  begin perform public.decide_prepayroll_revision(a,p,current_setting('pr.r')::uuid,'authorized_preliminary',gen_random_uuid());raise exception 'Authorized without audit';exception when sqlstate 'P2103' then null;end;
  if public.get_prepayroll_revision(a,p)->>'state'<>'reviewed' then raise exception 'Decision rollback failed';end if;
-end $;
+end $$;
 reset role;
 drop trigger pr_fail_audit on sv_private.audit_events;
 drop function sv_private.pr_fail_audit();
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003291',true);
-do $ declare a uuid:=current_setting('pc.a')::uuid;p uuid:=current_setting('pc.period')::uuid;r uuid:=current_setting('pr.r')::uuid;
+do $$ declare a uuid:=current_setting('pc.a')::uuid;p uuid:=current_setting('pc.period')::uuid;r uuid:=current_setting('pr.r')::uuid;
  k uuid:=gen_random_uuid();d uuid;
 begin
  d:=public.decide_prepayroll_revision(a,p,r,'authorized_preliminary',k);
