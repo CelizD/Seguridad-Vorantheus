@@ -87,7 +87,8 @@ declare
     'sv_private.goods_movements',
     'sv_private.goods_authorizations',
     'sv_private.parcel_receiving_points',
-    'sv_private.parcel_receipts'
+    'sv_private.parcel_receipts',
+    'sv_private.parcel_delivery_authorizations'
   ];
   item text;
   relation oid;
@@ -262,7 +263,12 @@ begin
     ('public.list_parcel_receiving_points(uuid,uuid,uuid,text)','authenticated'),
     ('public.can_receive_parcels(uuid,uuid)','authenticated'),
     ('public.record_parcel_receipt(uuid,uuid,uuid,text,text,text,text,text,boolean)','authenticated'),
-    ('public.list_shift_parcel_receipts(uuid,uuid)','authenticated')
+    ('public.list_shift_parcel_receipts(uuid,uuid)','authenticated'),
+    ('public.create_parcel_delivery_authorization(uuid,uuid,uuid,uuid,integer)','authenticated'),
+    ('public.revoke_parcel_delivery_authorization(uuid,uuid,uuid)','authenticated'),
+    ('public.list_parcel_custody(uuid,uuid,uuid)','authenticated'),
+    ('public.validate_parcel_delivery(uuid,uuid,uuid)','authenticated'),
+    ('public.record_parcel_delivery(uuid,uuid,uuid,uuid,boolean)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -273,5 +279,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 84 as expected_rls_tables, 153 as checked_rpc_permissions;
+select 'PASS' as result, 85 as expected_rls_tables, 158 as checked_rpc_permissions;
 commit;

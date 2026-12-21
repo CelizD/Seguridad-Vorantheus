@@ -325,4 +325,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F19/01-fundamentos-paqueteria.md). Migración 080; módulo opt-in, configuración versionada de puestos de recepción por instalación, alta idempotente, retiro y auditoría, sin registrar paquetes o destinatarios. Integrada; CI #370/#372 aprobados.
 
 ### F19.02 — Registro de recepción de paquetes y documentación mínima
-[Contratos y controles](docs/F19/02-recepcion-documentacion.md). Migración 081; recibo inmutable por paquete observado, punto activo y turno propio confirmado, referencia mínima, auditoría e idempotencia. Sin custodia/entrega ni datos personales deliberados. Pendiente de CI.
+[Contratos y controles](docs/F19/02-recepcion-documentacion.md). Migración 081; recibo inmutable por paquete observado, punto activo y turno propio confirmado, referencia mínima, auditoría e idempotencia. Sin custodia/entrega ni datos personales deliberados. Integrada; CI #374/#375 aprobados.
+
+### F19.03 — Custodia, entrega autorizada y trazabilidad
+[Contratos y controles](docs/F19/03-custodia-entrega.md). Migración 082; estado derivado, permiso administrativo de un uso, vigencia y revocación, entrega observada por turno propio del mismo puesto y auditoría. Pendiente de CI.

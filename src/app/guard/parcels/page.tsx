@@ -8,6 +8,7 @@ import {validParcelReceipt,parcelKindLabels,parcelConditionLabels,parcelDocument
 import type {ParcelReceipt} from "../../../parcels.mjs";
 import type {ShiftOption} from "../logbook/shared";
 import {ParcelReceiptForm} from "./receipt-form";
+import {ParcelDeliveryForm} from "./delivery-form";
 export const dynamic="force-dynamic";
 export const metadata={title:"Recepción de paquetes | Seguridad Vorantheus",manifest:"/guard-assets/manifest.webmanifest"};
 export default async function Page({searchParams}:{searchParams:Promise<{shift?:string}>}){
@@ -32,6 +33,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{shift?:
  {shifts.length>0&&<section className="card"><form method="get" className="form"><label>Turno<select name="shift" defaultValue={shift?.shift_id??""} required>{shifts.map(s=><option key={s.shift_id} value={s.shift_id}>{s.site_name} · {s.post_name}</option>)}</select></label><button>Consultar turno</button></form></section>}
  {!shift?<p>No tienes turno abierto con entrada confirmada.</p>:<>
  <ParcelReceiptForm key={selected.id+":"+shift.shift_id} organization={selected.id} shift={shift.shift_id} request={randomUUID()} enabled={enabled}/>
+ <ParcelDeliveryForm key={selected.id+":"+shift.shift_id+":delivery"} organization={selected.id} shift={shift.shift_id}/>
  <h2>Mis últimas recepciones de este turno (hasta 20)</h2>
  {!rows.length?<p className="muted">Sin registros.</p>:rows.map(v=><article className="card instruction-card" key={v.receipt_id}><h3>{parcelKindLabels[v.parcel_kind]} · {parcelConditionLabels[v.observed_condition]}</h3><p>Destino interno: {v.destination_code}</p><p>{parcelDocumentLabels[v.document_kind]}{v.document_ref?" · "+v.document_ref:""}</p><small>{new Date(v.recorded_at).toISOString().replace("T"," ").slice(0,19)} UTC · {v.receipt_id}</small></article>)}
  </>}
