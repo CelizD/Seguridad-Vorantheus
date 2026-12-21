@@ -39,6 +39,16 @@
 
 04 Cobertura; 05 Equipo y activos; 09 Supervisiones; 10 Formularios configurables; 12 Prerregistro; 13 Vehículos; 18 Pánico (tras validación); 20 Comunicación; 23 Automatización; 24 Integraciones/QSS; 27 Indicadores. Ampliar también los módulos del MVP: OCR de INE, detección de placas, geocercas y roles personalizados cuando corresponda.
 
+### F07 — Cobertura (cierre técnico sandbox)
+
+| Incremento | Alcance |
+| --- | --- |
+| F07.01 | Dotación mínima y cobertura actual |
+| F07.02 | Calendario semanal y proyección de cobertura |
+| F07.03 | Solicitud y aprobación de sustituciones |
+| F07.04 | Ausencias administrativas y alertas |
+| F07.05 | Auditoría integral y cierre técnico para sandbox (CI #140/#141) |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
