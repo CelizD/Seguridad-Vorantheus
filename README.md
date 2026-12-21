@@ -197,3 +197,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F11.05 — Auditoría integral y puerta de cierre
 [Acta y criterios](docs/F11/05-auditoria-cierre.md). Migración 046; vínculo recíproco, salida irreversible, limpieza de referencia en UI y cinco carreras PostgreSQL. F11 cerrada técnicamente para sandbox; CI #221, #222 y #223 aprobados. Piloto pendiente.
+
+### F12.01 — Registro y clasificación de vehículos
+[Guía](docs/F12/01-catalogo-vehiculos.md). Migración 047; catálogo opt-in por empresa/instalación, matrícula normalizada por jurisdicción, dos clasificaciones, idempotencia y baja inmutable. Pendiente CI.
