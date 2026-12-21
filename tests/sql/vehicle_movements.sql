@@ -50,7 +50,7 @@ begin
  actor:='00000000-0000-4000-8000-000000000895';perform public.upsert_personnel_profile(a,actor,'VEH-95','Supervisor synthetic');perform public.set_personnel_post(a,actor,p,true);
  perform set_config('vi.relief',public.schedule_work_shift(a,actor,p,t-interval '30 minutes',t+interval '3 hours','UTC',5)::text,true);
  update public.organization_modules set enabled=true where organization_id=a and module_key='vehicles';
- i:=public.register_vehicle(a,si,gen_random_uuid(),'VEH-1','ABC-123','MX','BC','car','visitor');
+ i:=public.register_vehicle(a,si,gen_random_uuid(),'VEH-1','ABC-123','MX','BC','car','employee');
  j:=public.register_vehicle(a,si,gen_random_uuid(),'VEH-2','XYZ-456','MX','BC','truck','supplier');
  o:=public.register_vehicle(a,current_setting('visitors.other_site')::uuid,gen_random_uuid(),'VEH-3','OTH-1','MX','BC','van','company');
  c:=public.register_vehicle(a,si,gen_random_uuid(),'VEH-4','RET-1','MX','BC','car','employee');
@@ -130,7 +130,7 @@ reset role;
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;m uuid:=current_setting('vh.move')::uuid;
 begin
  if (select count(*) from sv_private.vehicle_movements where organization_id=a)<>2 or exists(select 1 from sv_private.vehicle_movements where organization_id=a and exited_at is null) or exists(select 1 from sv_private.vehicles where organization_id=a and open_movement_id is not null) then raise exception 'Ledger inconsistency';end if;
- if (select count(*) from sv_private.audit_events where organization_id=a and entity_type='vehicle_movement')<>4 or exists(select 1 from sv_private.audit_events where organization_id=a and entity_type='vehicle_movement' and (details-'site_id'-'post_id'-'shift_id'-'vehicle_id')<>'{}'::jsonb) then raise exception 'Audit count or disclosure';end if;
+ if (select count(*) from sv_private.audit_events where organization_id=a and entity_type='vehicle_movement')<>4 or exists(select 1 from sv_private.audit_events where organization_id=a and entity_type='vehicle_movement' and (details-'site_id'-'post_id'-'shift_id'-'vehicle_id'-'visitor_visit_id'-'access_validation')<>'{}'::jsonb) then raise exception 'Audit count or disclosure';end if;
  begin update sv_private.vehicle_movements set exited_at=null,exit_shift_id=null,exit_user_id=null,exit_request=null where id=m;raise exception 'Closed movement reopened';exception when object_not_in_prerequisite_state then null;end;
  begin delete from sv_private.vehicle_movements where id=m;raise exception 'History deleted';exception when object_not_in_prerequisite_state then null;end;
  if has_table_privilege('authenticated','sv_private.vehicle_movements','SELECT,INSERT,UPDATE,DELETE') or has_table_privilege('service_role','sv_private.vehicle_movements','SELECT,INSERT,UPDATE,DELETE') or has_function_privilege('anon','public.register_vehicle_entry(uuid,uuid,uuid,text,text,text,boolean)','EXECUTE') or has_function_privilege('service_role','public.register_vehicle_exit(uuid,uuid,uuid,uuid,boolean)','EXECUTE') then raise exception 'Unexpected grants';end if;

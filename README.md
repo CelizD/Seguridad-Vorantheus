@@ -202,4 +202,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía](docs/F12/01-catalogo-vehiculos.md). Migración 047; catálogo opt-in por empresa/instalación, matrícula normalizada por jurisdicción, dos clasificaciones, idempotencia y baja inmutable. Integrada; CI #225 y #226 aprobados.
 
 ### F12.02 — Entradas y salidas de vehículos
-[Guía](docs/F12/02-movimientos.md). Migración 048; entrada física confirmada por matrícula, presencia única, salida por turno del mismo puesto, trazabilidad e integridad transaccional. Pendiente CI.
+[Guía](docs/F12/02-movimientos.md). Migración 048; entrada física confirmada por matrícula, presencia única, salida por turno del mismo puesto, trazabilidad e integridad transaccional. Integrada; CI #228 y #229 aprobados.
+
+### F12.03 — Validación de accesos y vínculo con visitantes
+[Guía](docs/F12/03-validacion-accesos.md). Migración 049; consulta previa y revalidación, asociación inmutable de visita del puesto, política por uso y auditoría, pendiente CI.
