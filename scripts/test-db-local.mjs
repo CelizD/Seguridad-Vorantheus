@@ -59,8 +59,10 @@ try {
     "tests/sql/coverage.sql",
     "supabase/migrations/202612200026_coverage_weekly.sql",
     "supabase/migrations/202612200027_shift_substitutions.sql",
+    "supabase/migrations/202612200028_shift_absences.sql",
     "tests/sql/coverage_forecast.sql",
     "tests/sql/shift_substitutions.sql",
+    "tests/sql/shift_absences.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

@@ -33,7 +33,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  const shift=shifts.find(s=>s.shift_id===q.shift&&!s.pending);
  if(shift){const r=await supabase.rpc("substitution_candidates",{p_org:org,p_shift:shift.shift_id});if(r.error)throw Error("Could not load candidates");people=r.data??[];}
  return <AdminShell title="Sustituciones de turno" description={selected.name} email={user.email??""} back="/account/shifts">
- <nav className="section-nav"><Link className="nav-link" href="/account/monitoring/coverage/calendar">Calendario de cobertura</Link></nav>
+ <nav className="section-nav"><Link className="nav-link" href="/account/shifts/absences">Ausencias</Link><Link className="nav-link" href="/account/monitoring/coverage/calendar">Calendario de cobertura</Link></nav>
  <p className="notice">Solo turnos futuros sin marcas, operaciones de asistencia ni relevos vinculados. La disponibilidad significa asignación vigente y ausencia de solapamientos; confirma descansos y aceptación del guardia antes de aprobar.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p className="notice" role="status">{messages[q.status]}</p>}
  {site?<><section className="card"><form method="get" className="shift-filters"><label>Instalación<select name="site" defaultValue={site.id}>{(sites.data??[]).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button>Cambiar instalación</button></form>
