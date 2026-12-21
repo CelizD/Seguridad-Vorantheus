@@ -74,3 +74,6 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/equipment_maintenance.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200032_equipment_losses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/equipment_losses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f08_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f08_integral.sql
+bash scripts/test-db-concurrency.sh

@@ -11,3 +11,5 @@ Migración 032; candidato técnico para sandbox. F08.03 integrada mediante PR #3
 
 ## Validación
 tests/sql/equipment_losses.sql: reporte y recuperación en custodia y mantenimiento, daño, bloqueo de entrega/baja, reenvíos, aislamiento, roles, revocación, módulo desactivado, RLS y auditoría. Se integra a PostgreSQL CI, arnés local y smoke web. Pendientes pruebas con conexiones independientes y staging real. No se despliega.
+
+Integrada por PR #37; CI #154, #155 y [#156 de main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50737938683) aprobados.
