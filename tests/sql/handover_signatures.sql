@@ -108,14 +108,14 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000094'
 do $$
 declare a uuid:=current_setting('hp.a')::uuid;h uuid:=current_setting('hp.id')::uuid;r uuid:=current_setting('hp.req2')::uuid;img text:=current_setting('hp.jpeg');sig text:=current_setting('hp.sig2');
 begin
- begin perform public.save_handover_photo(a,h,'incoming',r,img,0,sig);
- begin perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));raise exception 'Signature without preliminary receipt';exception when object_not_in_prerequisite_state then null;end;
- perform public.acknowledge_shift_handover(a,current_setting('hp.second_shift')::uuid,h,gen_random_uuid());
- perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));
- if not exists(select 1 from public.list_handover_signature_status(a,array[h],true) where outgoing_signed_at is not null and incoming_signed_at is not null) then raise exception 'Both signatures';end if;raise exception 'Photo without active shift';exception when object_not_in_prerequisite_state then null;end;
+ begin perform public.save_handover_photo(a,h,'incoming',r,img,0,sig);raise exception 'Photo without active shift';exception when object_not_in_prerequisite_state then null;end;
  begin perform public.get_handover_photo_file(a,h,'outgoing',true,current_setting('hp.read2'));raise exception 'Other participant file';exception when insufficient_privilege then null;end;
  perform public.submit_attendance_operation(a,current_setting('hp.second_shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
  perform public.save_handover_photo(a,h,'incoming',r,img,0,sig);
+begin perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));raise exception 'Signature without preliminary receipt';exception when object_not_in_prerequisite_state then null;end;
+ perform public.acknowledge_shift_handover(a,current_setting('hp.second_shift')::uuid,h,gen_random_uuid());
+ perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));
+ if not exists(select 1 from public.list_handover_signature_status(a,array[h],true) where outgoing_signed_at is not null and incoming_signed_at is not null) then raise exception 'Both signatures';end if;
  if not exists(select 1 from public.list_handover_photo_status(a,array[h],true) where outgoing_photo and incoming_photo) then raise exception 'Two photos';end if;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000095',true);
