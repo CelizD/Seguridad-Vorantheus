@@ -101,7 +101,7 @@ Reporte por turno, revisión y resolución por ámbito, historial de cambios. [G
 [Acta de cierre técnico y matriz de aceptación](docs/F04/05-auditoria-cierre.md). Suite transversal de permisos, aislamiento e integridad; cierre en sandbox acreditado mediante CI #67 y #68.
 
 ### F05.01 — Relevo preliminar
-Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; CI #71 y #72 aprobados; firmas y PDF maestro pendientes.
+Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; CI #71 y #72 aprobados. Firmas y PDF maestro se integraron en F05.03–F05.04.
 
 ### F05.02 — Fotografías protegidas de relevo
 Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito, sin reconocimiento biométrico. [Guía](docs/F05/02-fotos-relevo.md). Migración 017 después de 016; utiliza la clave de evidencias existente. CI #75 y #76 aprobados; validación de campo pendiente.
@@ -110,4 +110,7 @@ Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito
 Trazado individual con consentimiento explícito, foto propia confirmada, registro inmutable y hashes vinculados al relevo preliminar. [Guía](docs/F05/03-firmas-relevo.md). Migración 018 tras 017. CI #81 y #82 aprobados; validación de campo pendiente; no constituye firma electrónica avanzada ni certifica presencia.
 
 ### F05.04 — PDF maestro del turno
-Consolidación de asistencia, bitácora, conteos y movimientos de visitantes, incidentes, referencias verificables de rondines, fotografías y firmas. Acceso exclusivo de supervisión por instalación o administración. [Guía](docs/F05/04-pdf-maestro.md). Migración 019 tras 018; pendiente de CI y validación de campo.
+Consolidación de asistencia, bitácora, conteos y movimientos de visitantes, incidentes, referencias verificables de rondines, fotografías y firmas. Acceso exclusivo de supervisión por instalación o administración. [Guía](docs/F05/04-pdf-maestro.md). Migración 019 tras 018; CI #87 y #88 aprobados; validación de campo pendiente.
+
+### F05.05 — Auditoría integral y cierre
+[Acta de validación y matriz de aceptación](docs/F05/05-auditoria-cierre.md). Pruebas transversales, catálogo de permisos, revocación y hardening del commit del PDF maestro (migración 020). Cierre pendiente de CI e integración; no autoriza producción.
