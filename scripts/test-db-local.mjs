@@ -46,6 +46,8 @@ try {
     "supabase/migrations/202612200020_handover_master_scope_lock.sql",
     "tests/sql/f05_contract.sql",
     "tests/sql/f05_integral.sql",
+    "supabase/migrations/202612200021_monitoring_overview.sql",
+    "tests/sql/monitoring.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
