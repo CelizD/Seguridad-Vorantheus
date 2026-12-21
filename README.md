@@ -101,4 +101,7 @@ Reporte por turno, revisión y resolución por ámbito, historial de cambios. [G
 [Acta de cierre técnico y matriz de aceptación](docs/F04/05-auditoria-cierre.md). Suite transversal de permisos, aislamiento e integridad; cierre en sandbox acreditado mediante CI #67 y #68.
 
 ### F05.01 — Relevo preliminar
-Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; pendiente de CI, fotos, firmas y PDF maestro.
+Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; CI #71 y #72 aprobados; firmas y PDF maestro pendientes.
+
+### F05.02 — Fotografías protegidas de relevo
+Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito, sin reconocimiento biométrico. [Guía](docs/F05/02-fotos-relevo.md). Migración 017 después de 016; utiliza la clave de evidencias existente. Pendiente de CI y validación de campo.

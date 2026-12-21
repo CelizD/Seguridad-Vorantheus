@@ -1,0 +1,8 @@
+# F05.02 — Fotografías protegidas de entrega y recepción
+
+- Una fotografía independiente por cada participante de un relevo. Solo el actor saliente o entrante registra su propio lado, con turno confirmado y asignación vigente; no se delega al supervisor. La recepción preliminar F05.01 no equivale a firma ni se cambia en esta fase.
+- Captura o selección de su propia fotografía, revisión y ocultamiento manual de terceros, placas, documentos y datos de fondo. Original en memoria de captura solamente; JPEG procesado de máximo 64 kB, recodificado por servidor sin metadatos originales; 1.2 MB máximo de entrada.
+- RLS y tabla privada, sin grants directos, firma HMAC de servidor con dominio **handover-photo** / **handover-read**, vinculada a usuario, empresa, relevo y lado. Reutiliza clave de evidencia de F03.03 configurada solo en servidor y provisioning (sin service_role en la web). No se crea ni rota clave real.
+- Reintento exacto conserva recibo; no se sustituye una fotografía confirmada. Consulta de estado sin bytes. Descarga autenticada de la propia foto o por supervisor asignado, dueño/admin; sin URL pública ni caché.
+- No reconocimiento facial, verificación biométrica, detección de vida ni prueba infalible de presencia. Captura en línea; no obliga a cerrar turno si falla. Antes de piloto: política de privacidad/retención, alternativa autorizada para casos excepcionales, dispositivos reales y control de descargas. El PDF maestro tendrá su propia fase y limpieza transaccional; no se elimina evidencia automáticamente ahora.
+- Migración 017 tras 016. Validación de sandbox con datos ficticios, sin despliegue real.
