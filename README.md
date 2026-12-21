@@ -220,4 +220,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F13.02 — Recepción y gestión de simulacros
 
-[Guía y límites](docs/F13/02-gestion-simulacros.md). Migración 053; bandeja por instalación, reconocimiento humano explícito y cierre auditado, sin despacho real. Pendiente CI.
+[Guía y límites](docs/F13/02-gestion-simulacros.md). Migración 053; bandeja por instalación, reconocimiento humano explícito y cierre auditado, sin despacho real. Integrada; CI #245/#246 aprobados.
+
+### F13.03 — Escalamiento y seguimiento de simulacros
+
+[Guía y límites](docs/F13/03-escalamiento-simulacros.md). Migración 054; escalamiento interno por rol, revisión independiente, cierre condicionado y concurrencia. Sin avisos ni destinos reales. Pendiente CI.

@@ -102,6 +102,7 @@ try {
     "supabase/migrations/202612200051_vehicle_export_integrity.sql",
     "supabase/migrations/202612200052_panic_drills.sql",
     "supabase/migrations/202612200053_panic_drill_management.sql",
+    "supabase/migrations/202612200054_panic_drill_followups.sql",
     "tests/sql/form_templates.sql",
     "tests/sql/form_responses.sql",
     "tests/sql/form_distribution.sql",
@@ -122,6 +123,7 @@ try {
     "tests/sql/f12_integral.sql",
     "tests/sql/panic_drills.sql",
     "tests/sql/panic_drill_management.sql",
+    "tests/sql/panic_drill_followups.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
