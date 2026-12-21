@@ -15,3 +15,9 @@ export function HandoverPhotos({organization,handover,status,own,configured}:{or
   return <li key={side}>{side==="outgoing"?"Foto saliente":"Foto entrante"}: {present?"confirmada":"pendiente"}{present&&configured&&(!own||status.own_side===side)&&<> · <a href={href} download>Descargar</a></>}</li>;
  })}</ul>;
 }
+
+export type SignatureStatus={handover_id:string;outgoing_signed_at:string|null;incoming_signed_at:string|null};
+export function HandoverSignatures({status}:{status:SignatureStatus|undefined}){
+ if(!status)return <p className="muted">Estado de firmas no disponible.</p>;
+ return <ul aria-label="Firmas del relevo"><li>Firma saliente: {status.outgoing_signed_at?handoverTime(status.outgoing_signed_at):"pendiente"}</li><li>Firma entrante: {status.incoming_signed_at?handoverTime(status.incoming_signed_at):"pendiente"}</li></ul>;
+}

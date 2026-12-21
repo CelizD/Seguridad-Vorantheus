@@ -104,4 +104,7 @@ Reporte por turno, revisión y resolución por ámbito, historial de cambios. [G
 Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; CI #71 y #72 aprobados; firmas y PDF maestro pendientes.
 
 ### F05.02 — Fotografías protegidas de relevo
-Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito, sin reconocimiento biométrico. [Guía](docs/F05/02-fotos-relevo.md). Migración 017 después de 016; utiliza la clave de evidencias existente. Pendiente de CI y validación de campo.
+Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito, sin reconocimiento biométrico. [Guía](docs/F05/02-fotos-relevo.md). Migración 017 después de 016; utiliza la clave de evidencias existente. CI #75 y #76 aprobados; validación de campo pendiente.
+
+### F05.03 — Firmas operativas de relevo
+Trazado individual con consentimiento explícito, foto propia confirmada, registro inmutable y hashes vinculados al relevo preliminar. [Guía](docs/F05/03-firmas-relevo.md). Migración 018 tras 017. Pendiente de CI y validación de campo; no constituye firma electrónica avanzada ni certifica presencia.

@@ -44,7 +44,7 @@ try {
   const patrolWrong=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});assert.equal(patrolWrong.status,403);
   const patrolWrongType=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"text/plain"},body:"{}"});assert.equal(patrolWrongType.status,403);
   const patrolNoConfig=await fetch(origin+"/api/guard/patrol",{method:"POST",headers:{origin,"content-type":"application/json"},body:"{}"});assert.equal(patrolNoConfig.status,503);assert.match(patrolNoConfig.headers.get("cache-control")??"",/no-store/);
-  for(const [route,contentType] of [["/api/guard/patrol-evidence","image/jpeg"],["/api/guard/handover-photo","image/jpeg"],["/api/guard/patrol-report","application/json"]]){
+  for(const [route,contentType] of [["/api/guard/patrol-evidence","image/jpeg"],["/api/guard/handover-photo","image/jpeg"],["/api/guard/handover-signature","text/plain"],["/api/guard/patrol-report","application/json"]]){
     const wrong=await fetch(origin+route,{method:"POST",headers:{origin:"https://untrusted.example","content-type":contentType},body:"{}"});assert.equal(wrong.status,403);
     const missing=await fetch(origin+route,{method:"POST",headers:{origin,"content-type":contentType},body:"{}"});assert.equal(missing.status,503);assert.match(missing.headers.get("cache-control")??"",/no-store/);
   }
