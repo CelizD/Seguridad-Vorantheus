@@ -26,7 +26,9 @@
 | F04.05 | Auditoría transversal y cierre técnico de F04 para sandbox |
 | F05.01 | Núcleo de relevos: preparación, recepción preliminar y supervisión |
 | F05.02 | Fotografías protegidas de ambos guardias |
-| F05 restante | Firmas, PDF maestro y validación integral |
+| F05.03 | Firmas operativas de entrega y recepción |
+| F05.04 | PDF maestro del turno |
+| F05.05 | Validación integral y cierre |
 | F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
 
 ## Fase 2 (11 módulos)

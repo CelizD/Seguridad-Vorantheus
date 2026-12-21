@@ -1,0 +1,140 @@
+\set ON_ERROR_STOP on
+begin;
+insert into auth.users(id,email,email_confirmed_at) values
+('00000000-0000-4000-8000-000000000091','hp-owner-a@example.test',now()),
+('00000000-0000-4000-8000-000000000092','hp-owner-b@example.test',now()),
+('00000000-0000-4000-8000-000000000093','hp-guard@example.test',now()),
+('00000000-0000-4000-8000-000000000094','hp-second-guard@example.test',now()),
+('00000000-0000-4000-8000-000000000095','hp-supervisor@example.test',now());
+set local role service_role;
+select set_config('hp.a',public.provision_organization('90000000-0000-4000-8000-000000000091','Patrol A','00000000-0000-4000-8000-000000000091')::text,true);
+select set_config('hp.b',public.provision_organization('90000000-0000-4000-8000-000000000092','Patrol B','00000000-0000-4000-8000-000000000092')::text,true);
+reset role;
+select set_config('hp.site','92000000-0000-4000-8000-000000000091',true);
+select set_config('hp.other_site','92000000-0000-4000-8000-000000000092',true);
+select set_config('hp.bsite','92000000-0000-4000-8000-000000000093',true);
+select set_config('hp.post','93000000-0000-4000-8000-000000000091',true);
+insert into public.organization_members(organization_id,user_id,role) values
+(current_setting('hp.a')::uuid,'00000000-0000-4000-8000-000000000093','guard'),
+(current_setting('hp.a')::uuid,'00000000-0000-4000-8000-000000000094','guard'),
+(current_setting('hp.a')::uuid,'00000000-0000-4000-8000-000000000095','supervisor');
+insert into public.clients(id,organization_id,name) values
+('91000000-0000-4000-8000-000000000091',current_setting('hp.a')::uuid,'Client A'),
+('91000000-0000-4000-8000-000000000092',current_setting('hp.b')::uuid,'Client B');
+insert into public.sites(id,organization_id,client_id,name) values
+(current_setting('hp.site')::uuid,current_setting('hp.a')::uuid,'91000000-0000-4000-8000-000000000091','Site A1'),
+(current_setting('hp.other_site')::uuid,current_setting('hp.a')::uuid,'91000000-0000-4000-8000-000000000091','Site A2'),
+(current_setting('hp.bsite')::uuid,current_setting('hp.b')::uuid,'91000000-0000-4000-8000-000000000092','Site B');
+insert into public.posts(id,organization_id,site_id,name) values
+(current_setting('hp.post')::uuid,current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,'Post A1'),
+('93000000-0000-4000-8000-000000000092',current_setting('hp.a')::uuid,current_setting('hp.other_site')::uuid,'Post A2'),
+('93000000-0000-4000-8000-000000000093',current_setting('hp.b')::uuid,current_setting('hp.bsite')::uuid,'Post B');
+insert into public.site_assignments(organization_id,site_id,user_id) values
+(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,'00000000-0000-4000-8000-000000000095'),
+(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,'00000000-0000-4000-8000-000000000093'),
+(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,'00000000-0000-4000-8000-000000000094');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000091',true);
+do $$
+declare a uuid:=current_setting('hp.a')::uuid;g uuid:='00000000-0000-4000-8000-000000000093';post uuid:=current_setting('hp.post')::uuid;t timestamp:=date_trunc('minute',clock_timestamp() at time zone 'UTC');
+begin
+ perform public.upsert_personnel_profile(a,g,'HP-93','Guard Fictitious');
+ perform public.set_personnel_post(a,g,post,true);
+ perform set_config('hp.shift',public.schedule_work_shift(a,g,post,t-interval '30 minutes',t+interval '1 hour','UTC',5)::text,true);
+ g:='00000000-0000-4000-8000-000000000094';
+ perform public.upsert_personnel_profile(a,g,'HP-94','Second Guard');perform public.set_personnel_post(a,g,post,true);
+ perform set_config('hp.second_shift',public.schedule_work_shift(a,g,post,t-interval '10 minutes',t+interval '2 hours','UTC',5)::text,true);
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000093',true);
+do $$
+declare a uuid:=current_setting('hp.a')::uuid;s uuid:=current_setting('hp.shift')::uuid;n uuid:=current_setting('hp.second_shift')::uuid;
+begin
+ perform public.submit_attendance_operation(a,s,'in',gen_random_uuid(),clock_timestamp(),true);
+ perform set_config('hp.id',public.prepare_shift_handover(a,s,n,gen_random_uuid())::text,true);
+end $$;
+reset role;
+set local role service_role;
+select public.configure_patrol_evidence_key(repeat('11',32));
+reset role;
+select set_config('hp.jpeg','/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABQAFADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAb/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCXAKJMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//Z',true);
+select set_config('hp.trace','100,100;200,200;300,150;400,300',true);
+select set_config('hp.signreq1','97000000-0000-4000-8000-000000000091',true);
+select set_config('hp.signreq2','97000000-0000-4000-8000-000000000092',true);
+select set_config('hp.req1','96000000-0000-4000-8000-000000000091',true);
+select set_config('hp.req2','96000000-0000-4000-8000-000000000092',true);
+do $$
+declare a text:=current_setting('hp.a');h text:=current_setting('hp.id');sha text:=encode(sha256(decode(current_setting('hp.jpeg'),'base64')),'hex');
+ g1 text:='00000000-0000-4000-8000-000000000093';g2 text:='00000000-0000-4000-8000-000000000094';sup text:='00000000-0000-4000-8000-000000000095';
+begin
+ perform set_config('hp.sig1',sv_private.patrol_evidence_mac('handover-photo|'||g1||'|'||a||'|'||h||'|outgoing|'||current_setting('hp.req1')||'|1|'||sha),true);
+ perform set_config('hp.sig2',sv_private.patrol_evidence_mac('handover-photo|'||g2||'|'||a||'|'||h||'|incoming|'||current_setting('hp.req2')||'|0|'||sha),true);
+ perform set_config('hp.read1',sv_private.patrol_evidence_mac('handover-read|'||g1||'|'||a||'|'||h||'|outgoing|true'),true);
+ perform set_config('hp.read2',sv_private.patrol_evidence_mac('handover-read|'||g2||'|'||a||'|'||h||'|outgoing|true'),true);
+ perform set_config('hp.sign1',sv_private.patrol_evidence_mac('handover-signature|'||g1||'|'||a||'|'||h||'|outgoing|'||current_setting('hp.signreq1')||'|handover-v1|'||encode(sha256(convert_to(current_setting('hp.trace'),'UTF8')),'hex')),true);
+ perform set_config('hp.signalt',sv_private.patrol_evidence_mac('handover-signature|'||g1||'|'||a||'|'||h||'|outgoing|97000000-0000-4000-8000-000000000093|handover-v1|'||encode(sha256(convert_to(current_setting('hp.trace'),'UTF8')),'hex')),true);
+ perform set_config('hp.sign2',sv_private.patrol_evidence_mac('handover-signature|'||g2||'|'||a||'|'||h||'|incoming|'||current_setting('hp.signreq2')||'|handover-v1|'||encode(sha256(convert_to(current_setting('hp.trace'),'UTF8')),'hex')),true);
+ perform set_config('hp.readsup',sv_private.patrol_evidence_mac('handover-read|'||sup||'|'||a||'|'||h||'|incoming|false'),true);
+end $$;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000093',true);
+do $$
+declare a uuid:=current_setting('hp.a')::uuid;h uuid:=current_setting('hp.id')::uuid;r uuid:=current_setting('hp.req1')::uuid;img text:=current_setting('hp.jpeg');sig text:=current_setting('hp.sig1');j jsonb;k jsonb;sr uuid:=current_setting('hp.signreq1')::uuid;tr text:=current_setting('hp.trace');ss text:=current_setting('hp.sign1');
+begin
+ begin perform public.save_handover_photo(a,h,'outgoing',r,img,1,repeat('0',64));raise exception 'Unsigned photo';exception when insufficient_privilege then null;end;
+ begin perform public.save_handover_photo(a,h,'incoming',r,img,1,sig);raise exception 'Wrong participant';exception when insufficient_privilege then null;end;
+ begin perform public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v1',ss);raise exception 'Signature without photo';exception when object_not_in_prerequisite_state then null;end;
+ j:=public.save_handover_photo(a,h,'outgoing',r,img,1,sig);
+ if j->>'sha256' is distinct from encode(sha256(decode(img,'base64')),'hex') or public.save_handover_photo(a,h,'outgoing',r,img,1,sig) is distinct from j then raise exception 'Photo replay/digest';end if;
+ begin perform public.save_handover_photo(a,h,'outgoing',r,img,2,sig);raise exception 'Changed redactions';exception when insufficient_privilege then null;end;
+ if not exists(select 1 from public.list_handover_photo_status(a,array[h],true) where outgoing_photo and not incoming_photo) then raise exception 'Outgoing status';end if;
+ if decode(public.get_handover_photo_file(a,h,'outgoing',true,current_setting('hp.read1'))->>'jpeg_b64','base64') is distinct from decode(img,'base64') then raise exception 'Photo file changed';end if;
+ begin perform public.get_handover_photo_file(a,h,'outgoing',true,repeat('0',64));raise exception 'Unsigned read';exception when insufficient_privilege then null;end;
+ begin perform 1 from sv_private.handover_photos;raise exception 'Direct read';exception when insufficient_privilege then null;end;
+ begin perform public.save_handover_signature(a,h,'outgoing',sr,'10,10;10,10;10,10;10,10','handover-v1',ss);raise exception 'Blank signature';exception when invalid_parameter_value then null;end;
+ begin perform public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v2',ss);raise exception 'Unknown consent';exception when invalid_parameter_value then null;end;
+ begin perform public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v1',repeat('0',64));raise exception 'Unsigned signature';exception when insufficient_privilege then null;end;
+ begin perform public.save_handover_signature(a,h,'incoming',sr,tr,'handover-v1',ss);raise exception 'Wrong signer';exception when insufficient_privilege then null;end;
+ k:=public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v1',ss);
+ if k->>'signature_sha256' is distinct from encode(sha256(convert_to(tr,'UTF8')),'hex') or public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v1',ss) is distinct from k then raise exception 'Signature replay/digest';end if;
+ begin perform public.save_handover_signature(a,h,'outgoing',sr,'100,100;200,200;300,150;401,300','handover-v1',ss);raise exception 'Tampering';exception when insufficient_privilege then null;end;
+ begin perform public.save_handover_signature(a,h,'outgoing','97000000-0000-4000-8000-000000000093',tr,'handover-v1',current_setting('hp.signalt'));raise exception 'Second signature';exception when serialization_failure then null;end;
+ begin perform 1 from sv_private.handover_signatures;raise exception 'Direct signature read';exception when insufficient_privilege then null;end;
+ if not exists(select 1 from public.list_handover_signature_status(a,array[h],true) where outgoing_signed_at is not null and incoming_signed_at is null) then raise exception 'Outgoing signed status';end if;
+ perform public.submit_attendance_operation(a,current_setting('hp.shift')::uuid,'out',gen_random_uuid(),clock_timestamp(),true);
+ if public.save_handover_photo(a,h,'outgoing',r,img,1,sig) is distinct from j then raise exception 'Late replay';end if;
+ if public.save_handover_signature(a,h,'outgoing',sr,tr,'handover-v1',ss) is distinct from k then raise exception 'Late signature replay';end if;
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000094',true);
+do $$
+declare a uuid:=current_setting('hp.a')::uuid;h uuid:=current_setting('hp.id')::uuid;r uuid:=current_setting('hp.req2')::uuid;img text:=current_setting('hp.jpeg');sig text:=current_setting('hp.sig2');
+begin
+ begin perform public.save_handover_photo(a,h,'incoming',r,img,0,sig);
+ begin perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));raise exception 'Signature without preliminary receipt';exception when object_not_in_prerequisite_state then null;end;
+ perform public.acknowledge_shift_handover(a,current_setting('hp.second_shift')::uuid,h,gen_random_uuid());
+ perform public.save_handover_signature(a,h,'incoming',current_setting('hp.signreq2')::uuid,current_setting('hp.trace'),'handover-v1',current_setting('hp.sign2'));
+ if not exists(select 1 from public.list_handover_signature_status(a,array[h],true) where outgoing_signed_at is not null and incoming_signed_at is not null) then raise exception 'Both signatures';end if;raise exception 'Photo without active shift';exception when object_not_in_prerequisite_state then null;end;
+ begin perform public.get_handover_photo_file(a,h,'outgoing',true,current_setting('hp.read2'));raise exception 'Other participant file';exception when insufficient_privilege then null;end;
+ perform public.submit_attendance_operation(a,current_setting('hp.second_shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
+ perform public.save_handover_photo(a,h,'incoming',r,img,0,sig);
+ if not exists(select 1 from public.list_handover_photo_status(a,array[h],true) where outgoing_photo and incoming_photo) then raise exception 'Two photos';end if;
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000095',true);
+do $$ begin
+ if not exists(select 1 from public.list_handover_signature_status(current_setting('hp.a')::uuid,array[current_setting('hp.id')::uuid],false) where outgoing_signed_at is not null and incoming_signed_at is not null) then raise exception 'Supervisor signature scope';end if;
+ if public.get_handover_photo_file(current_setting('hp.a')::uuid,current_setting('hp.id')::uuid,'incoming',false,current_setting('hp.readsup')) is null then raise exception 'Supervisor protected access';end if;
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000092',true);
+do $$ begin
+ if exists(select 1 from public.list_handover_signature_status(current_setting('hp.b')::uuid,array[current_setting('hp.id')::uuid],false)) then raise exception 'Cross tenant signature metadata';end if;
+ if exists(select 1 from public.list_handover_photo_status(current_setting('hp.b')::uuid,array[current_setting('hp.id')::uuid],false)) then raise exception 'Cross tenant metadata';end if;
+ begin perform public.get_handover_photo_file(current_setting('hp.a')::uuid,current_setting('hp.id')::uuid,'incoming',false,repeat('0',64));raise exception 'Cross tenant read';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+do $$ begin
+ if (select count(*) from sv_private.handover_signatures where organization_id=current_setting('hp.a')::uuid)<>2 then raise exception 'Signature duplicate';end if;
+ if exists(select 1 from sv_private.handover_signatures e join sv_private.handover_photos p using(organization_id,handover_id,side) where e.snapshot->>'photo_sha256' is distinct from encode(sha256(p.jpeg),'hex') or e.snapshot_sha256 is distinct from encode(sha256(convert_to(e.snapshot::text,'UTF8')),'hex') or e.signature_sha256 is distinct from encode(sha256(convert_to(e.strokes,'UTF8')),'hex') or (e.side='incoming' and e.snapshot->>'received_at' is null)) then raise exception 'Snapshot integrity';end if;
+ if (select count(*) from sv_private.audit_events where organization_id=current_setting('hp.a')::uuid and entity_type='handover_signatures')<>2 or exists(select 1 from sv_private.audit_events where entity_type='handover_signatures' and details ?| array['strokes','signature','secret','snapshot']) then raise exception 'Signature audit privacy';end if;
+ if (select count(*) from sv_private.handover_photos where organization_id=current_setting('hp.a')::uuid)<>2 then raise exception 'Photo duplicate';end if;
+ if (select count(*) from sv_private.audit_events where organization_id=current_setting('hp.a')::uuid and entity_type='handover_photos')<>2 or exists(select 1 from sv_private.audit_events where entity_type='handover_photos' and details ?| array['jpeg','jpeg_b64','signature','secret']) then raise exception 'Audit privacy';end if;
+end $$;
+rollback;
