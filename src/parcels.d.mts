@@ -24,3 +24,13 @@ export const parcelCustodyLabels:Readonly<Record<ParcelCustodyState,string>>;
 export function validParcelDeliveryPreview(x:unknown):x is ParcelDeliveryPreview;
 export function validParcelCustody(x:unknown):x is ParcelCustody;
 export function validParcelAuthorizationMinutes(x:unknown):x is string;
+
+export type ParcelHistoryKind="received"|"delivered";
+export type ParcelHistory={receipt_id:string;event_kind:ParcelHistoryKind;event_at:string;parcel_kind:ParcelKind};
+export const parcelHistoryLabels:Readonly<Record<ParcelHistoryKind,string>>;
+export function validParcelHistory(x:unknown):x is ParcelHistory;
+export type ParcelReportKey="authorization_delivered"|"authorization_expired"|"authorization_revoked"|"authorization_valid"|"delivered"|"received";
+export type ParcelReport={format:"vorantheus-parcel-report-v1";privacy_threshold:5;organization_id:string;site_id:string;days:7|30;from_day:string;to_day:string;as_of:string;rows:{key:ParcelReportKey;status:"ok"|"suppressed";count:number|null}[]};
+export const parcelReportKeys:readonly ParcelReportKey[];
+export function validParcelReportDays(x:unknown):x is "7"|"30";
+export function validParcelReport(x:unknown,org:string,site:string,days:number):x is ParcelReport;

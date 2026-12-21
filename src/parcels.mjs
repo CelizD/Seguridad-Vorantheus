@@ -43,3 +43,19 @@ export function validParcelCustody(x){
  return x.state==="delivered"?isUuid(x.delivery_id)&&dateOk(x.delivered_at)&&Date.parse(x.delivered_at)>=Date.parse(x.recorded_at)&&Date.parse(x.delivered_at)<=Date.parse(x.expires_at):x.delivery_id===null&&x.delivered_at===null;
 }
 export function validParcelAuthorizationMinutes(x){return typeof x==="string"&&/^[1-9][0-9]{1,2}$/.test(x)&&Number(x)>=15&&Number(x)<=480;}
+
+export const parcelHistoryLabels=Object.freeze({received:"Recepción",delivered:"Entrega"});
+export function validParcelHistory(x){
+ const keys=["receipt_id","event_kind","event_at","parcel_kind"];
+ return !!x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))&&isUuid(x.receipt_id)&&Object.hasOwn(parcelHistoryLabels,x.event_kind)&&dateOk(x.event_at)&&parcelKinds.includes(x.parcel_kind);
+}
+export const parcelReportKeys=Object.freeze(["authorization_delivered","authorization_expired","authorization_revoked","authorization_valid","delivered","received"]);
+export const validParcelReportDays=x=>x==="7"||x==="30";
+export function validParcelReport(x,org,site,days){
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==9||!isUuid(org)||!isUuid(site)||x.organization_id!==org||x.site_id!==site||x.format!=="vorantheus-parcel-report-v1"||x.privacy_threshold!==5||![7,30].includes(days)||x.days!==days||!dateOk(x.as_of)||!Array.isArray(x.rows)||x.rows.length!==parcelReportKeys.length)return false;
+ const date=new Date(x.as_of);
+ if(x.to_day!==date.toISOString().slice(0,10))return false;
+ date.setUTCDate(date.getUTCDate()-days+1);
+ if(x.from_day!==date.toISOString().slice(0,10))return false;
+ return x.rows.every((r,i)=>r&&typeof r==="object"&&!Array.isArray(r)&&Object.keys(r).length===3&&r.key===parcelReportKeys[i]&&((r.status==="suppressed"&&r.count===null)||(r.status==="ok"&&Number.isSafeInteger(r.count)&&(r.count===0||r.count>=5))));
+}

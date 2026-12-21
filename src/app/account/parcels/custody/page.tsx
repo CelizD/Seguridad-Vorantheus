@@ -30,7 +30,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  }
  const href=(cursor?:string)=>"/account/parcels/custody?"+new URLSearchParams({site:site?.id??"",...(cursor?{after:cursor}:{})});
  return <AdminShell title="Custodia y entrega de paquetes" description={selected.name+" · Autorización administrativa"} email={user.email??""}>
- <p><Link href="/account/parcels" prefetch={false}>Volver a puntos de recepción</Link></p>
+ <p><Link href="/account/parcels" prefetch={false}>Volver a puntos de recepción</Link> · <Link href={"/account/parcels/history"+(site?"?"+new URLSearchParams({site:site.id}):"")} prefetch={false}>Historial y reportes</Link></p>
  <p className="notice">Estados derivados de recepciones y entregas declaradas. Verifica el destinatario por el procedimiento de la empresa; el permiso no certifica identidad, propiedad ni entrega física.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status">{messages[q.status]}</p>}
  {!site?<p>No hay instalaciones disponibles.</p>:<>

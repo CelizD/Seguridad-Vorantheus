@@ -328,4 +328,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y controles](docs/F19/02-recepcion-documentacion.md). Migración 081; recibo inmutable por paquete observado, punto activo y turno propio confirmado, referencia mínima, auditoría e idempotencia. Sin custodia/entrega ni datos personales deliberados. Integrada; CI #374/#375 aprobados.
 
 ### F19.03 — Custodia, entrega autorizada y trazabilidad
-[Contratos y controles](docs/F19/03-custodia-entrega.md). Migración 082; estado derivado, permiso administrativo de un uso, vigencia y revocación, entrega observada por turno propio del mismo puesto y auditoría. Pendiente de CI.
+[Contratos y controles](docs/F19/03-custodia-entrega.md). Migración 082; estado derivado, permiso administrativo de un uso, vigencia y revocación, entrega observada por turno propio del mismo puesto y auditoría. Integrada; CI #377 aprobado.
+
+### F19.04 — Historial, seguimiento, privacidad y reportes autorizados
+[Controles y privacidad](docs/F19/04-historial-reportes.md). Migración 083; eventos de recepción/entrega por ventanas UTC, reporte agregado con supresión de grupos pequeños y exportación JSON auditada. Pendiente de CI.
