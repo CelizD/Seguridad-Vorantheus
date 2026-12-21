@@ -34,19 +34,32 @@ revoke all on sv_private.commercial_proposals,sv_private.commercial_proposal_ver
 
 create function sv_private.guard_commercial_proposal() returns trigger language plpgsql set search_path='' as $$
 begin
+ if tg_op='INSERT' then
+  if new.current_version<>1 then raise exception 'Initial proposal version required' using errcode='55000';end if;
+  return new;
+ end if;
  if tg_op='DELETE' then raise exception 'Immutable proposal' using errcode='55000';end if;
  if (new.id,new.organization_id,new.client_id,new.reference_id,new.proposal_code,new.created_at,new.created_by)
  is distinct from (old.id,old.organization_id,old.client_id,old.reference_id,old.proposal_code,old.created_at,old.created_by)
  or new.current_version is distinct from old.current_version+1 then raise exception 'Immutable proposal' using errcode='55000';end if;
  return new;
 end $$;
-create trigger commercial_proposal_immutable before update or delete on sv_private.commercial_proposals
+create trigger commercial_proposal_immutable before insert or update or delete on sv_private.commercial_proposals
 for each row execute function sv_private.guard_commercial_proposal();
 create function sv_private.guard_commercial_proposal_version() returns trigger language plpgsql set search_path='' as $$
+declare p sv_private.commercial_proposals%rowtype;prior_at timestamptz;
 begin
- raise exception 'Immutable proposal version' using errcode='55000';
+ if tg_op<>'INSERT' then raise exception 'Immutable proposal version' using errcode='55000';end if;
+ select * into p from sv_private.commercial_proposals x where (x.organization_id,x.client_id,x.id)=(new.organization_id,new.client_id,new.proposal_id);
+ if not found or p.current_version is distinct from new.version or new.created_at<p.created_at then raise exception 'Version must match proposal head' using errcode='55000';end if;
+ if new.created_by is distinct from auth.uid() or (new.version=1 and new.created_by is distinct from p.created_by) then raise exception 'Forbidden version actor' using errcode='42501';end if;
+ if new.version>1 then
+  select v.created_at into prior_at from sv_private.commercial_proposal_versions v where (v.organization_id,v.client_id,v.proposal_id,v.version)=(new.organization_id,new.client_id,new.proposal_id,new.version-1);
+  if not found or new.created_at<prior_at then raise exception 'Invalid version chronology' using errcode='55000';end if;
+ end if;
+ return new;
 end $$;
-create trigger commercial_proposal_version_immutable before update or delete on sv_private.commercial_proposal_versions
+create trigger commercial_proposal_version_immutable before insert or update or delete on sv_private.commercial_proposal_versions
 for each row execute function sv_private.guard_commercial_proposal_version();
 
 create function sv_private.validate_commercial_proposal_terms(p_quantity integer,p_unit_price bigint,p_currency text,p_unit text,p_until date,p_request uuid) returns void
