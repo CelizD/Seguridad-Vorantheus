@@ -69,7 +69,7 @@
 | F09.04 | Evidencias e historial (CI #172/#173/#174) |
 | F09.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #175/#176/#177) |
 
-### F10 — Formularios configurables
+### F10 — Formularios configurables (cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
@@ -77,7 +77,7 @@
 | F10.02 | Captura operativa de respuestas y registros inmutables (CI #187/#188) |
 | F10.03 | Asignación y distribución de formularios (CI #191/#192) |
 | F10.04 | Consulta, evidencias y exportación autorizada (CI #195/#196) |
-| F10.05 | Auditoría integral, concurrencia y cierre técnico sandbox (pendiente de CI y fusión) |
+| F10.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #201/#202/#203) |
 
 ## Fase 3 (5 módulos)
 

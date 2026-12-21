@@ -1,6 +1,6 @@
 # F10.05 — Auditoría integral y puerta de cierre de F10
 
-Estado: preparado para validación de sandbox; cierre pendiente de CI, fusión y comprobación de main. No autoriza piloto o producción.
+Estado: F10 cerrada técnicamente para sandbox. No autoriza piloto o producción.
 
 F10.04: [PR #47](https://github.com/CelizD/Seguridad-Vorantheus/pull/47), [CI #195](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50745946133), [CI #196](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50745962820) aprobados y commit integrado `5a54a7c3bc674c3a7450abf49aa9c776a2e5e945`.
 
@@ -25,3 +25,8 @@ F10.04: [PR #47](https://github.com/CelizD/Seguridad-Vorantheus/pull/47), [CI #1
 1. Aprobar domain y postgres del PR F10.05, incluidas seis carreras y regresiones.
 2. Fusionar a main y comprobar CI posterior.
 3. Registrar SHA y ejecuciones, cerrar exclusivamente para sandbox; mantener pendientes de piloto. Siguiente módulo del orden de Fase 2: prerregistro.
+
+## Acta de cierre
+- [PR #48](https://github.com/CelizD/Seguridad-Vorantheus/pull/48) fusionado: `0e959ec42704cded754cc50dfe84ca238a317f6a`.
+- [CI #201 push](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50746714963), [CI #202 PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50746721632), [CI #203 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50747037119): domain y postgres aprobados, incluyendo seis carreras independientes y regresiones.
+- Puerta técnica cumplida únicamente para sandbox. Permanecen pendientes Auth real, política de retención/purga, restauración, pruebas de campo y autorización de piloto.
