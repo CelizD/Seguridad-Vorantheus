@@ -208,4 +208,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía](docs/F12/03-validacion-accesos.md). Migración 049; consulta previa y revalidación, asociación inmutable de visita del puesto, política por uso y auditoría. Integrada; CI #231 y #232 aprobados.
 
 ### F12.04 — Seguimiento, historial y reportes
-[Guía](docs/F12/04-seguimiento-reportes.md). Migración 050; historial, presencia actual, filtros y exportación JSON auditada y minimizada. Pendiente CI.
+[Guía](docs/F12/04-seguimiento-reportes.md). Migración 050; historial, presencia actual, filtros y exportación JSON auditada y minimizada. Integrada; CI #234 y #235 aprobados.
+
+### F12.05 — Auditoría integral y cierre técnico
+
+[Matriz de aceptación y puerta de cierre](docs/F12/05-auditoria-cierre.md). Migración 051; proyección de exportación explícita, contrato de seguridad y regresión transaccional integral. Cierre condicionado al CI y fusión; no autoriza piloto ni producción.
