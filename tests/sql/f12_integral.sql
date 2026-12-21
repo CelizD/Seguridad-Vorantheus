@@ -134,7 +134,7 @@ begin
 end $$;
 set constraints all immediate;
 reset role;
-do $ declare a uuid:=current_setting('visitors.a')::uuid;m uuid:=current_setting('vh.move')::uuid;
+do $$ declare a uuid:=current_setting('visitors.a')::uuid;m uuid:=current_setting('vh.move')::uuid;
 begin
  if not exists(select 1 from sv_private.vehicle_movements x join sv_private.vehicles c on c.id=x.vehicle_id where x.id=m and x.visitor_visit_id=current_setting('vh.visit')::uuid and x.exited_at is not null and c.retired_at is not null and c.open_movement_id is null) then raise exception 'Final ledger mismatch';end if;
  begin delete from sv_private.vehicle_movements where id=m;raise exception 'History deleted';exception when object_not_in_prerequisite_state then null;end;
