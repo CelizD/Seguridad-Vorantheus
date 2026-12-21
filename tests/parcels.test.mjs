@@ -25,3 +25,19 @@ test("Recibo: proyección exacta sin actor, solicitud, puesto, turno ni destinat
  assert.equal(validParcelReceipt({...row,document_kind:"none",document_ref:null}),true);
  for(const extra of [{actor_user_id:"hidden"},{recipient:"hidden"},{shift_id:"hidden"},{document_ref:null},{destination_code:"Full name"},{parcel_kind:"invalid"},{recorded_at:"bad"}])assert.equal(validParcelReceipt({...row,...extra}),false);
 });
+
+import {validParcelCustody,validParcelDeliveryPreview,validParcelAuthorizationMinutes} from "../src/parcels.mjs";
+test("Entrega: previsualización mínima y vigencia acotada",()=>{
+ const preview={authorization_id:"00000000-0000-4000-8000-000000000001",receipt_id:"00000000-0000-4000-8000-000000000002",parcel_kind:"box",observed_condition:"unknown",destination_code:"AREA-01",expires_at:"2026-12-21T01:00:00Z"};
+ assert.equal(validParcelDeliveryPreview(preview),true);
+ for(const extra of [{actor_user_id:"hidden"},{document_ref:"hidden"},{authorization_id:"bad"},{expires_at:"bad"}])assert.equal(validParcelDeliveryPreview({...preview,...extra}),false);
+ for(const n of ["15","60","480"])assert.equal(validParcelAuthorizationMinutes(n),true);
+ for(const n of ["14","481","060","60.1",60])assert.equal(validParcelAuthorizationMinutes(n),false);
+});
+test("Custodia: estado y vínculos coherentes, sin folios ni actores",()=>{
+ const row={receipt_id:"00000000-0000-4000-8000-000000000002",post_name:"Recepción",parcel_kind:"box",observed_condition:"unknown",destination_code:"AREA-01",recorded_at:"2026-12-21T00:00:00Z",state:"received",authorization_id:null,expires_at:null,delivery_id:null,delivered_at:null};
+ const grant={...row,state:"authorized",authorization_id:"00000000-0000-4000-8000-000000000001",expires_at:"2026-12-21T01:00:00Z"};
+ const delivered={...grant,state:"delivered",delivery_id:"00000000-0000-4000-8000-000000000003",delivered_at:"2026-12-21T00:30:00Z"};
+ for(const v of [row,grant,{...grant,state:"expired"},delivered])assert.equal(validParcelCustody(v),true);
+ for(const v of [{...row,state:"delivered"},{...grant,delivery_id:delivered.delivery_id},{...delivered,delivered_at:"2026-12-21T01:01:00Z"},{...delivered,actor_user_id:"hidden"},{...grant,document_ref:"hidden"}])assert.equal(validParcelCustody(v),false);
+});

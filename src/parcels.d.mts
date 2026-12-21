@@ -16,3 +16,11 @@ export const parcelConditionLabels:Readonly<Record<ParcelCondition,string>>;
 export const parcelDocumentLabels:Readonly<Record<ParcelDocumentKind,string>>;
 export function normalizeParcelReceipt(kind:unknown,condition:unknown,destination:unknown,documentKind:unknown,documentRef:unknown):{kind:ParcelKind;condition:ParcelCondition;destination:string;documentKind:ParcelDocumentKind;documentRef:string|null}|null;
 export function validParcelReceipt(x:unknown):x is ParcelReceipt;
+
+export type ParcelCustodyState="received"|"authorized"|"expired"|"delivered";
+export type ParcelDeliveryPreview={authorization_id:string;receipt_id:string;parcel_kind:ParcelKind;observed_condition:ParcelCondition;destination_code:string;expires_at:string};
+export type ParcelCustody={receipt_id:string;post_name:string;parcel_kind:ParcelKind;observed_condition:ParcelCondition;destination_code:string;recorded_at:string;state:ParcelCustodyState;authorization_id:string|null;expires_at:string|null;delivery_id:string|null;delivered_at:string|null};
+export const parcelCustodyLabels:Readonly<Record<ParcelCustodyState,string>>;
+export function validParcelDeliveryPreview(x:unknown):x is ParcelDeliveryPreview;
+export function validParcelCustody(x:unknown):x is ParcelCustody;
+export function validParcelAuthorizationMinutes(x:unknown):x is string;

@@ -27,3 +27,19 @@ export function validParcelReceipt(x){
  if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k)))return false;
  return isUuid(x.receipt_id)&&parcelKinds.includes(x.parcel_kind)&&parcelConditions.includes(x.observed_condition)&&internalCode(x.destination_code)&&parcelDocumentKinds.includes(x.document_kind)&&(x.document_kind==="none"?x.document_ref===null:internalCode(x.document_ref))&&typeof x.recorded_at==="string"&&Number.isFinite(Date.parse(x.recorded_at));
 }
+
+export const parcelCustodyLabels=Object.freeze({received:"En custodia (recepción observada)",authorized:"Entrega autorizada",expired:"Permiso vencido",delivered:"Entrega registrada"});
+const dateOk=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+const parcelSummary=x=>parcelKinds.includes(x.parcel_kind)&&parcelConditions.includes(x.observed_condition)&&internalCode(x.destination_code);
+export function validParcelDeliveryPreview(x){
+ const keys=["authorization_id","receipt_id","parcel_kind","observed_condition","destination_code","expires_at"];
+ return !!x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))&&isUuid(x.authorization_id)&&isUuid(x.receipt_id)&&parcelSummary(x)&&dateOk(x.expires_at);
+}
+export function validParcelCustody(x){
+ const keys=["receipt_id","post_name","parcel_kind","observed_condition","destination_code","recorded_at","state","authorization_id","expires_at","delivery_id","delivered_at"];
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k))||!isUuid(x.receipt_id)||typeof x.post_name!=="string"||!x.post_name.length||!parcelSummary(x)||!dateOk(x.recorded_at)||!Object.hasOwn(parcelCustodyLabels,x.state))return false;
+ if(x.state==="received")return x.authorization_id===null&&x.expires_at===null&&x.delivery_id===null&&x.delivered_at===null;
+ if(!isUuid(x.authorization_id)||!dateOk(x.expires_at)||Date.parse(x.expires_at)<Date.parse(x.recorded_at))return false;
+ return x.state==="delivered"?isUuid(x.delivery_id)&&dateOk(x.delivered_at)&&Date.parse(x.delivered_at)>=Date.parse(x.recorded_at)&&Date.parse(x.delivered_at)<=Date.parse(x.expires_at):x.delivery_id===null&&x.delivered_at===null;
+}
+export function validParcelAuthorizationMinutes(x){return typeof x==="string"&&/^[1-9][0-9]{1,2}$/.test(x)&&Number(x)>=15&&Number(x)<=480;}
