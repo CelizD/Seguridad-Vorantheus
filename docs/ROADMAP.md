@@ -57,6 +57,7 @@
 | F08.02 | Asignación a guardias o puestos, entrega, devolución y custodia |
 | F08.03 | Mantenimiento preventivo/correctivo y disponibilidades administrativas |
 | F08.04 | Extravíos, recuperación y bloqueo administrativo |
+| F08.05 | Auditoría integral, concurrencia y puerta de cierre sandbox |
 
 ## Fase 3 (5 módulos)
 
