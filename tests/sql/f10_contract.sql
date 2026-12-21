@@ -31,6 +31,6 @@ begin
  foreach t in array array['form_version_immutable','form_response_immutable','form_assignment_immutable','form_response_photo_immutable'] loop
   if not exists(select 1 from pg_trigger where tgname=t and not tgisinternal and tgenabled='O') then raise exception 'Missing immutable trigger %',t;end if;
  end loop;
-end $;
+end $$;
 rollback;
 select 'F10.05 forms security contract passed' as result;

@@ -39,16 +39,7 @@ begin
     if (case when t='long_text' then replace(replace(value_text,chr(10),''),chr(9),'') else value_text end) ~ '[[:cntrl:]]' then return false;end if;
    elsif t='select' then if not ((f->'options') ? value_text) then return false;end if;
    else
-    if value_text !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}
-    begin d:=make_date(substring(value_text,1,4)::int,substring(value_text,6,2)::int,substring(value_text,9,2)::int);
-    exception when datetime_field_overflow then return false;end;
-   end if;
-  end if;
- end loop;
- return true;
-end $$;
-
- then return false;end if;
+    if value_text !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then return false;end if;
     if substring(value_text,1,4)::int not between 1900 and 2100 then return false;end if;
     begin d:=make_date(substring(value_text,1,4)::int,substring(value_text,6,2)::int,substring(value_text,9,2)::int);
     exception when datetime_field_overflow then return false;end;
