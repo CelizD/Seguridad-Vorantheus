@@ -24,3 +24,21 @@ export function validSimulationResult(x){
  return typeof x.review_id==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.review_id)
  &&validReviewDecision(x.decision)&&typeof x.reviewed_at==="string"&&Number.isFinite(Date.parse(x.reviewed_at))&&Date.parse(x.reviewed_at)>=Date.parse(x.evaluated_at);
 }
+
+export function validHistoryRange(from,through){
+ if(typeof from!=="string"||typeof through!=="string")return false;
+ const date=x=>/^20\d{2}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
+ return date(from)&&date(through)&&through>=from&&(Date.parse(through)-Date.parse(from))/86400000<=30;
+}
+export const validHistoryEvent=x=>x===""||(typeof x==="string"&&Object.hasOwn(AUTOMATION_EVENTS,x));
+const uuid=x=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+const exactKeys=(x,keys)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+export function validAutomationHistory(x){
+ if(!exactKeys(x,["summary","rows"]))return false;
+ const s=x.summary,keys=["total","matched","not_matched","no_data","pending","acknowledged","dismissed"];
+ if(!exactKeys(s,keys)||!keys.every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)||s.total!==s.matched+s.not_matched+s.no_data||s.total!==s.pending+s.acknowledged+s.dismissed)return false;
+ if(!Array.isArray(x.rows)||x.rows.length>51||x.rows.length>s.total||new Set(x.rows.map(r=>r?.run_id)).size!==x.rows.length)return false;
+ return x.rows.every(r=>exactKeys(r,["run_id","rule_id","rule_code","event_kind","evaluated_at","examined_count","matched_count","status","mode","effect","decision","reviewed_at"])&&validSimulationReceipt(r)
+ &&uuid(r.rule_id)&&validRuleCode(r.rule_code)&&typeof r.event_kind==="string"&&Object.hasOwn(AUTOMATION_EVENTS,r.event_kind)
+ &&(r.decision===null?r.reviewed_at===null:validReviewDecision(r.decision)&&typeof r.reviewed_at==="string"&&Number.isFinite(Date.parse(r.reviewed_at))&&Date.parse(r.reviewed_at)>=Date.parse(r.evaluated_at)));
+}

@@ -219,7 +219,8 @@ begin
     ('public.list_automation_rules(uuid,uuid,text)','authenticated'),
     ('public.evaluate_automation_rule(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.list_automation_results(uuid,uuid,uuid,uuid)','authenticated'),
-    ('public.review_automation_result(uuid,uuid,uuid,uuid,uuid,text)','authenticated')
+    ('public.review_automation_result(uuid,uuid,uuid,uuid,uuid,text)','authenticated'),
+    ('public.automation_history(uuid,uuid,date,date,text,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

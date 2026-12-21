@@ -13,3 +13,8 @@ export const REVIEW_DECISIONS:Readonly<Record<string,string>>;
 export function validReviewDecision(x:unknown):x is "acknowledged"|"dismissed";
 export type SimulationResult=SimulationReceipt & ({review_id:null;decision:null;reviewed_at:null}|{review_id:string;decision:"acknowledged"|"dismissed";reviewed_at:string});
 export function validSimulationResult(x:unknown):x is SimulationResult;
+
+export function validHistoryRange(from:unknown,through:unknown):boolean;
+export function validHistoryEvent(x:unknown):x is string;
+export type AutomationHistory={summary:{total:number;matched:number;not_matched:number;no_data:number;pending:number;acknowledged:number;dismissed:number};rows:Array<SimulationReceipt & {rule_id:string;rule_code:string;event_kind:string;decision:"acknowledged"|"dismissed"|null;reviewed_at:string|null}>};
+export function validAutomationHistory(x:unknown):x is AutomationHistory;

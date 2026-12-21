@@ -31,6 +31,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  <p className="notice">Evaluación manual de simulaciones. No se ejecutan acciones, no se envían comunicados ni se crean tareas.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="secondary">Consultar</button></form></section>
+ {manager&&site&&<p><Link href={"/account/automation/history?"+new URLSearchParams({site:site.id})} prefetch={false}>Historial y métricas de simulaciones</Link></p>}
  {manager&&site&&<section className="card"><h2>Crear borrador</h2><form action={createRule} className="form"><input type="hidden" name="organization" value={selected.id}/><input type="hidden" name="site" value={site.id}/><input type="hidden" name="request" value={randomUUID()}/>
  <label>Código interno<input name="code" required maxLength={32} pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,31}" placeholder="COBERTURA-01"/></label>
  <label>Condición propuesta<select name="event" required defaultValue=""><option value="" disabled>Seleccionar</option>{Object.entries(AUTOMATION_EVENTS).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
