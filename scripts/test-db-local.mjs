@@ -63,6 +63,8 @@ try {
     "tests/sql/coverage_forecast.sql",
     "tests/sql/shift_substitutions.sql",
     "tests/sql/shift_absences.sql",
+    "tests/sql/f07_contract.sql",
+    "tests/sql/f07_integral.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

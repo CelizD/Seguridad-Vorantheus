@@ -64,3 +64,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/coverage_forecast.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/shift_substitutions.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/shift_absences.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f07_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f07_integral.sql
