@@ -150,4 +150,4 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Reglas y pruebas](docs/F08/04-extravios-recuperacion.md). Migración 032; bloqueo de operaciones sobre equipo no localizado, recuperación e historial. Integrada; CI #154, #155 y #156 aprobados.
 
 ### F08.05 — Auditoría integral de equipos
-[Matriz de aceptación y puerta de cierre](docs/F08/05-auditoria-cierre.md). Pruebas de permisos, ciclo completo y concurrencia PostgreSQL; pendiente CI.
+[Matriz de aceptación y puerta de cierre](docs/F08/05-auditoria-cierre.md). Pruebas de permisos, ciclo completo y concurrencia PostgreSQL. F08 cerrada para sandbox; CI #159, #160 y #161 aprobados.

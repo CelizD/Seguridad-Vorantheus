@@ -49,7 +49,7 @@
 | F07.04 | Ausencias administrativas y alertas |
 | F07.05 | Auditoría integral y cierre técnico para sandbox (CI #140/#141) |
 
-### F08 — Equipo y activos
+### F08 — Equipo y activos (cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
@@ -57,7 +57,7 @@
 | F08.02 | Asignación a guardias o puestos, entrega, devolución y custodia |
 | F08.03 | Mantenimiento preventivo/correctivo y disponibilidades administrativas |
 | F08.04 | Extravíos, recuperación y bloqueo administrativo |
-| F08.05 | Auditoría integral, concurrencia y puerta de cierre sandbox |
+| F08.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #159/#160/#161) |
 
 ## Fase 3 (5 módulos)
 

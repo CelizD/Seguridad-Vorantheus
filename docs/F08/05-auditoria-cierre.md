@@ -1,6 +1,6 @@
 # F08.05 — Auditoría integral y puerta de cierre de F08
 
-Estado: candidato técnico de sandbox, pendiente de CI de este PR e integración. No autoriza piloto ni producción.
+Estado: F08 cerrada técnicamente para sandbox. No autoriza piloto ni producción.
 
 F08.04: [PR #37](https://github.com/CelizD/Seguridad-Vorantheus/pull/37), [CI #154](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50737735788), [CI #155](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50737746784) y [CI #156 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50737938683) aprobados. Commit integrado `f788e51add947364d2ccb0c6da8609cbe8e4a110`.
 
@@ -28,3 +28,10 @@ Las pruebas SQL transaccionales se incorporan a PostgreSQL y PGlite. El test con
 1. CI íntegro de F08.05 (domain + postgres, incluido script concurrente).
 2. Fusión autorizada y CI completo posterior en main.
 3. Registrar SHA y ejecuciones, conservar riesgos pendientes y cerrar F08 exclusivamente para sandbox.
+
+## Acta de cierre
+
+- [PR #38](https://github.com/CelizD/Seguridad-Vorantheus/pull/38) fusionado a main: `bb05530607d00d5722be2d71c23e3bf79b9b7a1f`.
+- [CI #159 push](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50738353328), [CI #160 PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50738357276) y [CI #161 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50738524995): domain y postgres aprobados, incluidas las tres carreras independientes.
+- CI #157/#158 fallaron por instalación del cliente PostgreSQL y una prueba F07 dependiente del minuto de ejecución. Se corrigió el arnés (runner Ubuntu 24.04, cliente disponible, turno relativo al reloj real), sin relajar las reglas operativas.
+- Puerta de cierre cumplida; se mantienen todos los pendientes de piloto y producción.
