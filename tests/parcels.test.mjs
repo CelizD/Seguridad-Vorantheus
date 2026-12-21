@@ -41,3 +41,24 @@ test("Custodia: estado y vínculos coherentes, sin folios ni actores",()=>{
  for(const v of [row,grant,{...grant,state:"expired"},delivered])assert.equal(validParcelCustody(v),true);
  for(const v of [{...row,state:"delivered"},{...grant,delivery_id:delivered.delivery_id},{...delivered,delivered_at:"2026-12-21T01:01:00Z"},{...delivered,actor_user_id:"hidden"},{...grant,document_ref:"hidden"}])assert.equal(validParcelCustody(v),false);
 });
+
+import {validParcelHistory,validParcelReport,validParcelReportDays,parcelReportKeys} from "../src/parcels.mjs";
+test("Historial de paquetería: eventos mínimos y sin datos de destino o permiso",()=>{
+ const row={receipt_id:"00000000-0000-4000-8000-000000000001",event_kind:"received",event_at:"2026-12-21T00:00:00Z",parcel_kind:"box"};
+ assert.equal(validParcelHistory(row),true);
+ assert.equal(validParcelHistory({...row,event_kind:"delivered"}),true);
+ for(const extra of [{event_kind:"bad"},{event_at:"bad"},{document_ref:"hidden"},{destination_code:"hidden"},{authorization_id:"hidden"},{actor_user_id:"hidden"}])assert.equal(validParcelHistory({...row,...extra}),false);
+});
+test("Reporte de paquetería: ámbito, ventana y umbral",()=>{
+ const org="00000000-0000-4000-8000-000000000001",site="00000000-0000-4000-8000-000000000002";
+ const row={format:"vorantheus-parcel-report-v1",privacy_threshold:5,organization_id:org,site_id:site,days:7,from_day:"2026-12-15",to_day:"2026-12-21",as_of:"2026-12-21T00:00:00Z",rows:parcelReportKeys.map(key=>({key,status:"ok",count:0}))};
+ assert.equal(validParcelReportDays("7"),true);assert.equal(validParcelReportDays("07"),false);
+ assert.equal(validParcelReport(row,org,site,7),true);
+ assert.equal(validParcelReport(row,org,org,7),false);
+ const changed=(value)=>({...row,rows:[value,...row.rows.slice(1)]});
+ assert.equal(validParcelReport(changed({...row.rows[0],count:5}),org,site,7),true);
+ assert.equal(validParcelReport(changed({...row.rows[0],count:4}),org,site,7),false);
+ assert.equal(validParcelReport(changed({...row.rows[0],status:"suppressed",count:null}),org,site,7),true);
+ assert.equal(validParcelReport(changed({...row.rows[0],status:"suppressed",count:2}),org,site,7),false);
+ assert.equal(validParcelReport({...row,receipt_id:"hidden"},org,site,7),false);
+});
