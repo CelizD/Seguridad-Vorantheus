@@ -104,6 +104,7 @@ export function GuardWorkspace({userId,organizationId,organizationName,roleLabel
       <section className="card"><h2>Bitácora digital</h2><p className="muted">Registra observaciones durante tu turno activo.</p><a className="guard-primary" href="/guard/logbook">Mi bitácora</a></section>
       <section className="card"><h2>Visitantes</h2><p className="muted">Registra entradas y salidas del puesto durante tu turno activo.</p><a className="guard-primary" href="/guard/visitors">Control de visitantes</a></section>
       <section className="card"><h2>Incidentes</h2><p className="muted">Reporta novedades y consulta el estado de seguimiento.</p><a className="guard-primary" href="/guard/incidents">Mis incidentes</a></section>
+      <section className="card"><h2>Entrega y recepción</h2><p className="muted">Prepara un relevo con el operador entrante.</p><a className="guard-primary" href="/guard/handovers">Mis relevos</a></section>
       <div className="guard-metrics"><div className="card"><span>Pendientes locales</span><strong>{ready?pending:"—"}</strong></div><div className="card"><span>Confirmadas en esta sesión</span><strong>{confirmed}</strong></div></div>
       <section className="card guard-actions"><h2>Comprobar sincronización</h2><p className="muted">Guarda una comprobación técnica sin fotos, GPS ni documentos. No cuenta como asistencia ni rondín.</p>
         <button disabled={!ready||busy||pending>=MAX_PENDING} onClick={()=>void addCheck()}>{busy?"Procesando…":"Guardar comprobación"}</button>

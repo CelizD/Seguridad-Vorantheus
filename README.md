@@ -19,7 +19,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F04.02 — Bitácora digital, integrada; CI aprobado.
 - F04.03 — Registro manual de visitantes, integrado; CI aprobado.
 - F04.04 — Gestión de incidentes, integrada; CI aprobado.
-- F04.05 — Auditoría transversal y candidato a cierre técnico (CI pendiente).
+- F04.05 — Auditoría transversal; F04 cerrada para sandbox (CI #68 aprobado).
+- F05.01 — Núcleo de preparación/recepción de relevos (implementación inicial; CI pendiente).
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -97,4 +98,7 @@ Registro manual de entradas y salidas por puesto, consulta por instalación. [Gu
 Reporte por turno, revisión y resolución por ámbito, historial de cambios. [Guía inicial](docs/F04/04-incidentes.md). Migración 015 tras 014; no aplicar en producción sin validación.
 
 ### F04.05 — Auditoría integral
-[Acta candidata y matriz de aceptación](docs/F04/05-auditoria-cierre.md). Suite transversal de permisos, aislamiento e integridad; cierre condicionado al CI de PR y main.
+[Acta de cierre técnico y matriz de aceptación](docs/F04/05-auditoria-cierre.md). Suite transversal de permisos, aislamiento e integridad; cierre en sandbox acreditado mediante CI #67 y #68.
+
+### F05.01 — Relevo preliminar
+Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación y recepción preliminar. [Guía inicial](docs/F05/01-relevo-base.md). Migración 016 después de 015; pendiente de CI, fotos, firmas y PDF maestro.

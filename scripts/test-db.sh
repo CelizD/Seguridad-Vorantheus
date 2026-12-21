@@ -35,3 +35,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/visitors.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200015_incident_management.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/incidents.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f04_integral.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200016_shift_handovers.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/handovers.sql
