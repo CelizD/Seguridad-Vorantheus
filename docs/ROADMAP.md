@@ -129,7 +129,7 @@
 | F15.04 | Historial, métricas y privacidad de simulaciones |
 | F15.05 | Auditoría integral y cierre técnico sandbox (CI #296/#297/#298; [acta](F15/05-auditoria-cierre.md)) |
 
-### F16 — Integraciones y conexión opcional con QSS (en desarrollo, sandbox)
+### F16 — Integraciones y conexión opcional con QSS (cierre técnico sandbox, sin conexión)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
@@ -137,7 +137,7 @@
 | F16.02 | Mapeo autorizado de instalaciones y activos, contrato de datos mínimo |
 | F16.03 | Validación y reconciliación simuladas, sin intercambio real |
 | F16.04 | Historial, seguimiento y privacidad de integraciones (CI #317/#318) |
-| F16.05 | Auditoría integral y puerta de cierre sandbox (en validación; [matriz](F16/05-auditoria-cierre.md)); conexión real requiere autorización independiente |
+| F16.05 | Auditoría integral y cierre técnico sandbox (CI #321/#322; [acta](F16/05-auditoria-cierre.md)); conexión real requiere autorización independiente |
 
 ## Fase 3 (5 módulos)
 

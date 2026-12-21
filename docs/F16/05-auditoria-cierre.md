@@ -1,5 +1,5 @@
 # F16.05 — Auditoría integral y puerta de cierre
-Estado: en validación técnica para sandbox. No se autoriza piloto, producción ni intercambio real con QSS.
+Estado: cerrado técnicamente el 2026-12-21 exclusivamente en sandbox. No se autoriza piloto, producción ni intercambio real con QSS.
 F16.04 integrada mediante [PR #77](https://github.com/CelizD/Seguridad-Vorantheus/pull/77), [CI #317](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50860139628) y [CI #318 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50864673653) aprobados; commit `8f8ace8968b3dc04f0981d6471dec328e6b886d0`.
 | Control | Evidencia requerida |
 | --- | --- |
@@ -17,7 +17,7 @@ F16.04 integrada mediante [PR #77](https://github.com/CelizD/Seguridad-Vorantheu
 - Una inserción confirmada cambia la versión de fila del borrador, incluso si el reloj coincide; la marca no es un contador ni se expone. No protege frente a superusuarios ni triggers deshabilitados. Los conteos son una instantánea, no estado actual o remoto.
 - Los datos agregados pequeños aún pueden permitir inferencias; no equivale a anonimización. Huella SHA-256 privada usada para idempotencia, no cifrado ni anonimización. No se acredita retención, purga, restauración, carga, abuso, Auth real o funcionamiento en producción.
 - Antes de cualquier conexión real: aprobación independiente de ambos productos y tenants, contrato real y versión, validación de planes, credenciales mínimas y revocables exclusivamente servidor, TLS/allowlist y SSRF, replay/idempotencia, límites, auditoría, política de retención y pruebas staging. No implementar ni activar en este bloque.
-## Puerta de cierre pendiente
-1. Revisar el PR de F16.05 y acreditar ambos jobs del CI, incluidas cuatro carreras y regresiones.
-2. Fusionar sólo si CI aprobado; verificar CI posterior en main.
-3. Registrar evidencias finales y cerrar únicamente sandbox. Mantener QSS desconectado.
+## Puerta de cierre acreditada
+1. [PR #78](https://github.com/CelizD/Seguridad-Vorantheus/pull/78), [CI #321](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50865212967): domain y postgres aprobados, incluidos script de pruebas SQL, concurrencia y regresiones, npm audit, typecheck, build, smoke web y PWA.
+2. Fusión autorizada a main: commit `681c79c080e3e739d527594ba045149bfc3b0314`; [CI #322 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50866300577) aprobado en ambos jobs.
+3. Cierre sólo sandbox. Mantener QSS desconectado; avanzar a F17, Indicadores.
