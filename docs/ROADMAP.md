@@ -139,6 +139,16 @@
 | F16.04 | Historial, seguimiento y privacidad de integraciones (CI #317/#318) |
 | F16.05 | Auditoría integral y cierre técnico sandbox (CI #321/#322; [acta](F16/05-auditoria-cierre.md)); conexión real requiere autorización independiente |
 
+### F17 — Indicadores (en desarrollo, sandbox)
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F17.01 | Fundamentos: catálogo v1 de indicadores, opt-in, roles y fuentes |
+| F17.02 | Motor de cálculo agregado, ventanas y manejo de ausencia de datos |
+| F17.03 | Visualización y seguimiento por instalación y periodo |
+| F17.04 | Reportes, privacidad y exportación autorizada |
+| F17.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.

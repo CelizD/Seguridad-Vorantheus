@@ -165,6 +165,8 @@ try {
     "tests/sql/integration_reconciliation.sql",
     "tests/sql/f16_contract.sql",
     "tests/sql/f16_integral.sql",
+    "supabase/migrations/202612200072_indicator_definitions.sql",
+    "tests/sql/indicator_definitions.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
