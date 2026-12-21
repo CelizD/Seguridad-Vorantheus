@@ -237,4 +237,9 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F14.01 — Fundamentos de comunicación interna
 
-[Alcance y controles](docs/F14/01-fundamentos-comunicacion.md). Migración 057; catálogo privado de canales por instalación, administración y archivo auditados, lectura operativa limitada a asignaciones. Módulo deshabilitado por defecto; no existe envío de mensajes, alertas ni recepción en tiempo real.
+[Alcance y controles](docs/F14/01-fundamentos-comunicacion.md). Migración 057; catálogo privado de canales por instalación, administración y archivo auditados, lectura operativa limitada a asignaciones. Integrada; CI #258/#259/#260 aprobados. Módulo deshabilitado por defecto.
+
+
+### F14.02 — Mensajería interna autorizada
+
+[Alcance y controles](docs/F14/02-mensajeria-interna.md). Migración 058; mensajes de texto por canal activo, roles y ámbitos comprobados en servidor, recibo idempotente y auditoría sin contenido, hilos paginados y pruebas concurrentes. Sin entrega o lectura confirmada, alertas ni notificaciones.

@@ -12,5 +12,5 @@ F13 cerrada técnicamente sólo para sandbox y simulacros. El módulo de comunic
 ## Verificación
 Pruebas de dominio, SQL con dos empresas y dos instalaciones, alta y archivo, aislamiento, denegación de roles, revocación, reintentos, rollback, auditoría, integridad y grants; smoke web de ruta protegida. El CI PostgreSQL usa datos sintéticos.
 
-## Fuera de alcance
-No hay mensajes, notificaciones, confirmaciones de lectura, adjuntos, push, tiempo real, cola offline, exportaciones, llamadas, despacho ni integración con pánico. F14.02 propondrá mensajería interna autorizada. Retención, moderación, capacidad, autenticación real, pruebas de campo y privacidad requieren validaciones adicionales antes de piloto o producción.
+## Fuera de alcance en F14.01
+No hay mensajes, notificaciones, confirmaciones de lectura, adjuntos, push, tiempo real, cola offline, exportaciones, llamadas, despacho ni integración con pánico. La mensajería interna autorizada se documenta en [F14.02](02-mensajeria-interna.md). Retención, moderación, capacidad, autenticación real, pruebas de campo y privacidad requieren validaciones adicionales antes de piloto o producción.

@@ -69,6 +69,7 @@ declare
     'sv_private.vehicles',
     'sv_private.vehicle_movements',
     'sv_private.communication_channels',
+    'sv_private.communication_messages',
     'sv_private.panic_drills',
     'sv_private.panic_drill_events',
     'sv_private.panic_drill_followups',
@@ -202,7 +203,9 @@ begin
     ('public.export_panic_drill_metrics(uuid,uuid,date,date)','authenticated'),
     ('public.create_communication_channel(uuid,uuid,uuid,text,text)','authenticated'),
     ('public.archive_communication_channel(uuid,uuid,uuid)','authenticated'),
-    ('public.list_communication_channels(uuid,uuid,text)','authenticated')
+    ('public.list_communication_channels(uuid,uuid,text)','authenticated'),
+    ('public.post_communication_message(uuid,uuid,uuid,uuid,text)','authenticated'),
+    ('public.read_communication_thread(uuid,uuid,uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

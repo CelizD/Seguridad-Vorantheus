@@ -131,6 +131,8 @@ try {
     "tests/sql/f13_integral.sql",
     "supabase/migrations/202612200057_communication_channels.sql",
     "tests/sql/communication_channels.sql",
+    "supabase/migrations/202612200058_communication_messages.sql",
+    "tests/sql/communication_messages.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

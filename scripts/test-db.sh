@@ -129,6 +129,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f13_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f13_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200057_communication_channels.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_channels.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200058_communication_messages.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/communication_messages.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -145,3 +147,5 @@ bash scripts/test-db-vehicle-access-concurrency.sh
 bash scripts/test-db-panic-drill-concurrency.sh
 
 bash scripts/test-db-panic-followup-concurrency.sh
+
+bash scripts/test-db-communication-concurrency.sh
