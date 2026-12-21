@@ -36,9 +36,9 @@ insert into public.site_assignments(organization_id,site_id,user_id) values
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000993',true);
 update public.organization_modules set enabled=true where organization_id=current_setting('visitors.a')::uuid and module_key='automation';
-do $ begin
+do $$ begin
  if (select enabled from public.organization_modules where organization_id=current_setting('visitors.a')::uuid and module_key='automation') is distinct from false then raise exception 'Guard activated module';end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('visitors.site')::uuid;k uuid:=gen_random_uuid();c uuid;
 begin
@@ -106,7 +106,7 @@ begin
  begin perform public.create_automation_rule(a,s,gen_random_uuid(),'OPS','coverage_gap',3,'review_preview','simulation');raise exception 'Archived code reused';exception when unique_violation then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000995',true);
-do $ begin
+do $$ begin
  if exists(select 1 from public.list_automation_rules(current_setting('visitors.a')::uuid,current_setting('visitors.site')::uuid,null)) then raise exception 'Archived visible to supervisor';end if;
 end $$;
 reset role;
