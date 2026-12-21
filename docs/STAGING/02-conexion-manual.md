@@ -14,7 +14,7 @@ supabase migration list
 supabase db push --dry-run
 ```
 
-Comprueba que el destino corresponde al proyecto nuevo y que las migraciones son precisamente las 45 de `supabase/migrations/`. Si hay una historia inesperada o una base no vacía, detente: no uses reset, repair ni include-all para forzar cambios. Cuando el destino y la lista hayan sido verificados:
+Comprueba que el destino corresponde al proyecto nuevo y que las migraciones son precisamente las 46 de `supabase/migrations/`. Si hay una historia inesperada o una base no vacía, detente: no uses reset, repair ni include-all para forzar cambios. Cuando el destino y la lista hayan sido verificados:
 
 ```sh
 supabase db push
