@@ -48,6 +48,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     <div className="account-content">
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
+        <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
         {monitoringEnabled&&<Link className="nav-link" href="/account/monitoring" prefetch={false}>Centro de monitoreo</Link>}
         {selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard" prefetch={false}>Aplicación del guardia</Link>}
         {selected&&canManagePersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y credenciales</Link>}
