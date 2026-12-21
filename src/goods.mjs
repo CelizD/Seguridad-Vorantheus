@@ -36,3 +36,25 @@ export function validGoodsMovement(x){
  if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k)))return false;
  return isUuid(x.movement_id)&&validGoodsCode(x.item_code)&&labelOk(x.item_label)&&kindUnit(x.item_kind,x.unit)&&movementDirections.includes(x.direction)&&Number.isInteger(x.quantity)&&x.quantity>=1&&x.quantity<=100000&&movementDocumentKinds.includes(x.document_kind)&& (x.document_kind==="none"?x.document_ref===null:validGoodsCode(x.document_ref))&&typeof x.recorded_at==="string"&&Number.isFinite(Date.parse(x.recorded_at));
 }
+
+export function normalizeGoodsAuthorization(code,direction,quantity,kind,ref,minutes){
+ const v=normalizeGoodsMovement(code,direction,quantity,kind,ref);
+ if(!v||v.documentKind==="none"||typeof minutes!=="string"||!/^[1-9][0-9]{1,2}$/.test(minutes)||Number(minutes)<15||Number(minutes)>480)return null;
+ return {...v,documentKind:v.documentKind,documentRef:v.documentRef,minutes:Number(minutes)};
+}
+const previewKeys=["authorization_id","item_code","item_label","item_kind","unit","direction","quantity","document_kind","document_ref","expires_at"];
+export function validGoodsAuthorizationPreview(x){
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==previewKeys.length||!previewKeys.every(k=>Object.hasOwn(x,k)))return false;
+ const {authorization_id,expires_at,...row}=x;
+ return isUuid(authorization_id)&&row.document_kind!=="none"&&validGoodsMovement({...row,movement_id:authorization_id,recorded_at:expires_at});
+}
+export function validGoodsAuthorization(x){
+ if(!x||typeof x!=="object"||Array.isArray(x))return false;
+ const {post_name,created_at,state,movement_id,...preview}=x;
+ return validGoodsAuthorizationPreview(preview)&&typeof post_name==="string"&&post_name.length>0&&typeof created_at==="string"&&Number.isFinite(Date.parse(created_at))&&Date.parse(x.expires_at)>Date.parse(created_at)&&["available","expired","revoked","consumed","unavailable"].includes(state)&&(state==="consumed"?isUuid(movement_id):movement_id===null);
+}
+export function validGoodsMovementAccess(x){
+ if(!x||typeof x!=="object"||Array.isArray(x)||!Object.hasOwn(x,"authorization_id"))return false;
+ const {authorization_id,...row}=x;
+ return validGoodsMovement(row)&&(authorization_id===null||(isUuid(authorization_id)&&row.document_kind!=="none"));
+}

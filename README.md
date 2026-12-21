@@ -310,4 +310,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F18/01-fundamentos-catalogo.md). Migración 076; catálogo opt-in por instalación, alta idempotente y retiro auditado, sin existencias ni movimientos reales. Integrada; CI #348/#350 aprobados.
 
 ### F18.02 — Registro de movimientos de bienes y documentación mínima
-[Contratos y controles](docs/F18/02-movimientos-documentacion.md). Migración 077; observaciones independientes de entrada/salida por turno propio confirmado, cantidades discretas y documento declarado, recibo idempotente, auditoría e inmutabilidad. Sin autorización física ni inventario. CI pendiente.
+[Contratos y controles](docs/F18/02-movimientos-documentacion.md). Migración 077; observaciones independientes de entrada/salida por turno propio confirmado, cantidades discretas y documento declarado, recibo idempotente, auditoría e inmutabilidad. Sin autorización física ni inventario. Integrada; CI #353/#354 aprobados.
+
+### F18.03 — Validaciones de acceso, autorización y trazabilidad
+[Alcance y controles](docs/F18/03-autorizacion-trazabilidad.md). Migración 078; pase administrativo de un uso, ámbito exacto, vigencia, revocación y consumo auditado enlazado a observación. Sin acceso físico automático; CI pendiente.
