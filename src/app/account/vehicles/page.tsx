@@ -26,6 +26,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  if(r.error?.code==="42501")redirect("/account?status=forbidden");if(r.error)throw Error("Could not load vehicles");rows=r.data??[];}
  const base="/account/vehicles?"+new URLSearchParams({site:site?.id??"",state:state??"active",type,usage});
  return <AdminShell title="Catálogo de vehículos" description={selected.name} email={user.email??""}>
+ <nav className="section-nav"><Link className="nav-link" href={"/account/vehicles/reports"+(site?"?site="+site.id:"")}>Seguimiento e historial</Link></nav>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p className="notice" role="status">{messages[q.status]}</p>}
  {site?<><section className="card"><form method="get" className="shift-filters"><label>Instalación<select name="site" defaultValue={site.id}>{(sites.data??[]).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
  <label>Estado<select name="state" defaultValue={state??"active"}><option value="active">Activos</option><option value="retired">Bajas</option><option value="all">Todos</option></select></label>
