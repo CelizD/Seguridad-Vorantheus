@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { authConfig } from "../../lib/config";
 import { loadContext } from "../../lib/context";
 import { canUseGuardWorkspace } from "../../guard-queue.mjs";
+import {canWriteLogbook} from "../../logbook.mjs";
 import { roleLabels } from "../../lib/labels";
 import { GuardWorkspace } from "./workspace";
 export const dynamic="force-dynamic";
@@ -13,8 +14,9 @@ export const metadata:Metadata={
 };
 export default async function GuardPage(){
   if(!authConfig())redirect("/?status=config");
-  const {user,selected}=await loadContext();
+  const {user,selected,supabase}=await loadContext();
   if(!selected||!canUseGuardWorkspace(selected.role))redirect("/account?status=forbidden");
+  const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","vehicles").maybeSingle();
   return <GuardWorkspace key={user.id+":"+selected.id} userId={user.id} organizationId={selected.id}
-    organizationName={selected.name} roleLabel={roleLabels[selected.role]}/>;
+    organizationName={selected.name} roleLabel={roleLabels[selected.role]} vehiclesEnabled={canWriteLogbook(selected.role)&&!m.error&&m.data?.enabled===true}/>;
 }
