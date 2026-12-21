@@ -43,6 +43,13 @@ try {
   const indicatorExport=await fetch(origin+"/api/indicators/report",{method:"POST",headers:{origin:"https://untrusted.example"}});assert.equal(indicatorExport.status,403);assert.match(indicatorExport.headers.get("cache-control")??"",/no-store/);
   const indicatorInvalid=await fetch(origin+"/api/indicators/report",{method:"POST",headers:{origin}});assert.equal(indicatorInvalid.status,400);assert.match(indicatorInvalid.headers.get("cache-control")??"",/no-store/);
   const indicatorNoConfig=await fetch(origin+"/api/indicators/report?org=00000000-0000-4000-8000-000000000001&site=00000000-0000-4000-8000-000000000002&days=7",{method:"POST",headers:{origin}});assert.equal(indicatorNoConfig.status,503);assert.match(indicatorNoConfig.headers.get("cache-control")??"",/no-store/);
+  const indicatorParams="org=00000000-0000-4000-8000-000000000001&site=00000000-0000-4000-8000-000000000002";
+  for(const q of [indicatorParams+"&days=07",indicatorParams+"&days=7&days=30",indicatorParams+"&days=7&extra=1",indicatorParams+"&days=31",indicatorParams+"&days=7&org=00000000-0000-4000-8000-000000000001"]){
+    const rejected=await fetch(origin+"/api/indicators/report?"+q,{method:"POST",headers:{origin}});
+    assert.equal(rejected.status,400);assert.match(rejected.headers.get("cache-control")??"",/no-store/);assert.equal(rejected.headers.get("content-disposition"),null);
+  }
+  const indicatorCross=await fetch(origin+"/api/indicators/report?"+indicatorParams+"&days=7",{method:"POST",headers:{origin,"sec-fetch-site":"cross-site"}});assert.equal(indicatorCross.status,403);
+  const indicatorGet=await fetch(origin+"/api/indicators/report?"+indicatorParams+"&days=7",{method:"GET",headers:{origin}});assert.equal(indicatorGet.status,405);assert.equal(indicatorGet.headers.get("content-disposition"),null);
   const vehicleExport=await fetch(origin+"/api/vehicles/report",{method:"POST",headers:{origin:"https://untrusted.example"}});assert.equal(vehicleExport.status,403);
   const wrongOrigin=await fetch(origin+"/api/guard/sync",{method:"POST",headers:{origin:"https://untrusted.example","content-type":"application/json"},body:"{}"});
   assert.equal(wrongOrigin.status,403);
