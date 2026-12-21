@@ -49,6 +49,12 @@
 | F07.04 | Ausencias administrativas y alertas |
 | F07.05 | Auditoría integral y cierre técnico para sandbox (CI #140/#141) |
 
+### F08 — Equipo y activos
+
+| Incremento | Alcance |
+| --- | --- |
+| F08.01 | Catálogo de equipos por instalación, alta y baja auditadas |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.

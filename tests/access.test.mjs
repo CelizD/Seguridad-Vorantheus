@@ -29,7 +29,7 @@ test("roles globales y operativos por asignación", () => {
   assert.equal(canReadSite(member("unknown"),site,[site.id]), false);
 });
 test("solo módulos opcionales son configurables", () => {
-  assert.deepEqual(OPTIONAL_MODULES, ["visitors","monitoring","client_portal"]);
+  assert.deepEqual(OPTIONAL_MODULES, ["visitors","monitoring","client_portal","equipment"]);
   for (const key of OPTIONAL_MODULES) assert.equal(isOptionalModule(key),true);
   for (const key of ["iam","rounds","organization","unknown"]) assert.equal(isOptionalModule(key),false);
 });

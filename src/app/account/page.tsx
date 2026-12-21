@@ -36,6 +36,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","monitoring").maybeSingle();
     monitoringEnabled=!m.error&&m.data?.enabled===true;
   }
+  let equipmentEnabled=false;
+  if(selected&&["owner","admin","supervisor"].includes(selected.role)){
+    const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","equipment").maybeSingle();
+    equipmentEnabled=!m.error&&m.data?.enabled===true;
+  }
   let invitations: Invitation[] = [];
   let invitationsError = false;
   if (selected?.role === "owner") {
@@ -49,6 +54,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
         <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
+        {equipmentEnabled&&<Link className="nav-link" href="/account/equipment" prefetch={false}>Equipo y activos</Link>}
         {monitoringEnabled&&<Link className="nav-link" href="/account/monitoring" prefetch={false}>Centro de monitoreo</Link>}
         {selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard" prefetch={false}>Aplicación del guardia</Link>}
         {selected&&canManagePersonnel(selected.role)&&<Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y credenciales</Link>}
