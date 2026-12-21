@@ -88,6 +88,10 @@ begin
  begin insert into sv_private.prepayroll_revisions(organization_id,period_id,revision,created_by,request_id,projection,blocker_count)
   values(a,current_setting('fi.p')::uuid,100,o,gen_random_uuid(),'[{"state":"missing_both","has_pending_review":false,"has_pending_substitution":false,"has_conflict":false}]'::jsonb,0);
   raise exception 'Forged blocker count';exception when check_violation then null;end;
+ if sv_private.prepayroll_blockers('[{},{"state":"confirmed"},{"state":"confirmed","has_pending_review":"false","has_conflict":false,"has_pending_substitution":false},{"state":"confirmed","has_pending_review":null,"has_conflict":false,"has_pending_substitution":false}]'::jsonb)<>4 then raise exception 'Malformed blocker fields treated as clean';end if;
+ begin insert into sv_private.prepayroll_revisions(organization_id,period_id,revision,created_by,request_id,projection,blocker_count)
+  values(a,current_setting('fi.p')::uuid,101,o,gen_random_uuid(),'[{}]'::jsonb,0);
+  raise exception 'Malformed clean snapshot allowed';exception when check_violation then null;end;
 end $$;
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003296',true);
@@ -104,10 +108,29 @@ select public.decide_prepayroll_revision(current_setting('fi.a')::uuid,current_s
 do $$ declare a uuid:=current_setting('fi.a')::uuid;p uuid:=current_setting('fi.p')::uuid;r uuid:=current_setting('fi.r')::uuid;v jsonb;
 begin
  v:=public.get_prepayroll_revision(a,p);
- if v->>'state'<>'authorized_preliminary' or v->>'source_status'<>'current' or (v->>'projection_current')::boolean is not true then raise exception 'Current state';end if;
+ if v->>'state'<>'authorized_preliminary' or v->>'source_status' is distinct from 'current' or (v->>'projection_current')::boolean is not true then raise exception 'Current state';end if;
  v:=public.export_prepayroll_preliminary_report(a,p,r);
- if v->>'source_status'<>'current' or v->'summary'<>'null'::jsonb then raise exception 'Export privacy';end if;
+ if v->>'source_status' is distinct from 'current' or v->'summary' is distinct from 'null'::jsonb then raise exception 'Export privacy';end if;
 end $$;
+-- An already authorized snapshot must also fail closed if its source grows past the limit.
+reset role;
+savepoint fi_authorized_cap;
+do $$ declare a uuid:=current_setting('fi.a')::uuid;d date:=current_setting('pc.d')::date;
+begin
+ insert into sv_private.work_shifts(organization_id,site_id,post_id,user_id,starts_at,ends_at,time_zone,grace_minutes,created_by)
+ select a,'92000000-0000-4000-8000-000000003291','93000000-0000-4000-8000-000000003291',
+ '00000000-0000-4000-8000-000000003293',(d::timestamp+make_interval(mins=>i)) at time zone 'UTC',
+ (d::timestamp+make_interval(mins=>i+1)) at time zone 'UTC','UTC',0,'00000000-0000-4000-8000-000000003291'
+ from generate_series(120,1119) i;
+end $$;
+set local role authenticated;
+do $$ declare a uuid:=current_setting('fi.a')::uuid;p uuid:=current_setting('fi.p')::uuid;r uuid:=current_setting('fi.r')::uuid;
+begin
+ if public.get_prepayroll_preliminary_report(a,p,r)->>'source_status' is distinct from 'limit_exceeded' then raise exception 'Authorized cap not indicated';end if;
+ begin perform public.export_prepayroll_preliminary_report(a,p,r);raise exception 'Authorized cap export allowed';exception when program_limit_exceeded then null;end;
+end $$;
+rollback to savepoint fi_authorized_cap;
+release savepoint fi_authorized_cap;
 -- Seed one late missing-mark record and 1001 shifts in a separate period. No real worker data.
 reset role;
 do $$ declare a uuid:=current_setting('fi.a')::uuid;d date:=current_setting('pc.d')::date;
@@ -125,11 +148,11 @@ do $$ declare a uuid:=current_setting('fi.a')::uuid;p uuid:=current_setting('fi.
  e uuid:=current_setting('fi.empty')::uuid;er uuid:=current_setting('fi.limited')::uuid;v jsonb;
 begin
  v:=public.get_prepayroll_revision(a,p);
- if v->>'source_status'<>'changed' or (v->>'projection_current')::boolean is not false then raise exception 'Missing stale indicator';end if;
+ if v->>'source_status' is distinct from 'changed' or (v->>'projection_current')::boolean is not false then raise exception 'Missing stale indicator';end if;
  if public.get_prepayroll_preliminary_report(a,p,r)->>'source_status'<>'changed' then raise exception 'Stale historical report';end if;
  begin perform public.export_prepayroll_preliminary_report(a,p,r);raise exception 'Stale export accepted';exception when serialization_failure then null;end;
  v:=public.get_prepayroll_revision(a,e);
- if v->>'source_status'<>'limit_exceeded' or (v->>'projection_current')::boolean is not false then raise exception 'Source cap indicator %',v;end if;
+ if v->>'source_status' is distinct from 'limit_exceeded' or (v->>'projection_current')::boolean is not false then raise exception 'Source cap indicator %',v;end if;
  if public.get_prepayroll_preliminary_report(a,e,er)->>'source_status'<>'limit_exceeded' then raise exception 'Report cap indicator';end if;
  begin perform public.create_prepayroll_revision(a,e,gen_random_uuid());raise exception 'Truncated snapshot accepted';exception when program_limit_exceeded then null;end;
  if (select count(*) from public.list_prepayroll_revision_history(a,e))<>1 then raise exception 'Cap failure created revision';end if;

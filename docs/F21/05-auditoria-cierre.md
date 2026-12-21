@@ -1,6 +1,6 @@
 # F21.05 — Auditoría integral y puerta de cierre técnico de prenómina
 
-Estado: candidato de cierre en sandbox, pendiente de CI y revisión. Migration 092 después de 091; no cambia los permisos efectivos ni habilita pagos, cálculo salarial/fiscal, horas pagaderas, producción o datos reales.
+Estado: candidato de cierre en sandbox, pendiente de CI y revisión. Migración 092 después de 091; no cambia los permisos efectivos ni habilita pagos, cálculo salarial/fiscal, horas pagaderas, producción o datos reales.
 
 ## Evidencia previa
 - F21.01–F21.02: CI #403/#404 y #407/#408/#409.
@@ -20,7 +20,9 @@ Estado: candidato de cierre en sandbox, pendiente de CI y revisión. Migration 0
 | Regresión dominio, compilación, dependencias, navegador y DB | CI habitual |
 
 ## Hardening 092
-- Constraints finitos para creación y coincidencia de blocker_count con la proyección.
+- Constraints finitos para creación y coincidencia de blocker_count con la proyección; los campos de bloqueo ausentes, nulos o de tipo erróneo bloquean por defecto.
+- La exportación utiliza la misma observación de fuente para validar y devolver el informe; no hace una segunda comparación en otra instantánea. Mantiene SQLSTATE 54000 para límite y 40001 para cambio.
+- Contrato de FK: exige organización y tabla padre correctas, no simplemente cualquier FK.
 - Trigger de inserción como defensa en profundidad: actor autenticado, pertenencia vigente, versión propia y actual, periodo activo, secuencia, revisión independiente y cronología. No sustituye las comprobaciones de fuente, locks, idempotencia y auditoría del RPC; DBA privilegiado no es un límite de seguridad.
 - get_prepayroll_revision conserva projection_current y ahora indica source_status: current, changed o limit_exceeded. No trunca la fuente ni permite aprobar/exportar si se supera el límite.
 - Pruebas integradas en ambos runners; escenarios de sesiones separadas en PostgreSQL real de CI.

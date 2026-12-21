@@ -36,7 +36,7 @@ begin
   if not exists(select 1 from pg_constraint where conname=t and convalidated) then raise exception 'Missing validated constraint %',t;end if;
  end loop;
  foreach t in array array['prepayroll_period_days','prepayroll_revision_fences','prepayroll_revisions','prepayroll_decisions'] loop
-  if not exists(select 1 from pg_constraint where conrelid=to_regclass('sv_private.'||t) and contype='f' and convalidated) then raise exception 'Missing scoped FK %',t;end if;
+  if not exists(select 1 from pg_constraint where conrelid=to_regclass('sv_private.'||t) and contype='f' and convalidated and pg_get_constraintdef(oid) like 'FOREIGN KEY (organization_id, %' and confrelid=case when t='prepayroll_decisions' then 'sv_private.prepayroll_revisions'::regclass else 'sv_private.prepayroll_periods'::regclass end) then raise exception 'Missing scoped FK %',t;end if;
  end loop;
 end $$;
 commit;
