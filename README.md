@@ -343,4 +343,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y controles](docs/F20/02-eventos-simulados.md). Migración 085; evento ficticio inmutable por turno propio y punto habilitado, catálogo cerrado, documentación declarada sin texto libre, idempotencia y auditoría. Integrada; CI #391/#392 aprobados.
 
 ### F20.03 — Seguimiento y coordinación autorizada exclusivamente simulados
-[Contratos y controles](docs/F20/03-coordinacion-simulada.md). Migración 086; revisión y cierre administrativos, estado derivado de transiciones inmutables, control de versión e idempotencia, alcance por instalación y auditoría. Sin asistencia ni alertas reales. CI pendiente.
+[Contratos y controles](docs/F20/03-coordinacion-simulada.md). Migración 086; revisión y cierre administrativos, estado derivado de transiciones inmutables, control de versión e idempotencia, alcance por instalación y auditoría. Sin asistencia ni alertas reales. Integrada; CI #394 aprobado.
+
+### F20.04 — Historial, privacidad y reportes autorizados
+[Controles y privacidad](docs/F20/04-historial-reportes.md). Migración 087; historial de sucesos simulados por ventanas UTC, reporte agregado con supresión de grupos pequeños y exportación JSON auditada. CI pendiente.
