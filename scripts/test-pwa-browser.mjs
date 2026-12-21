@@ -118,7 +118,7 @@ try{
  await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration("/guard"))?.active),{},{timeout:15000});
  await page.goto(origin+"/guard");assert.match(page.url(),/status=config/);
  const cached=await page.evaluate(async()=>{
-  const cache=await caches.open("sv-guard-shell-v3");
+  const cache=await caches.open("sv-guard-shell-v4");
   return (await cache.keys()).map(req=>new URL(req.url).pathname).sort();
  });
  assert.deepEqual(cached,["/guard-assets/icon-192.png","/guard-assets/icon-512.png","/guard-assets/manifest.webmanifest","/guard-assets/offline.css","/guard-assets/offline.html"].sort());
@@ -145,7 +145,13 @@ try{
  await patrolOffline.reload();
  assert.deepEqual(await exercisePatrolQueue(patrolOffline,"read"),{count:4,other:1,masked:true});
  await patrolOffline.close();
+ const instructionsOffline=await context.newPage();
+ await instructionsOffline.goto(origin+"/guard/instructions?page=2",{waitUntil:"load"});
+ assert.match(await instructionsOffline.locator("h1").innerText(),/Conéctate para continuar/);
+ assert.match(await instructionsOffline.locator("main").innerText(),/consignas vigentes y sus confirmaciones requieren conexión/);
+ await instructionsOffline.close();
  await context.setOffline(false);
+ await offline.goto(origin+"/guard/instructions");assert.match(offline.url(),/status=config/);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);
  assert.deepEqual(await exerciseQueue(offline,"confirm"),{count:0,other:1,confirmed:1});
  assert.deepEqual(await exerciseAttendanceQueue(offline,"confirm"),{count:0,other:1,acknowledged:2,statuses:["pending_review","conflict"]});

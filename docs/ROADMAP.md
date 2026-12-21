@@ -19,7 +19,10 @@
 | F03.02 | Ejecución de rondines en turno, escaneo ordenado y GPS puntual |
 | F03.03 | Evidencias, ocultamiento manual y PDF por rondín (≤ 5 MB) |
 | F03.04 | Sincronización de rondines y pruebas integrales |
-| F04 | Consignas, bitácora, visitantes e incidentes |
+| F04.01 | Consignas operativas y confirmaciones de lectura |
+| F04.02 | Bitácora digital |
+| F04.03 | Visitantes (captura manual) |
+| F04.04 | Registro de incidentes |
 | F05 | Entrega/recepción, fotos de ambos guardias, firmas y PDF maestro |
 | F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
 

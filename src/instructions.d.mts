@@ -1,0 +1,12 @@
+export const INSTRUCTION_PAGE_SIZE:number,MAX_INSTRUCTION_TITLE:number,MAX_INSTRUCTION_BODY:number;
+export type InstructionRequest={organizationId:string;userId:string;instructionId:string;revisionId:string};
+export type InstructionReceipt={organization_id:string;user_id:string;instruction_id:string;revision_id:string;acknowledged_at:string};
+export function canManageInstructions(role:unknown):boolean;
+export function canSuperviseInstructions(role:unknown):boolean;
+export function canReadInstructions(role:unknown):boolean;
+export function instructionPriority(value:unknown):value is "normal"|"urgent";
+export function instructionState(value:unknown):value is "all"|"active"|"archived";
+export function validInstructionContent(title:unknown,body:unknown,priority:unknown):boolean;
+export function instructionPage(value:unknown):number;
+export function matchesInstructionReceipt(request:unknown,receipt:unknown):receipt is InstructionReceipt;
+export function validInstructionRequest(request:unknown):request is InstructionRequest;
