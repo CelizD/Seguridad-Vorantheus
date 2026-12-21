@@ -47,7 +47,7 @@ export async function buildHandoverMaster(m){
   const jpg=Buffer.from(p.jpeg_b64,"base64");if(jpg.length<100||jpg.length>MAX_EVIDENCE_BYTES||digestBytes(jpg)!==p.photo_sha256)throw Error("Photo integrity");
   newPage();section(p.side==="outgoing"?"Guardia saliente":"Guardia entrante");field("Operador",p.name);field("Turno",p.shift_id);
   field("Firma confirmada",time(p.signed_at,zone));field("Foto confirmada",time(p.uploaded_at,zone)+" · "+p.redactions+" zonas ocultadas");
-  ensure(250);const photo=await doc.embedJpg(jpg),scale=Math.min(535/photo.width,195/photo.height);
+  ensure(250);const photo=await doc.embedJpg(Uint8Array.from(jpg)),scale=Math.min(535/photo.width,195/photo.height);
   page.drawImage(photo,{x:30+(535-photo.width*scale)/2,y:y-205,width:photo.width*scale,height:photo.height*scale});y-=220;
   block(signatureConsent(p.side),{size:10});
   ensure(120);const w=535,h=96,base=y-h;
