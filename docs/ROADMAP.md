@@ -167,8 +167,8 @@
 
 | Incremento | Alcance propuesto |
 | --- | --- |
-| F19.01 | Fundamentos: módulo opt-in, puestos de recepción y permisos |
-| F19.02 | Registro de recepción y documentación mínima |
+| F19.01 | Fundamentos: módulo opt-in, puestos de recepción y permisos (CI #370/#372) |
+| F19.02 | Registro de recepción y documentación mínima (en desarrollo) |
 | F19.03 | Custodia, entrega autorizada y trazabilidad |
 | F19.04 | Historial, seguimiento, privacidad y reportes autorizados |
 | F19.05 | Auditoría integral y cierre técnico sandbox |

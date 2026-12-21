@@ -19,6 +19,7 @@ export default async function GuardPage(){
   const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","vehicles").maybeSingle();
   const drill=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","panic_drills").maybeSingle();
   const goods=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","asset_goods").maybeSingle();
+  const parcels=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","parcels").maybeSingle();
   return <GuardWorkspace key={user.id+":"+selected.id} userId={user.id} organizationId={selected.id}
-    organizationName={selected.name} roleLabel={roleLabels[selected.role]} vehiclesEnabled={canWriteLogbook(selected.role)&&!m.error&&m.data?.enabled===true} goodsEnabled={canWriteLogbook(selected.role)&&!goods.error&&goods.data?.enabled===true} panicDrillsEnabled={canWriteLogbook(selected.role)&&!drill.error&&drill.data?.enabled===true}/>;
+    organizationName={selected.name} roleLabel={roleLabels[selected.role]} vehiclesEnabled={canWriteLogbook(selected.role)&&!m.error&&m.data?.enabled===true} parcelsEnabled={canWriteLogbook(selected.role)&&!parcels.error&&parcels.data?.enabled===true} goodsEnabled={canWriteLogbook(selected.role)&&!goods.error&&goods.data?.enabled===true} panicDrillsEnabled={canWriteLogbook(selected.role)&&!drill.error&&drill.data?.enabled===true}/>;
 }
