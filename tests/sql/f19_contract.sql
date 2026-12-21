@@ -40,6 +40,6 @@ begin
  if not exists(select 1 from pg_index where indexrelid='sv_private.parcel_delivery_current'::regclass and indisunique and indpred is not null) then raise exception 'Missing single delivery slot';end if;
  if (select count(*) from pg_constraint where conrelid='sv_private.parcel_delivery_authorizations'::regclass and contype='f' and convalidated and confrelid in ('sv_private.parcel_receipts'::regclass,'sv_private.work_shifts'::regclass))<>2 then raise exception 'Missing scoped delivery foreign keys';end if;
  if (select count(*) from pg_constraint where conrelid='sv_private.parcel_receipts'::regclass and contype='f' and convalidated and confrelid in ('sv_private.parcel_receiving_points'::regclass,'sv_private.work_shifts'::regclass))<>2 then raise exception 'Missing scoped receipt foreign keys';end if;
-end $;
+end $$;
 rollback;
 select 'F19.05 14 RPCs, ten private helpers, RLS, triggers, indexes and scoped FK contract passed' as result;

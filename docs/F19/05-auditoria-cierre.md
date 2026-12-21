@@ -1,7 +1,7 @@
 # F19.05 — Auditoría integral, pruebas de seguridad y puerta de cierre formal
 Estado: en desarrollo, exclusivamente sandbox. No se autoriza piloto ni producción.
 
-F19.04 integrada mediante [PR #94](https://github.com/CelizD/Seguridad-Vorantheus/pull/94), [CI #380](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901183335) aprobado (135/135 pruebas de dominio, npm audit sin vulnerabilidades detectadas, typecheck, build, web, PWA y PostgreSQL). Fusión `d07d4063658a2cf063ec058b7414da8f1e525527`; CI posterior a fusión pendiente de acreditación al preparar este documento.
+F19.04 integrada mediante [PR #94](https://github.com/CelizD/Seguridad-Vorantheus/pull/94), [CI #380](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901183335) aprobado (135/135 pruebas de dominio, npm audit sin vulnerabilidades detectadas, typecheck, build, web, PWA y PostgreSQL). Fusión `d07d4063658a2cf063ec058b7414da8f1e525527`; [CI #381 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901627000) aprobado. CI #383 de F19.05 detectó un delimitador SQL incompleto en la nueva prueba de contrato; corregido, pendiente de nueva ejecución.
 
 | Control | Evidencia requerida |
 | --- | --- |
