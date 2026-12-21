@@ -248,3 +248,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 ### F14.03 — Recepción, lectura y seguimiento operativo
 
 [Alcance y controles](docs/F14/03-recepcion-seguimiento.md). Migración 059; acuses explícitos de lectura, bandeja de pendientes personales y conteos limitados por rol, sin nombres de lectores ni entrega garantizada. Auditoría atómica, concurrencia y controles de ámbito.
+
+
+### F14.04 — Historial, consulta y privacidad
+
+[Alcance y controles](docs/F14/04-historial-privacidad.md). Migración 060; historial de metadatos por instalación y periodo, ámbito personal por defecto; administrador puede consultar metadatos archivados sin reabrir cuerpos. Cursor limitado, proyección estricta y auditoría de consultas. Sin exportación ni retención definitiva.
