@@ -1,0 +1,11 @@
+# F19.02 — Registro de recepción de paquetes y documentación mínima
+Estado: en desarrollo, sandbox; migración 081. F19.01 integrada mediante PR #91 y CI #370/#372 aprobados.
+
+- Un recibo UUID por paquete observado. Tipo cerrado (sobre, caja, bolsa u otro), condición externa declarada (sin daño visible, daño visible o no determinada), código interno de área de destino de 1–32 caracteres A–Z/0–9/guion.
+- Documento declarado: ninguno, etiqueta de transporte o comprobante de entrega. Sólo folio interno acotado cuando se declara documento; no se almacena documento ni número de rastreo externo. Código y folio se normalizan. No se captura nombre, teléfono, domicilio, contenido, foto, firma ni valores; los códigos por sí solos no garantizan anonimato. Usar exclusivamente datos ficticios hasta autorización.
+- El servidor deriva empresa, instalación, puesto, turno, actor y versión del punto habilitado; no se aceptan como parámetros de escritura las identidades operativas ni el punto. Guardia/supervisor con turno propio, asignación vigente y entrada confirmada, organización activa y módulo habilitado.
+- Autorización y punto se bloquean hasta confirmar la transacción; nueva recepción prohibida si el punto está retirado. Reintento exacto dentro del turno vigente y módulo habilitado recupera el mismo recibo incluso tras retiro del punto; reintento alterado da conflicto. No se infiere que dos solicitudes diferentes correspondan a un mismo paquete físico.
+- Tabla append-only, FK de ámbito/versión y turno/actor, RLS y grants mínimos. Auditoría en la misma transacción; sin código de destino ni folio en auditoría. Fallo de auditoría revierte el recibo.
+- RPC can_receive_parcels, record_parcel_receipt y list_shift_parcel_receipts. Consulta propia de los últimos 20 dentro de turno abierto; sin exportación, historial administrativo global ni acceso a otro turno.
+- UI operativa conectada, sin cola offline. No acredita propiedad, contenido, custodia formal, entrega al destinatario ni autorización de retiro. F19.03 cubrirá custodia y entrega autorizada; F19.04 historial/privacidad/reportes; F19.05 auditoría concurrente y cierre técnico.
+- CI de este incremento pendiente; fixtures ficticios prueban módulo, turno, aislamiento, retiro/reversión de punto, idempotencia, rollback de auditoría, proyecciones y límites.

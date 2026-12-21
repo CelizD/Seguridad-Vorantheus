@@ -322,4 +322,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y riesgos](docs/F18/05-auditoria-cierre.md). Contrato de 14 RPC, pruebas de fallo de auditoría, paginación, privacidad, revocación y cuatro carreras concurrentes. Cierre técnico sandbox acreditado (PR #89, CI #365/#366); no autoriza piloto ni producción.
 
 ### F19.01 — Fundamentos de paquetería y puntos de recepción
-[Alcance y controles](docs/F19/01-fundamentos-paqueteria.md). Migración 080; módulo opt-in, configuración versionada de puestos de recepción por instalación, alta idempotente, retiro y auditoría, sin registrar paquetes o destinatarios. Pendiente de CI.
+[Alcance y controles](docs/F19/01-fundamentos-paqueteria.md). Migración 080; módulo opt-in, configuración versionada de puestos de recepción por instalación, alta idempotente, retiro y auditoría, sin registrar paquetes o destinatarios. Integrada; CI #370/#372 aprobados.
+
+### F19.02 — Registro de recepción de paquetes y documentación mínima
+[Contratos y controles](docs/F19/02-recepcion-documentacion.md). Migración 081; recibo inmutable por paquete observado, punto activo y turno propio confirmado, referencia mínima, auditoría e idempotencia. Sin custodia/entrega ni datos personales deliberados. Pendiente de CI.
