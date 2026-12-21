@@ -118,3 +118,6 @@ Consolidación de asistencia, bitácora, conteos y movimientos de visitantes, in
 
 ### F06 — Monitoreo y piloto
 Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente, alertas y estadísticas. [Guía F06.04](docs/F06/04-monitoring-statistics.md). [Matriz de aceptación y preparación del piloto](docs/F06/05-validacion-piloto.md). Staging, dispositivos, rendimiento y aceptación del cliente todavía pendientes.
+
+### Staging — conexión manual
+[Guía de despliegue Supabase + Vercel](docs/STAGING/02-conexion-manual.md) · [Preflight](docs/STAGING/01-preparacion.md) · [Verificación SQL de solo lectura](supabase/checks/verify-schema.sql). La configuración de Vercel requiere el entorno de staging antes de construir; no se han conectado servicios externos ni aprobado producción.
