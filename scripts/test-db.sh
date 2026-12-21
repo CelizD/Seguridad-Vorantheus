@@ -55,3 +55,4 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/client_portal.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200024_monitoring_statistics.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/monitoring_statistics.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f06_integral.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
