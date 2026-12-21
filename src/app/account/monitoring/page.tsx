@@ -34,6 +34,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
   {!site?<section className="card"><h2>Sin instalaciones disponibles</h2></section>:<>
   <section className="card"><form className="shift-filters" method="get"><label>Instalación<select name="site" defaultValue={site.id}>{(sites??[]).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button>Actualizar consulta</button></form>
    <Link className="nav-link" href={"/account/monitoring/locations?"+new URLSearchParams({site:site.id})} prefetch={false}>Ver últimas ubicaciones</Link>
+   <Link className="nav-link" href={"/account/monitoring/statistics?"+new URLSearchParams({site:site.id})} prefetch={false}>Alertas y estadísticas</Link>
    {rows[0]&&<p className="muted">Corte: {new Date(rows[0].as_of).toISOString().replace("T"," ").slice(0,19)} UTC</p>}
   </section>
   <div className="shift-grid">{visible.map(row=><section className="card shift-card" key={row.post_id}>
