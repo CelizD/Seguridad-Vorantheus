@@ -9,7 +9,7 @@ export function MessageForm({organization,site,channel,request,refreshHref}:{org
  const [requestId]=useState(request);
  const unavailable=state.status==="forbidden"||state.status==="conflict";
  return <section className="card"><h2>Nuevo mensaje</h2>
- {state.status==="stored"?<div role="status"><strong>Mensaje almacenado</strong><p>Este recibo no confirma entrega ni lectura.</p><small>{state.id} · {state.at}</small><p><a href={refreshHref}>Actualizar y escribir otro mensaje</a></p></div>:<form action={action} className="form">
+ {state.status==="stored"?<div role="status"><strong>Mensaje almacenado</strong><p>Este recibo no confirma entrega. Consulta las confirmaciones de lectura en el hilo.</p><small>{state.id} · {state.at}</small><p><a href={refreshHref}>Actualizar y escribir otro mensaje</a></p></div>:<form action={action} className="form">
  <input type="hidden" name="organization" value={organization}/><input type="hidden" name="site" value={site}/><input type="hidden" name="channel" value={channel}/><input type="hidden" name="request" value={requestId}/>
  <label>Mensaje<textarea name="body" rows={4} required maxLength={1000} value={body} onChange={e=>setBody(e.target.value)} readOnly={pending||state.status==="failed"||unavailable}/></label>
  <p className="muted">Sólo texto. No incluyas contraseñas, datos personales sensibles ni peticiones de emergencia.</p>

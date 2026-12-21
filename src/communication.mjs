@@ -16,3 +16,5 @@ export function normalizeMessage(value){
  if(!body||Array.from(body).length>1000||/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/u.test(body))return null;
  return body;
 }
+
+export const pendingReadLabel=count=>Number.isInteger(count)&&count>=0&&count<=101?(count===101?"100+":String(count)):null;
