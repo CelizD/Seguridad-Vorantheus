@@ -150,7 +150,7 @@ try{
  assert.match(await instructionsOffline.locator("h1").innerText(),/Conéctate para continuar/);
  assert.match(await instructionsOffline.locator("main").innerText(),/consignas vigentes y sus confirmaciones requieren conexión/);
  await instructionsOffline.close();
- for(const route of ["/guard/logbook","/guard/visitors"]){const privateOffline=await context.newPage();await privateOffline.goto(origin+route,{waitUntil:"load"});assert.match(await privateOffline.locator("h1").innerText(),/Conéctate para continuar/);await privateOffline.close();}
+ for(const route of ["/guard/logbook","/guard/visitors","/guard/incidents"]){const privateOffline=await context.newPage();await privateOffline.goto(origin+route,{waitUntil:"load"});assert.match(await privateOffline.locator("h1").innerText(),/Conéctate para continuar/);await privateOffline.close();}
  await context.setOffline(false);
  await offline.goto(origin+"/guard/instructions");assert.match(offline.url(),/status=config/);
  await offline.goto(origin+"/guard");assert.match(offline.url(),/status=config/);

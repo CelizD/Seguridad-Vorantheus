@@ -17,7 +17,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F03.04 — Cola local de rondines, fotos protegidas, recuperación y recibos.
 - F04.01 — Consignas por instalación/puesto, versiones y confirmación de lectura.
 - F04.02 — Bitácora digital, integrada; CI aprobado.
-- F04.03 — Registro manual de visitantes (implementación inicial; validación pendiente).
+- F04.03 — Registro manual de visitantes, integrado; CI aprobado.
+- F04.04 — Gestión de incidentes (implementación inicial; validación pendiente).
 
 MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
 
@@ -90,3 +91,6 @@ Entradas vinculadas al turno confirmado y consulta por ámbito. [Guía inicial](
 
 ### F04.03 — Visitantes
 Registro manual de entradas y salidas por puesto, consulta por instalación. [Guía inicial](docs/F04/03-visitantes.md). Migración 014 tras 013; no aplicar en producción sin validación.
+
+### F04.04 — Incidentes
+Reporte por turno, revisión y resolución por ámbito, historial de cambios. [Guía inicial](docs/F04/04-incidentes.md). Migración 015 tras 014; no aplicar en producción sin validación.
