@@ -24,7 +24,8 @@
 | F04.03 | Visitantes (captura manual) |
 | F04.04 | Registro de incidentes |
 | F04.05 | Auditoría transversal y cierre técnico de F04 para sandbox |
-| F05 | Entrega/recepción, fotos de ambos guardias, firmas y PDF maestro |
+| F05.01 | Núcleo de relevos: preparación, recepción preliminar y supervisión |
+| F05 restante | Fotos de ambos guardias, firmas, PDF maestro y validación integral |
 | F06 | Monitoreo reducido, portal del cliente, pruebas de campo y piloto |
 
 ## Fase 2 (11 módulos)

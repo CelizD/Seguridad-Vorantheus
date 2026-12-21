@@ -1,8 +1,8 @@
-# F04.05 — Auditoría y candidato a cierre técnico de F04
+# F04.05 — Acta de cierre técnico de F04 para sandbox
 
 ## Estado y alcance
 
-Candidato de sandbox; no es aprobación de producción ni piloto. F04.01–F04.04 están integradas. Este incremento incorpora una suite transversal en los dos arneses de base desechable; el cierre requiere CI de este PR y de main posterior a integración.
+**CERRADA para sandbox.** F04.01–F04.05 integradas, autorización y CI acreditado en main. No es aprobación de producción ni piloto.
 
 | Bloque | PR integrado | Evidencia CI en main | Migración |
 | --- | --- | --- | --- |
@@ -59,3 +59,11 @@ La suite transversal es tests/sql/f04_integral.sql. No se añade una migración 
 ## Hallazgo de auditoría — CI #65
 
 El CI #65 detectó una vulnerabilidad alta en la dependencia directa sharp 0.34.5. PostgreSQL y la suite transversal aprobaron. Se actualiza sharp a 0.35.6, ya presente en el lock como dependencia opcional de Next, consolidando los paquetes nativos y libvips de la misma versión a partir de sus registros e integridades existentes. No se deshabilita npm audit ni se usa audit fix --force. La corrección requiere nueva ejecución íntegra del CI, incluido procesamiento JPEG y PDF de rondines.
+
+## Evidencia final de cierre
+
+- [PR #16 fusionado](https://github.com/CelizD/Seguridad-Vorantheus/pull/16) en `e2b9e23148d997274ad411b43aea1c5623c11417`.
+- [CI #66 de rama](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50707285789) y [CI #67 del PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50707289890): success.
+- [CI #68 de main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50707500238): success, jobs domain y postgres. 63/63 pruebas Node, cero vulnerabilidades reportadas por npm audit, TypeScript, build, smoke web, Chromium/PWA y PostgreSQL 16 con suite transversal aprobados.
+- [Acta registrada en la conversación del PR #16](https://github.com/CelizD/Seguridad-Vorantheus/pull/16#issuecomment-7898643198).
+- No autoriza producción; se conservan los límites y riesgos de piloto indicados arriba.

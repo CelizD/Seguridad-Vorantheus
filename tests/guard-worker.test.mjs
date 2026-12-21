@@ -38,6 +38,7 @@ test("guard nav respeta HTTP y solo utiliza fallback si falla la red",async()=>{
  assert.equal((await h.request("/guard/logbook")).status,403);
  assert.equal((await h.request("/guard/visitors")).status,403);
  assert.equal((await h.request("/guard/incidents")).status,403);
+ assert.equal((await h.request("/guard/handovers")).status,403);
  assert.equal((await h.request("/guard/patrols/00000000-0000-4000-8000-000000000001")).status,403);
  h.setNetwork(async()=>{throw new Error("offline");});
  assert.match(await (await h.request("/guard")).text(),/public:.*offline.html/);
@@ -47,6 +48,7 @@ test("guard nav respeta HTTP y solo utiliza fallback si falla la red",async()=>{
  assert.match(await (await h.request("/guard/logbook?page=2")).text(),/public:.*offline.html/);
  assert.match(await (await h.request("/guard/visitors?page=2")).text(),/public:.*offline.html/);
  assert.match(await (await h.request("/guard/incidents?page=2")).text(),/public:.*offline.html/);
+ assert.match(await (await h.request("/guard/handovers?page=2")).text(),/public:.*offline.html/);
  assert.equal((await h.request("/api/guard/instructions","cors","POST")),null);
  assert.match(await (await h.request("/guard/patrols/00000000-0000-4000-8000-000000000001")).text(),/public:.*offline.html/);
  assert.equal((await h.request("/guard/patrols/private")),null);
