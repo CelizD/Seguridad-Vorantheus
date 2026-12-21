@@ -124,3 +124,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F07.01 — Cobertura por puesto
 [Dotación mínima y faltantes operativos](docs/F07/01-cobertura.md). Migración 025. Candidato de la fase comercial, sin piloto real.
+
+### F07.02 — Calendario de cobertura
+[Reglas semanales y proyección de dotación](docs/F07/02-cobertura-programada.md), migración 026.

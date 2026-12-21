@@ -24,10 +24,11 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  const editable=["owner","admin"].includes(selected.role);
  const href=(n:number)=>"/account/monitoring/coverage?"+new URLSearchParams({site:site?.id??"",page:String(n)});
  return <AdminShell title="Cobertura de puestos" description={selected.name+" · Dotación y faltantes"} email={user.email??""} back="/account/monitoring">
- <p className="notice">Dotación mínima constante para puestos configurados. La asistencia confirmada no garantiza presencia física; los registros offline sin sincronizar no cuentan. Sin meta significa sin evaluar, no cobertura completa.</p>
+ <p className="notice">Vista base de dotación mínima constante. Las excepciones semanales y los faltantes futuros se muestran en el calendario. La asistencia confirmada no garantiza presencia física; los registros offline sin sincronizar no cuentan. Sin meta significa sin evaluar, no cobertura completa.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p className="notice" role="status">{messages[q.status]}</p>}
  {!site?<section className="card"><p>Sin instalaciones disponibles.</p></section>:<>
  <section className="card"><form className="shift-filters" method="get"><label>Instalación<select name="site" defaultValue={site.id}>{(sites.data??[]).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button>Actualizar consulta</button></form>
+ <Link className="nav-link" href={"/account/monitoring/coverage/calendar?"+new URLSearchParams({site:site.id})} prefetch={false}>Calendario y reglas semanales</Link>
  {rows[0]&&<p className="muted">Corte: {new Date(rows[0].as_of).toISOString().replace("T"," ").slice(0,19)} UTC</p>}</section>
  <div className="shift-grid">{rows.slice(0,MONITORING_PAGE_SIZE).map(r=><section key={r.post_id} className="card shift-card">
  <div className="split-title"><h2>{r.post_name}</h2><span className={"state-pill "+(r.confirmed_gap===null?"neutral":r.confirmed_gap?"warning":"positive")}>{r.confirmed_gap===null?"Sin meta":r.confirmed_gap?"Faltan "+r.confirmed_gap:"Meta registrada alcanzada"}</span></div>

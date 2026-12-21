@@ -57,6 +57,8 @@ try {
     "tests/sql/f06_integral.sql",
     "supabase/migrations/202612200025_coverage_targets.sql",
     "tests/sql/coverage.sql",
+    "supabase/migrations/202612200026_coverage_weekly.sql",
+    "tests/sql/coverage_forecast.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
