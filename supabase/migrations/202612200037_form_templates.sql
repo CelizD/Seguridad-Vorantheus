@@ -99,11 +99,11 @@ create table sv_private.form_template_versions(
  unique(organization_id,template_id,version_no),check((published_by is null)=(published_at is null))
 );
 -- Published snapshots cannot be edited or deleted, even by a later ordinary definer RPC.
-create function sv_private.guard_published_form_version() returns trigger language plpgsql set search_path='' as $
+create function sv_private.guard_published_form_version() returns trigger language plpgsql set search_path='' as $$
 begin
  if old.published_at is not null or tg_op='DELETE' then raise exception 'Immutable version' using errcode='55000';end if;
  return new;
-end $;
+end $$;
 create trigger form_version_immutable before update or delete on sv_private.form_template_versions
  for each row execute function sv_private.guard_published_form_version();
 create unique index form_one_draft on sv_private.form_template_versions(organization_id,template_id) where published_at is null;
