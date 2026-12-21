@@ -1,0 +1,7 @@
+# F07.01 — Cobertura por puesto
+
+Meta constante opcional de 1–1000 personas por puesto, configurada por dueño/administrador. No configurada = sin evaluar, no se presupone cobertura. Se utiliza la consulta de monitoreo 021 con el mismo ámbito (owner/admin/supervisor/monitor y módulo monitoring activo). No cambia el catálogo de módulos ni los turnos. Los guardias y clientes no tienen acceso.
+
+La página /account/monitoring/coverage muestra dotación, turnos programados vigentes, entradas confirmadas vigentes y faltantes (máximo de cero y meta menos el conteo). Los programados incluyen turnos no cancelados, incluso si la persona quedó inhabilitada después de programar; los confirmados requieren personal activo, asignación y entrada sin salida. No certifica presencia física. El conteo se calcula en la consulta, no en tiempo real ni a futuro. No envía alertas. Meta 24/7; ventanas horarias, sustituciones, cobertura futura y notificaciones se plantean para incrementos siguientes.
+
+Migración 025, RLS sin acceso directo, cambios idempotentes con auditoría sin datos personales del personal. Pruebas SQL de meta ausente, faltantes, aislamiento, cambios, revocación por módulo y permisos. Smoke web de la ruta protegida sin credenciales. No se ha probado el formulario con Supabase real ni se ha desplegado.

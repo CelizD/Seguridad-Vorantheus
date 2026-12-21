@@ -121,3 +121,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### Staging — conexión manual
 [Guía de despliegue Supabase + Vercel](docs/STAGING/02-conexion-manual.md) · [Preflight](docs/STAGING/01-preparacion.md) · [Verificación SQL de solo lectura](supabase/checks/verify-schema.sql). La configuración de Vercel requiere el entorno de staging antes de construir; no se han conectado servicios externos ni aprobado producción.
+
+### F07.01 — Cobertura por puesto
+[Dotación mínima y faltantes operativos](docs/F07/01-cobertura.md). Migración 025. Candidato de la fase comercial, sin piloto real.

@@ -16,6 +16,7 @@ declare
     'sv_private.attendance_site_locations',
     'sv_private.audit_events',
     'sv_private.client_portal_grants',
+    'sv_private.coverage_targets',
     'sv_private.guard_connectivity_checks',
     'sv_private.handover_master_reports',
     'sv_private.handover_photos',
@@ -78,7 +79,9 @@ begin
     ('public.monitoring_statistics(uuid,uuid,integer)','authenticated'),
     ('public.client_portal_overview(uuid,integer)','authenticated'),
     ('public.grant_client_portal(uuid,uuid,text)','authenticated'),
-    ('public.revoke_client_portal(uuid,uuid,uuid)','authenticated')
+    ('public.revoke_client_portal(uuid,uuid,uuid)','authenticated'),
+    ('public.coverage_overview(uuid,uuid,integer)','authenticated'),
+    ('public.set_coverage_target(uuid,uuid,uuid,integer)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -89,5 +92,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 43 as expected_rls_tables, 10 as checked_rpc_permissions;
+select 'PASS' as result, 44 as expected_rls_tables, 12 as checked_rpc_permissions;
 commit;
