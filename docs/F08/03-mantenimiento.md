@@ -12,3 +12,5 @@ Migración 031, candidato sandbox. Depende de F08.02.
 
 ## Pruebas
 tests/sql/equipment_maintenance.sql verifica estados, daño y recuperación, bloqueo de entrega y baja, idempotencia, aislamiento, revocación, RLS, RPC y auditoría. Se incorpora a ambos arneses SQL y al smoke web. La validación concurrente con sesiones reales y staging sigue pendiente. No se aplica a una base real ni se despliega.
+
+Integrada mediante PR #36, CI #151, #152 y #153 aprobados.
