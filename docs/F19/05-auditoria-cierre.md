@@ -1,9 +1,9 @@
 # F19.05 — Auditoría integral, pruebas de seguridad y puerta de cierre formal
-Estado: en desarrollo, exclusivamente sandbox. No se autoriza piloto ni producción.
+Estado: cerrado técnicamente el 2026-12-21, exclusivamente sandbox. No se autoriza piloto ni producción.
 
-F19.04 integrada mediante [PR #94](https://github.com/CelizD/Seguridad-Vorantheus/pull/94), [CI #380](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901183335) aprobado (135/135 pruebas de dominio, npm audit sin vulnerabilidades detectadas, typecheck, build, web, PWA y PostgreSQL). Fusión `d07d4063658a2cf063ec058b7414da8f1e525527`; [CI #381 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901627000) aprobado. CI #383 de F19.05 detectó un delimitador SQL incompleto en la nueva prueba de contrato; corregido, pendiente de nueva ejecución.
+F19.04 integrada mediante [PR #94](https://github.com/CelizD/Seguridad-Vorantheus/pull/94), [CI #380](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901183335) aprobado (135/135 pruebas de dominio, npm audit sin vulnerabilidades detectadas, typecheck, build, web, PWA y PostgreSQL). Fusión `d07d4063658a2cf063ec058b7414da8f1e525527`; [CI #381 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50901627000) aprobado. CI #383 de F19.05 detectó un delimitador SQL incompleto en la nueva prueba de contrato; corregido y acreditado por CI #385.
 
-| Control | Evidencia requerida |
+| Control | Evidencia automatizada acreditada |
 | --- | --- |
 | Contrato SQL | f19_contract.sql: 14 RPC públicas con SECURITY DEFINER, search_path vacío, volatilidad y grants; 10 helpers privados; RLS y sin acceso directo a tablas privadas/fuentes; opt-in, triggers, siete índices y FKs de ámbito. |
 | F19.01 | parcel_receiving_points.sql: módulo opt-in, aislamiento y permisos, idempotencia, retiro versionado y auditoría. |
@@ -22,8 +22,8 @@ F19.04 integrada mediante [PR #94](https://github.com/CelizD/Seguridad-Vorantheu
 - Cuatro intercalaciones concretas no garantizan ausencia de todas las carreras o resistencia bajo carga. No se modifican migraciones 080–083 ni se habilita conexión externa.
 - Antes de piloto: validar Supabase Auth/Data API y revocación reales, navegador autenticado y descarga autorizada, retención, monitoreo, recuperación, procedimiento humano y carga/abuso. Requiere autorización independiente.
 
-## Puerta de cierre (pendiente)
-1. Acreditar CI de main posterior a PR #94 e integral de este PR (domain/postgres).
-2. Corregir cualquier fallo; documentar números de ejecución y resultados observados.
-3. Fusionar este PR a main con autorización y acreditar su CI posterior.
-4. Emitir acta de cierre formal exclusivamente sandbox; conservar riesgos y restricciones. Siguiente módulo según roadmap: Emergencias.
+## Acta de cierre formal (acreditada)
+1. [PR #94](https://github.com/CelizD/Seguridad-Vorantheus/pull/94), CI #380/#381 aprobados.
+2. [PR #95](https://github.com/CelizD/Seguridad-Vorantheus/pull/95): CI #383 falló por delimitador de prueba SQL; corregido en commit `d34987a4558a5b4d54a1ad33ee76a7dc3fca6c1c`. [CI #385](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50902630934) aprobado: 135/135 tests, cero vulnerabilidades detectadas, typecheck, build, web, PWA y PostgreSQL. Logs acreditan 14 RPC, diez helpers, reversión de cuatro etapas, privacidad y suspensión, y cuatro carreras concurrentes.
+3. Fusión autorizada a main: `cd17f02a372d029821c165ebb6f2b4ba59d8e022`. [CI #386 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50903038733) aprobado en domain/postgres.
+4. Cierre técnico exclusivamente sandbox, sin autorización de piloto, producción o datos reales. Se mantienen los riesgos residuales y restricciones. Siguiente módulo: F20 — Emergencias.

@@ -334,4 +334,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Controles y privacidad](docs/F19/04-historial-reportes.md). Migración 083; eventos de recepción/entrega por ventanas UTC, reporte agregado con supresión de grupos pequeños y exportación JSON auditada. Integrada; CI #380/#381 aprobados.
 
 ### F19.05 — Auditoría integral y puerta de cierre
-[Matriz de aceptación y riesgos](docs/F19/05-auditoria-cierre.md). Contrato de 14 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro carreras concurrentes. Pendiente de CI y cierre formal; exclusivamente sandbox.
+[Matriz de aceptación y riesgos](docs/F19/05-auditoria-cierre.md). Contrato de 14 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro carreras concurrentes. Cierre técnico sandbox acreditado (PR #95, CI #385/#386); sin piloto ni producción.
+
+### F20.01 — Fundamentos de Emergencias
+[Alcance y controles](docs/F20/01-fundamentos-emergencias.md). Migración 084, módulo opt-in, referencias administrativas de coordinación por instalación/puesto, versionado, permisos y auditoría. Sin alertas, llamadas ni despacho reales; CI pendiente.
