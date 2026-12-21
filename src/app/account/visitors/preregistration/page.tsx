@@ -33,7 +33,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  }
  const base="/account/visitors/preregistration?"+new URLSearchParams({site:site?.id??"",state});
  return <AdminShell title="Prerregistro de visitantes" description={selected.name} email={user.email??""}>
- <nav className="section-nav"><Link className="nav-link" href={"/account/visitors"+(site?"?site="+site.id:"")}>Historial de ingresos</Link></nav>
+ <nav className="section-nav"><Link className="nav-link" href={"/account/visitors"+(site?"?site="+site.id:"")}>Historial de ingresos</Link><Link className="nav-link" href={"/account/visitors/preregistration/reports"+(site?"?site="+site.id:"")}>Seguimiento y reportes</Link></nav>
  {q.status&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  {site?<><section className="card"><form className="shift-filters" method="get"><label>Instalación<select name="site" defaultValue={site.id}>{(sites.data??[]).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Estado<select name="state" defaultValue={state}>{Object.entries(states).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><button>Consultar</button></form></section>
  {manager&&<section className="card"><h2>Programar visitante</h2>{posts.length?<form action={createPreregistration} className="form"><input type="hidden" name="organization" value={org}/><input type="hidden" name="site" value={site.id}/><input type="hidden" name="request" value={randomUUID()}/>
