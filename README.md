@@ -212,4 +212,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F12.05 — Auditoría integral y cierre técnico
 
-[Matriz de aceptación y puerta de cierre](docs/F12/05-auditoria-cierre.md). Migración 051; proyección de exportación explícita, contrato de seguridad y regresión transaccional integral. Cierre condicionado al CI y fusión; no autoriza piloto ni producción.
+[Matriz de aceptación y puerta de cierre](docs/F12/05-auditoria-cierre.md). Migración 051; proyección de exportación explícita, contrato de seguridad y regresión transaccional integral. Integrada y cerrada técnicamente para sandbox; CI #239/#240/#241 aprobados. No autoriza piloto ni producción.
+
+### F13.01 — Fundamentos de pánico (sólo simulacros)
+
+[Guía y límites](docs/F13/01-fundamentos-panico.md). Migración 052; módulo `panic_drills` deshabilitado por defecto, registro explícito de entrenamiento, recibo sin despacho, trazabilidad y consulta por instalación. Sin botón de pánico real, notificaciones o servicios de emergencia. Pendiente CI.

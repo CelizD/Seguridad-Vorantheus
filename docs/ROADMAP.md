@@ -89,7 +89,7 @@
 | F11.04 | Historial, seguimiento y reportes autorizados |
 | F11.05 | Auditoría integral y cierre técnico sandbox (CI #221/#222/#223) |
 
-### F12 — Control de vehículos (puerta de cierre técnico sandbox)
+### F12 — Control de vehículos (cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
@@ -97,7 +97,17 @@
 | F12.02 | Registro operativo de entradas y salidas |
 | F12.03 | Validación de accesos y vinculación con visitantes |
 | F12.04 | Seguimiento, historial y reportes autorizados (CI #234/#235) |
-| F12.05 | Auditoría integral y cierre técnico sandbox, condicionado a CI y fusión |
+| F12.05 | Auditoría integral y cierre técnico sandbox (CI #239/#240/#241) |
+
+### F13 — Pánico (secuencia propuesta, sólo sandbox hasta validación)
+
+| Incremento | Alcance |
+| --- | --- |
+| F13.01 | Fundamentos, simulacros opt-in y registro privado |
+| F13.02 | Flujo de atención de simulacros: recepción y reconocimiento humano |
+| F13.03 | Escalamiento y seguimiento de pruebas, sin destinos reales |
+| F13.04 | Historial y métricas de simulacros, revisión de privacidad |
+| F13.05 | Auditoría, pruebas de fallos y decisión de piloto (no activación automática) |
 
 ## Fase 3 (5 módulos)
 

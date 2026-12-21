@@ -1,6 +1,6 @@
 # F12.05 — Auditoría integral y puerta de cierre
 
-Estado: candidata al cierre técnico exclusivamente para sandbox; no autoriza piloto ni producción.
+Estado: cerrada técnicamente exclusivamente para sandbox; no autoriza piloto ni producción.
 
 F12.04: [PR #57](https://github.com/CelizD/Seguridad-Vorantheus/pull/57), [CI #234](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50825499771), [CI #235](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50825587057), integrada en `81e66248707e84190e8869885ed6391c4306fea4`; [CI #236 de main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50826124999) aprobado.
 
@@ -25,3 +25,8 @@ F12.04: [PR #57](https://github.com/CelizD/Seguridad-Vorantheus/pull/57), [CI #2
 1. Aprobar domain y postgres del PR de F12.05 (contratos, regresiones y carreras).
 2. Fusionar y confirmar CI de main; registrar SHA y ejecuciones en el acta.
 3. Cerrar sólo para sandbox y conservar las restricciones de piloto. El próximo módulo en el roadmap es Pánico (tras validación); no activar funciones de emergencia sin validación explícita.
+
+## Acta de cierre — 21/12/2026
+- [PR #58](https://github.com/CelizD/Seguridad-Vorantheus/pull/58), integrado en `75c3259dac3f7f6b2da1b83d77a94eea8ebbad0d`.
+- [CI #239 push](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50826746528), [CI #240 PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50826756166), [CI #241 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50827123825): domain y postgres aprobados.
+- Puerta técnica cumplida para sandbox. Se mantienen riesgos y pendientes de piloto/producción.
