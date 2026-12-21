@@ -153,6 +153,16 @@
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
 
+### F18 — Activos y mercancías (en desarrollo, sandbox)
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F18.01 | Fundamentos: catálogo de referencias, tipos, unidades y permisos |
+| F18.02 | Registro de movimientos de bienes y documentación mínima |
+| F18.03 | Validaciones de acceso, autorización y trazabilidad |
+| F18.04 | Historial, seguimiento, privacidad y reportes autorizados |
+| F18.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Criterios de piloto
 
 - 90 % o más de rondines con todos los puntos.
