@@ -37,6 +37,8 @@ try {
     "tests/sql/f04_integral.sql",
     "supabase/migrations/202612200016_shift_handovers.sql",
     "tests/sql/handovers.sql",
+    "supabase/migrations/202612200017_handover_photos.sql",
+    "tests/sql/handover_photos.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

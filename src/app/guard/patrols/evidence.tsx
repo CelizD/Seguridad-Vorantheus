@@ -10,7 +10,7 @@ async function jpegBlob(canvas:HTMLCanvasElement){
  }
  throw Error("Image too large");
 }
-export function EvidenceCapture({position,pointName,disabled,save}:{position:number;pointName:string;disabled:boolean;save:(blob:Blob,redactions:number)=>Promise<boolean>}){
+export function EvidenceCapture({position,pointName,disabled,save,variant}:{variant?:"handover";position:number;pointName:string;disabled:boolean;save:(blob:Blob,redactions:number)=>Promise<boolean>}){
  const source=useRef<HTMLCanvasElement|null>(null),preview=useRef<HTMLCanvasElement>(null),drag=useRef<Coords|null>(null),mounted=useRef(true),busyRef=useRef(false);
  const [masks,setMasks]=useState<Mask[]>([]),[loaded,setLoaded]=useState(false),[reviewed,setReviewed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;if(source.current){source.current.width=0;source.current.height=0;}};},[]);
@@ -51,11 +51,11 @@ export function EvidenceCapture({position,pointName,disabled,save}:{position:num
   finally{busyRef.current=false;if(mounted.current)setBusy(false);}
  }
  const locked=disabled||busy;
- return <section className="evidence-capture"><h2>Fotografía de evidencia</h2><p className="muted">Punto {position} · {pointName}. Oculta placas, rostros y cualquier dato sensible antes de enviar. La foto original no se sube.</p>
- <label className="evidence-file">Tomar / seleccionar foto<input type="file" accept="image/*" capture="environment" disabled={locked} onChange={e=>{void read(e.currentTarget.files?.[0]);e.currentTarget.value="";}}/></label>
+ return <section className="evidence-capture"><h2>{variant==="handover"?"Mi fotografía de relevo":"Fotografía de evidencia"}</h2><p className="muted">{variant==="handover"?`${pointName}. Oculta rostros de terceros, placas y datos sensibles del fondo.`:`Punto ${position} · ${pointName}. Oculta placas, rostros y cualquier dato sensible antes de enviar.`} La foto original no se sube.</p>
+ <label className="evidence-file">Tomar / seleccionar foto<input type="file" accept="image/*" capture={variant==="handover"?"user":"environment"} disabled={locked} onChange={e=>{void read(e.currentTarget.files?.[0]);e.currentTarget.value="";}}/></label>
  <div className={loaded?"evidence-preview":"evidence-preview hidden"}><canvas ref={preview} aria-label="Vista previa de foto: arrastra para ocultar zonas" onPointerDown={e=>{if(locked||masks.length>=MAX_MASKS)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current=coords(e);setReviewed(false);}} onPointerMove={e=>{if(drag.current&&!locked)redraw(masks,rectFromDrag(drag.current,coords(e)));}} onPointerUp={e=>{if(!drag.current)return;const rect=rectFromDrag(drag.current,coords(e));drag.current=null;const next=rect&&masks.length<MAX_MASKS?[...masks,rect]:masks;setMasks(next);setReviewed(false);redraw(next);}} onPointerCancel={()=>{drag.current=null;redraw();}}/></div>
  {loaded&&<><p className="muted">Arrastra el dedo sobre cada área a ocultar. {masks.length} / {MAX_MASKS} zonas.</p><div className="mask-actions"><button className="secondary" onClick={undo} disabled={locked||!masks.length}>Deshacer zona</button><button className="secondary" onClick={()=>{setMasks([]);setReviewed(false);redraw([]);}} disabled={locked||!masks.length}>Limpiar máscaras</button><button className="secondary" onClick={reset} disabled={locked}>Usar otra foto</button></div>
- <label className="check-label"><input type="checkbox" checked={reviewed} disabled={locked} onChange={e=>setReviewed(e.target.checked)}/>Revisé la foto y no se ven placas ni datos sensibles.</label>
+ <label className="check-label"><input type="checkbox" checked={reviewed} disabled={locked} onChange={e=>setReviewed(e.target.checked)}/>{variant==="handover"?"Revisé mi foto; no se ven terceros, placas ni datos sensibles del fondo.":"Revisé la foto y no se ven placas ni datos sensibles."}</label>
  <button onClick={()=>void upload()} disabled={disabled||busy||!reviewed}>{busy?"Guardando fotografía…":"Guardar evidencia protegida"}</button></>}
  {message&&<p role="status" className="notice">{message}</p>}
 
