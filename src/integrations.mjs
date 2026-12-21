@@ -53,3 +53,8 @@ export function validReconciliationReceipt(x){
  if(!counts.every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||x.input_count>100||x.matched_count>x.local_count||x.matched_count>x.input_count||x.missing_count!==x.local_count-x.matched_count||x.unknown_count!==x.input_count-x.matched_count)return false;
  return x.status===(x.local_count===0&&x.input_count===0?"no_data":x.missing_count===0&&x.unknown_count===0?"matched":"differences");
 }
+
+export const validReconciliationStatus=x=>x==="matched"||x==="differences"||x==="no_data";
+export function validReconciliationHistory(x){
+ return Array.isArray(x)&&x.length<=51&&x.every(validReconciliationReceipt)&&new Set(x.map(r=>r.run_id)).size===x.length;
+}

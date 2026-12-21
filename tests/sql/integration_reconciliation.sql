@@ -37,7 +37,7 @@ update public.organization_members set role='admin' where organization_id=curren
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('visitors.site')::uuid;o uuid:=current_setting('visitors.other_site')::uuid;
- d uuid;od uuid;empty_d uuid;asset_b uuid;asset_c uuid;k uuid:=gen_random_uuid();v jsonb;w jsonb;x jsonb;y jsonb;z jsonb;unknown_ref jsonb;large jsonb;
+ d uuid;od uuid;empty_d uuid;asset_b uuid;asset_c uuid;k uuid:=gen_random_uuid();cursor_id uuid;v jsonb;w jsonb;x jsonb;y jsonb;z jsonb;unknown_ref jsonb;large jsonb;
 begin
  update public.organization_modules set enabled=true where organization_id=a and module_key in ('integrations','equipment');
  d:=public.create_integration_draft(a,s,gen_random_uuid(),'QSS-01','qss','maintenance_reference','sandbox');
@@ -91,6 +91,29 @@ begin
  if w->>'status'<>'matched' or w->>'local_count'<>'1' or w->>'retired_count'<>'2' then raise exception 'Retirement not reflected';end if;
  perform public.archive_integration_draft(a,s,d);
  begin perform public.reconcile_integration_draft(a,s,d,k,jsonb_build_array(x,y));raise exception 'Archived replay';exception when insufficient_privilege then null;end;
+ -- F16.04: archived historical receipts remain readable with exactly the original projection.
+ if (select count(*) from public.list_integration_reconciliations(a,s,d,null,null))<>4
+ or (select count(*) from public.list_integration_reconciliations(a,s,d,null,'matched'))<>2
+ or (select count(*) from public.list_integration_reconciliations(a,s,d,null,'differences'))<>2
+ or exists(select 1 from public.list_integration_reconciliations(a,s,d,null,'no_data')) then raise exception 'History scope/filter';end if;
+ if not exists(select 1 from public.list_integration_reconciliations(a,s,d,null,null) h where to_jsonb(h)=v) then raise exception 'History changed receipt or exposed fields';end if;
+ select h.run_id into cursor_id from public.list_integration_reconciliations(a,s,d,null,null) h limit 1;
+ if cursor_id is distinct from (w->>'run_id')::uuid or (select count(*) from public.list_integration_reconciliations(a,s,d,cursor_id,null))<>3 then raise exception 'History order/cursor';end if;
+ begin perform public.list_integration_reconciliations(a,o,od,cursor_id,null);raise exception 'Cross draft cursor';exception when invalid_parameter_value then null;end;
+ begin perform public.list_integration_reconciliations(a,s,d,cursor_id,'differences');raise exception 'Cross filter cursor';exception when invalid_parameter_value then null;end;
+ begin perform public.list_integration_reconciliations(a,s,d,null,'connected');raise exception 'Invalid filter';exception when invalid_parameter_value then null;end;
+ begin perform public.list_integration_reconciliations(a,o,d,null,null);raise exception 'Wrong draft scope';exception when insufficient_privilege then null;end;
+ update public.organization_modules set enabled=false where organization_id=a and module_key='equipment';
+ begin perform public.list_integration_reconciliations(a,s,d,null,null);raise exception 'Disabled equipment history';exception when insufficient_privilege then null;end;
+ update public.organization_modules set enabled=true where organization_id=a and module_key='equipment';
+ -- Exercise a full page inside a savepoint without changing the original fixture totals.
+ begin
+  for i in 1..51 loop perform public.reconcile_integration_draft(a,o,od,gen_random_uuid(),'[]');end loop;
+  if (select count(*) from public.list_integration_reconciliations(a,o,od,null,'no_data'))<>51 then raise exception 'Page bound';end if;
+  select h.run_id into cursor_id from public.list_integration_reconciliations(a,o,od,null,'no_data') h offset 49 limit 1;
+  if (select count(*) from public.list_integration_reconciliations(a,o,od,cursor_id,'no_data'))<>2 then raise exception 'Page continuation';end if;
+  raise exception 'Rollback page fixture' using errcode='P1604';
+ exception when sqlstate 'P1604' then null;end;
  perform set_config('int.d',d::text,true);perform set_config('int.od',od::text,true);perform set_config('int.run',v->>'run_id',true);
 end $$;
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;o uuid:=current_setting('visitors.other_site')::uuid;od uuid:=current_setting('int.od')::uuid;u uuid;
@@ -98,11 +121,17 @@ begin
  foreach u in array array['00000000-0000-4000-8000-000000000994'::uuid,'00000000-0000-4000-8000-000000000993'::uuid,'00000000-0000-4000-8000-000000000995'::uuid,'00000000-0000-4000-8000-000000000992'::uuid] loop
   perform set_config('request.jwt.claim.sub',u::text,true);
   begin perform public.reconcile_integration_draft(a,o,od,gen_random_uuid(),'[]');raise exception 'Unauthorized reconciliation';exception when insufficient_privilege then null;end;
+  if u='00000000-0000-4000-8000-000000000994'::uuid then
+   if (select count(*) from public.list_integration_reconciliations(a,current_setting('visitors.site')::uuid,current_setting('int.d')::uuid,null,null))<>4 then raise exception 'Admin history denied';end if;
+  else
+   begin perform public.list_integration_reconciliations(a,current_setting('visitors.site')::uuid,current_setting('int.d')::uuid,null,null);raise exception 'Unauthorized history';exception when insufficient_privilege then null;end;
+  end if;
  end loop;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);
 update public.organization_modules set enabled=false where organization_id=current_setting('visitors.a')::uuid and module_key='integrations';
 do $$ begin
+ begin perform public.list_integration_reconciliations(current_setting('visitors.a')::uuid,current_setting('visitors.site')::uuid,current_setting('int.d')::uuid,null,null);raise exception 'Disabled integration history';exception when insufficient_privilege then null;end;
  begin perform public.reconcile_integration_draft(current_setting('visitors.a')::uuid,current_setting('visitors.other_site')::uuid,current_setting('int.od')::uuid,gen_random_uuid(),'[]');raise exception 'Disabled integration';exception when insufficient_privilege then null;end;
 end $$;
 reset role;
@@ -116,6 +145,7 @@ begin
  if not exists(select 1 from pg_class where oid='sv_private.integration_reconciliations'::regclass and relrowsecurity) then raise exception 'No RLS';end if;
  foreach r in array array['anon','authenticated','service_role'] loop
   if has_table_privilege(r,'sv_private.integration_reconciliations','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') or has_any_column_privilege(r,'sv_private.integration_reconciliations','SELECT,INSERT,UPDATE,REFERENCES') or has_function_privilege(r,'sv_private.guard_integration_reconciliation()','EXECUTE') then raise exception 'Direct grants';end if;
+  if has_function_privilege(r,'public.list_integration_reconciliations(uuid,uuid,uuid,uuid,text)','EXECUTE') is distinct from (r='authenticated') then raise exception 'History RPC grant';end if;
   if has_function_privilege(r,'public.reconcile_integration_draft(uuid,uuid,uuid,uuid,jsonb)','EXECUTE') is distinct from (r='authenticated') then raise exception 'RPC grant';end if;
  end loop;
 end $$;

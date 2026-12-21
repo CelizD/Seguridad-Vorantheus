@@ -1,0 +1,6 @@
+# F16.04 — Historial, seguimiento y privacidad de integraciones
+- Consulta histórica de recibos inmutables por empresa, instalación y borrador, incluyendo archivados. Sólo owner/admin con alcance vigente y módulos integrations y equipment habilitados. No se exponen datos si cualquiera de los módulos se deshabilita.
+- Filtro por resultado y paginación de 50 filas más una de control, orden descendente por fecha e ID. El cursor debe existir en el mismo ámbito y filtro. No hay exportación ni búsqueda por actor o referencia.
+- Proyección explícita de los 12 campos del recibo F16.03: estado, fecha, contrato, conteos, modo, efecto e identificador opaco. No se exponen actor, solicitud, huella, referencias, payload ni IDs internos de activos. La huella permanece privada para idempotencia; no se retiene el lote.
+- Lectura sin efectos ni auditorías duplicadas de ejecución. Auditoría de reconciliación original preservada. No se añaden credenciales, conexión, eventos externos ni tareas automáticas. No es un monitor de conexión real.
+- La retención de recibos sigue siendo inmutable; no se habilita purga sin política aprobada. Validación de roles, alcance, módulos, cursor, filtros, proyección y ausencia de efectos mediante pruebas SQL y dominio; smoke de ruta protegida. Sandbox únicamente.

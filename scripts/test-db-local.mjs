@@ -152,6 +152,7 @@ try {
     "supabase/migrations/202612200067_integration_drafts.sql",
     "supabase/migrations/202612200068_integration_mappings.sql",
     "supabase/migrations/202612200069_integration_reconciliation.sql",
+    "supabase/migrations/202612200070_integration_history.sql",
     "tests/sql/automation_rules.sql",
     "tests/sql/automation_simulations.sql",
     "tests/sql/automation_reviews.sql",
