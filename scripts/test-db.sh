@@ -30,3 +30,5 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200012_oper
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/instructions.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200013_digital_logbook.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/logbook.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200014_visitor_register.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/visitors.sql

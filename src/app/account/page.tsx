@@ -52,6 +52,8 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         {selected&&canSuperviseInstructions(selected.role)&&<Link className="nav-link" href="/account/instructions" prefetch={false}>Consignas operativas</Link>}
         {selected&&canViewTeamLogbook(selected.role)&&<Link className="nav-link" href="/account/logbook" prefetch={false}>Bitácora digital</Link>}
         {selected&&canWriteLogbook(selected.role)&&<Link className="nav-link" href="/guard/logbook" prefetch={false}>Mi bitácora</Link>}
+        {selected&&canViewTeamLogbook(selected.role)&&<Link className="nav-link" href="/account/visitors" prefetch={false}>Control de visitantes</Link>}
+        {selected&&canWriteLogbook(selected.role)&&<Link className="nav-link" href="/guard/visitors" prefetch={false}>Registro de visitantes</Link>}
         {selected&&canReadInstructions(selected.role)&&<Link className="nav-link" href="/guard/instructions" prefetch={false}>Mis consignas</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
