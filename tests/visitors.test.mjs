@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validVisitor,visitorState} from "../src/visitors.mjs";
+import {validVisitor,visitorState,preregistrationState} from "../src/visitors.mjs";
 test("minimal visitor capture and closed purpose catalogue",()=>{
  assert.equal(validVisitor("Visitante ficticio","delivery"),true);
  assert.equal(validVisitor("","delivery"),false);
@@ -10,3 +10,5 @@ test("minimal visitor capture and closed purpose catalogue",()=>{
  assert.equal(visitorState("open"),"open");
  assert.equal(visitorState("arbitrary"),"all");
 });
+
+test('arrival filter',()=>assert.equal(preregistrationState('arrived'),'arrived'));
