@@ -1,0 +1,12 @@
+export type GoodsKind="asset"|"merchandise";
+export type GoodsUnit="piece"|"box"|"pallet";
+export type GoodsState="all"|"active"|"retired";
+export type GoodsItem={item_id:string;item_code:string;item_label:string;item_kind:GoodsKind;unit:GoodsUnit;created_at:string;retired_at:string|null};
+export const goodsKinds:readonly GoodsKind[];
+export const goodsUnits:readonly GoodsUnit[];
+export const goodsStates:readonly GoodsState[];
+export function canReadGoodsCatalog(role:unknown):boolean;
+export function canManageGoodsCatalog(role:unknown):boolean;
+export function validGoodsCode(x:unknown):x is string;
+export function normalizeGoodsItem(code:unknown,label:unknown,kind:unknown,unit:unknown):{code:string;label:string;kind:GoodsKind;unit:GoodsUnit}|null;
+export function validGoodsItem(x:unknown):x is GoodsItem;
