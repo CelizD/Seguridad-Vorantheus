@@ -255,6 +255,11 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F14/04-historial-privacidad.md). Migración 060; historial de metadatos por instalación y periodo, ámbito personal por defecto; administrador puede consultar metadatos archivados sin reabrir cuerpos. Cursor limitado, proyección estricta y auditoría de consultas. Integrada; CI #270/#271/#272 aprobados. Sin exportación ni retención definitiva.
 
 
-### F14.05 — Auditoría integral y puerta de cierre
+### F14.05 — Auditoría integral y cierre técnico sandbox
 
-[Matriz de aceptación y límites](docs/F14/05-auditoria-cierre.md). Migración 061; preflight y triggers de integridad cronológica, archivo y versión de canal, pruebas de rollback integral y concurrencia. Cierre técnico sólo sandbox condicionado a CI y fusión; piloto y producción no autorizados.
+[Matriz de aceptación y límites](docs/F14/05-auditoria-cierre.md). Migración 061; preflight y triggers de integridad cronológica, archivo y versión de canal, pruebas de rollback integral y concurrencia. Cierre técnico sandbox acreditado con CI #274/#275/#276; piloto y producción no autorizados.
+
+
+### F15.01 — Fundamentos de automatización
+
+[Alcance y controles](docs/F15/01-fundamentos-automatizacion.md). Migración 062; catálogo privado de borradores por instalación con eventos y acciones de simulación acotados, permisos y auditoría. Sin evaluación ni ejecución automática, destinos externos o efectos operativos.

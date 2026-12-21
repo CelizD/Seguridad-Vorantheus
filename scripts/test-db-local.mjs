@@ -144,6 +144,8 @@ try {
     "tests/sql/communication_history.sql",
     "tests/sql/f14_contract.sql",
     "tests/sql/f14_integral.sql",
+    "supabase/migrations/202612200062_automation_rules.sql",
+    "tests/sql/automation_rules.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
