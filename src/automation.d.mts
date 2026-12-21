@@ -8,3 +8,8 @@ export function normalizeRule(code:unknown,event:unknown,threshold:unknown,actio
 export type SimulationReceipt={run_id:string;evaluated_at:string;examined_count:number;matched_count:number;status:"no_data"|"not_matched"|"matched";mode:"simulation";effect:"none"};
 export type EvaluationState={error?:string;receipt?:SimulationReceipt};
 export function validSimulationReceipt(x:unknown):x is SimulationReceipt;
+
+export const REVIEW_DECISIONS:Readonly<Record<string,string>>;
+export function validReviewDecision(x:unknown):x is "acknowledged"|"dismissed";
+export type SimulationResult=SimulationReceipt & ({review_id:null;decision:null;reviewed_at:null}|{review_id:string;decision:"acknowledged"|"dismissed";reviewed_at:string});
+export function validSimulationResult(x:unknown):x is SimulationResult;

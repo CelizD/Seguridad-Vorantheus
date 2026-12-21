@@ -266,3 +266,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F15.02 — Evaluación manual de condiciones
 [Alcance y controles](docs/F15/02-evaluacion-simulada.md). Migración 063; evaluación de cobertura confirmada, asignaciones pendientes y mantenimiento abierto, con recibos agregados e idempotentes. Sin efectos operativos.
+
+### F15.03 — Seguimiento y revisión explícita
+[Alcance y controles](docs/F15/03-seguimiento-revision.md). Migración 064; resultados paginados por regla y decisión humana definitiva, con trazabilidad e idempotencia. Sin aceptación de ejecución ni efectos operativos.
