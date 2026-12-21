@@ -36,21 +36,25 @@ insert into public.site_assignments(organization_id,site_id,user_id) values
 update public.organization_members set role='admin' where organization_id=current_setting('visitors.a')::uuid and user_id='00000000-0000-4000-8000-000000000994';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);
-do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('visitors.site')::uuid;o uuid:=current_setting('visitors.other_site')::uuid;c uuid;
-begin
- update public.organization_modules set enabled=true where organization_id=a and module_key in ('automation','monitoring','forms');
- update public.organization_modules set enabled=false where organization_id=a and module_key='equipment';
- c:=public.create_automation_rule(a,s,gen_random_uuid(),'COV','coverage_gap',1,'review_preview','simulation');
- perform set_config('history.c',c::text,true);
- perform set_config('history.f',public.create_automation_rule(a,s,gen_random_uuid(),'FORM','form_pending_minutes',1,'notice_preview','simulation')::text,true);
- perform set_config('history.m',public.create_automation_rule(a,s,gen_random_uuid(),'MAINT','maintenance_open_minutes',1,'review_preview','simulation')::text,true);
- perform set_config('history.o',public.create_automation_rule(a,o,gen_random_uuid(),'COV','coverage_gap',1,'review_preview','simulation')::text,true);
- perform public.archive_automation_rule(a,s,c);
-end $$;
+update public.organization_modules set enabled=true where organization_id=current_setting('visitors.a')::uuid and module_key in ('automation','monitoring','forms');
+update public.organization_modules set enabled=false where organization_id=current_setting('visitors.a')::uuid and module_key='equipment';
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000992',true);
 update public.organization_modules set enabled=true where organization_id=current_setting('visitors.b')::uuid and module_key in ('automation','monitoring');
-select set_config('history.b',public.create_automation_rule(current_setting('visitors.b')::uuid,current_setting('visitors.bsite')::uuid,gen_random_uuid(),'COV','coverage_gap',1,'review_preview','simulation')::text,true);
 reset role;
+-- Privileged synthetic rules predate their receipts. Never import data into production.
+do $$ declare a uuid:=current_setting('visitors.a')::uuid;b uuid:=current_setting('visitors.b')::uuid;s uuid:=current_setting('visitors.site')::uuid;
+ item record;v uuid;
+begin
+ for item in select * from (values
+ ('c',a,s,'COV','coverage_gap'),('f',a,s,'FORM','form_pending_minutes'),('m',a,s,'MAINT','maintenance_open_minutes'),
+ ('o',a,current_setting('visitors.other_site')::uuid,'COV','coverage_gap'),('b',b,current_setting('visitors.bsite')::uuid,'COV','coverage_gap')) q(k,org,site,code,event)
+ loop
+  insert into sv_private.automation_rules(organization_id,site_id,rule_code,event_kind,threshold,action_kind,created_at,created_by,request_id)
+  values(item.org,item.site,item.code,item.event,1,'review_preview','2026-12-01T00:00:00Z',
+  case when item.org=a then '00000000-0000-4000-8000-000000000991'::uuid else '00000000-0000-4000-8000-000000000992'::uuid end,gen_random_uuid()) returning id into v;
+  perform set_config('history.'||item.k,v::text,true);
+ end loop;
+end $$;
 -- Synthetic receipts at the same UTC instant exercise deterministic tie-breaking.
 insert into sv_private.automation_simulations(organization_id,site_id,rule_id,actor_user_id,request_id,evaluated_at,examined_count,matched_count)
 select current_setting('visitors.a')::uuid,current_setting('visitors.site')::uuid,current_setting('history.c')::uuid,'00000000-0000-4000-8000-000000000991'::uuid,gen_random_uuid(),'2026-12-20T00:00:00Z',
@@ -68,6 +72,10 @@ from sv_private.automation_simulations x where x.rule_id=current_setting('histor
 select set_config('history.hidden',(select id::text from sv_private.automation_simulations where rule_id=current_setting('history.m')::uuid),true);
 select set_config('history.other',(select id::text from sv_private.automation_simulations where rule_id=current_setting('history.o')::uuid),true);
 select set_config('history.foreign',(select id::text from sv_private.automation_simulations where rule_id=current_setting('history.b')::uuid),true);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);
+select public.archive_automation_rule(current_setting('visitors.a')::uuid,current_setting('visitors.site')::uuid,current_setting('history.c')::uuid);
+reset role;
 set local timezone='America/Tijuana';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000991',true);

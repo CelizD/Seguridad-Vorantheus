@@ -272,3 +272,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F15.04 — Historial, métricas y privacidad
 [Alcance y controles](docs/F15/04-historial-metricas-privacidad.md). Migración 065; historial consolidado por instalación, filtros UTC y condición, resumen coherente y paginación. Identidades y datos originales excluidos; sin efectos operativos.
+
+### F15.05 — Auditoría integral y puerta de cierre
+[Acta y riesgos residuales](docs/F15/05-auditoria-cierre.md). Migración 066, contrato de seguridad, prueba integral y cinco carreras PostgreSQL. Cierre técnico sujeto a integración y CI main; no autoriza piloto o producción.

@@ -119,7 +119,7 @@
 | F14.04 | Historial personal y de instalación, filtros, metadatos privados y auditoría (CI #270/#271/#272) |
 | F14.05 | Auditoría integral, pruebas de fallos y cierre técnico sandbox (CI #274/#275/#276) |
 
-### F15 — Automatización (en desarrollo, sólo simulación)
+### F15 — Automatización (puerta de cierre técnico sandbox, sólo simulación)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
@@ -127,7 +127,7 @@
 | F15.02 | Evaluación manual de condiciones y simulación sin efectos |
 | F15.03 | Seguimiento de resultados simulados y revisión explícita |
 | F15.04 | Historial, métricas y privacidad de simulaciones |
-| F15.05 | Auditoría integral y cierre técnico sandbox |
+| F15.05 | Auditoría integral y cierre técnico sandbox sujeto a integración y CI main ([acta](F15/05-auditoria-cierre.md)) |
 
 ## Fase 3 (5 módulos)
 
