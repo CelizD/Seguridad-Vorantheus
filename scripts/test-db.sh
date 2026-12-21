@@ -84,4 +84,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/supervision_findings.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200036_supervision_evidence.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/supervision_evidence.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
 bash scripts/test-db-concurrency.sh
+bash scripts/test-db-supervision-concurrency.sh

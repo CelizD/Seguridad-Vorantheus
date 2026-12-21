@@ -163,4 +163,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F09/03-hallazgos-correctivas.md). Migración 035; hallazgos ligados a observaciones, responsables, fecha límite, verificación y reapertura auditada. Integrada; CI #169, #170 y #171 aprobados.
 
 ### F09.04 — Evidencias e historial
-[Guía y validación](docs/F09/04-evidencias-historial.md). Migración 036; fotografías protegidas ligadas a revisión, hash, descarga autorizada e historial de acciones. Reutiliza la clave de evidencias de rondines. Pendiente CI.
+[Guía y validación](docs/F09/04-evidencias-historial.md). Migración 036; fotografías protegidas ligadas a revisión, hash, descarga autorizada e historial de acciones. Reutiliza la clave de evidencias de rondines. Integrada; CI #172, #173 y #174 aprobados.
+
+### F09.05 — Auditoría integral de supervisiones
+[Matriz de aceptación y puerta de cierre](docs/F09/05-auditoria-cierre.md). Contrato de seguridad, flujo transversal y concurrencia PostgreSQL. Pendiente CI e integración.
