@@ -69,7 +69,10 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000793'
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('vi.shift')::uuid;r uuid:=current_setting('vi.ref')::uuid;d jsonb;
 begin
  begin perform public.resolve_visitor_invitation(a,s,r);raise exception 'Unconfirmed shift accepted';exception when insufficient_privilege then null;end;
- perform public.submit_attendance_operation(a,s,'in',gen_random_uuid(),clock_timestamp(),true);
+end $$;
+select public.submit_attendance_operation(current_setting('visitors.a')::uuid,current_setting('vi.shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
+do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('vi.shift')::uuid;r uuid:=current_setting('vi.ref')::uuid;d jsonb;
+begin
  if (select count(*) from public.list_shift_visitor_invitations(a,s,0))<>2 then raise exception 'Wrong current shift agenda';end if;
  d:=public.resolve_visitor_invitation(a,s,r);
  if d->>'preregistration_id' is distinct from current_setting('vi.i') or d->>'invitation_id' is distinct from current_setting('vi.inv') then raise exception 'Lookup wrong visitor';end if;
@@ -80,9 +83,9 @@ begin
  begin perform public.issue_visitor_invitation(a,current_setting('visitors.site')::uuid,current_setting('vi.i')::uuid,gen_random_uuid());raise exception 'Guard issued';exception when insufficient_privilege then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000794',true);
+select public.submit_attendance_operation(current_setting('visitors.a')::uuid,current_setting('vi.other_shift')::uuid,'in',gen_random_uuid(),clock_timestamp(),true);
 do $$ declare a uuid:=current_setting('visitors.a')::uuid;s uuid:=current_setting('vi.other_shift')::uuid;
 begin
- perform public.submit_attendance_operation(a,s,'in',gen_random_uuid(),clock_timestamp(),true);
  if public.resolve_visitor_invitation(a,s,current_setting('vi.ref')::uuid) is not null or public.resolve_visitor_invitation(a,s,current_setting('vi.other')::uuid) is null or (select count(*) from public.list_shift_visitor_invitations(a,s,0))<>1 then raise exception 'Post isolation failed';end if;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000795',true);

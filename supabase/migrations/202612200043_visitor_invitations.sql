@@ -81,7 +81,7 @@ declare s sv_private.work_shifts%rowtype;
 begin
  if not sv_private.patrol_is_operator(p_org) or not exists(select 1 from public.organization_modules m where m.organization_id=p_org and m.module_key='preregistration' and m.enabled) then raise exception 'Forbidden' using errcode='42501';end if;
  select * into s from sv_private.work_shifts x where x.organization_id=p_org and x.id=p_shift and x.user_id=auth.uid();
- if not found or not sv_private.patrol_has_assignment(s) or not sv_private.patrol_shift_open(s,statement_timestamp()) then raise exception 'Forbidden shift' using errcode='42501';end if;
+ if not found or not sv_private.patrol_has_assignment(s) or not sv_private.patrol_shift_open(s,clock_timestamp()) then raise exception 'Forbidden shift' using errcode='42501';end if;
  return s;
 end $$;
 create function public.list_shift_visitor_invitations(p_org uuid,p_shift uuid,p_offset integer)
