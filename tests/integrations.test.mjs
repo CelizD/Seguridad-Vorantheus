@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {ROLES} from "../src/access.mjs";
-import {canReadIntegrationDrafts,canManageIntegrationDrafts,normalizeIntegrationDraft,validIntegrationDraft,validIntegrationCode,validPlantRef,validAssetRef,normalizeLocalAssetCode,buildMaintenanceReference,validMaintenanceReference,validIntegrationMappings} from "../src/integrations.mjs";
+import {canReadIntegrationDrafts,canManageIntegrationDrafts,normalizeIntegrationDraft,validIntegrationDraft,validIntegrationCode,validPlantRef,validAssetRef,normalizeLocalAssetCode,buildMaintenanceReference,validMaintenanceReference,validIntegrationMappings,buildReconciliationBatch,validReconciliationReceipt} from "../src/integrations.mjs";
 test("Integraciones: propietario administra y administrador consulta",()=>{
  for(const x of [...ROLES,"support",null]){
   assert.equal(canManageIntegrationDrafts(x),x==="owner");
@@ -45,4 +45,15 @@ test("JSON Schema coincide con el contrato local",()=>{
  }
  assert.equal(validAssetRef("SIM-ASSET-A\n"),false);
  assert.equal(normalizeLocalAssetCode("ß"),null);
+});
+
+test("Lote de prueba acotado y recibo agregado coherente",()=>{
+ assert.deepEqual(buildReconciliationBatch("SIM-PLANT-A"," SIM-ASSET-A \nSIM-ASSET-B"),[buildMaintenanceReference("SIM-PLANT-A","SIM-ASSET-A"),buildMaintenanceReference("SIM-PLANT-A","SIM-ASSET-B")]);
+ assert.deepEqual(buildReconciliationBatch("SIM-PLANT-A",""),[]);
+ for(const v of ["SIM-ASSET-A\nSIM-ASSET-A","REAL-ASSET","SIM-ASSET-A\nhttps://example.test",Array.from({length:101},(_,i)=>"SIM-ASSET-"+i).join("\n"),"X".repeat(4001)])assert.equal(buildReconciliationBatch("SIM-PLANT-A",v),null);
+ const r={run_id:"00000000-0000-4000-8000-000000000001",evaluated_at:"2026-12-21T00:00:00Z",contract_version:1,local_count:2,input_count:2,matched_count:1,retired_count:1,missing_count:1,unknown_count:1,status:"differences",mode:"sandbox",effect:"none"};
+ assert.equal(validReconciliationReceipt(r),true);
+ assert.equal(validReconciliationReceipt({...r,matched_count:2,missing_count:0,unknown_count:0,status:"matched"}),true);
+ assert.equal(validReconciliationReceipt({...r,local_count:0,input_count:0,matched_count:0,missing_count:0,unknown_count:0,status:"no_data"}),true);
+ for(const p of [{input_digest:"secret"},{actor_user_id:"private"},{missing_count:0},{matched_count:3},{status:"matched"},{effect:"sent"},{contract_version:2}])assert.equal(validReconciliationReceipt({...r,...p}),false);
 });

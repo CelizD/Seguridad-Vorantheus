@@ -74,6 +74,7 @@ declare
     'sv_private.integration_drafts',
     'sv_private.integration_site_mappings',
     'sv_private.integration_asset_mappings',
+    'sv_private.integration_reconciliations',
     'sv_private.communication_channels',
     'sv_private.communication_messages',
     'sv_private.communication_read_receipts',
@@ -229,7 +230,8 @@ begin
     ('public.list_integration_drafts(uuid,uuid,text)','authenticated'),
     ('public.create_integration_site_mapping(uuid,uuid,uuid,uuid,text,integer)','authenticated'),
     ('public.create_integration_asset_mapping(uuid,uuid,uuid,uuid,text,text,integer)','authenticated'),
-    ('public.get_integration_mappings(uuid,uuid,uuid,uuid)','authenticated')
+    ('public.get_integration_mappings(uuid,uuid,uuid,uuid)','authenticated'),
+    ('public.reconcile_integration_draft(uuid,uuid,uuid,uuid,jsonb)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
