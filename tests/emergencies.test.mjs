@@ -25,3 +25,15 @@ test("Emergencias: proyección de eventos estrictamente simulados",()=>{
  for(const extra of [{simulation_only:false},{simulation_only:"true"},{scenario_kind:"real"},{recorded_at:"bad"},{event_id:"bad"},{contact_phone:"hidden"},{description:"hidden"},{actor_user_id:"hidden"},{document_ref:"hidden"}])assert.equal(validEmergencySimulation({...row,...extra}),false);
  const {simulation_only,...missing}=row;assert.equal(validEmergencySimulation(missing),false);
 });
+
+import {validEmergencyCoordination,emergencyNextState} from "../src/emergencies.mjs";
+test("Emergencias: secuencia simulada sin saltos ni reapertura",()=>{
+ assert.equal(emergencyNextState(0),"reviewed");assert.equal(emergencyNextState(1),"closed");
+ for(const v of [2,-1,1.5,"0",null,undefined])assert.equal(emergencyNextState(v),null);
+});
+test("Emergencias: proyección de coordinación y versión coherentes",()=>{
+ const row={event_id:"00000000-0000-4000-8000-000000000001",scenario_kind:"fire",exercise_mode:"tabletop",documentation_kind:"none",simulation_only:true,recorded_at:"2026-12-21T00:00:00Z",state:"registered",version:0,state_at:"2026-12-21T00:00:00Z"};
+ assert.equal(validEmergencyCoordination(row),true);
+ for(const v of [{...row,state:"reviewed",version:1},{...row,state:"closed",version:2,state_at:"2026-12-21T00:01:00Z"}])assert.equal(validEmergencyCoordination(v),true);
+ for(const v of [{state:"closed"},{version:3},{version:"0"},{state_at:"2026-12-20T00:00:00Z"},{state_at:"2026-12-21T00:01:00Z"},{simulation_only:false},{actor_user_id:"hidden"},{request_id:"hidden"},{contact_phone:"hidden"}])assert.equal(validEmergencyCoordination({...row,...v}),false);
+});
