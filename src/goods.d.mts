@@ -10,3 +10,13 @@ export function canManageGoodsCatalog(role:unknown):boolean;
 export function validGoodsCode(x:unknown):x is string;
 export function normalizeGoodsItem(code:unknown,label:unknown,kind:unknown,unit:unknown):{code:string;label:string;kind:GoodsKind;unit:GoodsUnit}|null;
 export function validGoodsItem(x:unknown):x is GoodsItem;
+
+export type GoodsDirection="entry"|"exit";
+export type GoodsDocumentKind="none"|"delivery_note"|"dispatch_note"|"internal_pass";
+export type GoodsMovement={movement_id:string;item_code:string;item_label:string;item_kind:GoodsKind;unit:GoodsUnit;direction:GoodsDirection;quantity:number;document_kind:GoodsDocumentKind;document_ref:string|null;recorded_at:string};
+export const movementDirections:readonly GoodsDirection[];
+export const movementDocumentKinds:readonly GoodsDocumentKind[];
+export const movementDirectionLabels:Readonly<Record<GoodsDirection,string>>;
+export const movementDocumentLabels:Readonly<Record<GoodsDocumentKind,string>>;
+export function normalizeGoodsMovement(code:unknown,direction:unknown,quantity:unknown,documentKind:unknown,documentRef:unknown):{code:string;direction:GoodsDirection;quantity:number;documentKind:GoodsDocumentKind;documentRef:string|null}|null;
+export function validGoodsMovement(x:unknown):x is GoodsMovement;

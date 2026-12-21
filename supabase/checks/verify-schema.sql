@@ -83,7 +83,8 @@ declare
     'sv_private.panic_drill_followups',
     'sv_private.panic_drill_workflow_locks',
     'sv_private.work_shifts',
-    'sv_private.goods_catalog'
+    'sv_private.goods_catalog',
+    'sv_private.goods_movements'
   ];
   item text;
   relation oid;
@@ -241,7 +242,9 @@ begin
     ('public.export_indicator_report(uuid,uuid,integer)','authenticated'),
     ('public.register_goods_item(uuid,uuid,uuid,text,text,text,text)','authenticated'),
     ('public.retire_goods_item(uuid,uuid,uuid)','authenticated'),
-    ('public.list_goods_items(uuid,uuid,text,text,text)','authenticated')
+    ('public.list_goods_items(uuid,uuid,text,text,text)','authenticated'),
+    ('public.record_goods_movement(uuid,uuid,uuid,text,text,integer,text,text,boolean)','authenticated'),
+    ('public.list_shift_goods_movements(uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -252,5 +255,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 80 as expected_rls_tables, 136 as checked_rpc_permissions;
+select 'PASS' as result, 81 as expected_rls_tables, 138 as checked_rpc_permissions;
 commit;

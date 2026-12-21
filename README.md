@@ -307,4 +307,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y riesgos](docs/F17/05-auditoria-cierre.md). Contrato de cinco RPC, privacidad de fuentes, auditoría fail-closed, pruebas integrales, concurrencia y seguridad HTTP. Cierre técnico sandbox acreditado (PR #83, CI #342/#343); no autoriza piloto ni producción.
 
 ### F18.01 — Fundamentos y catálogo de activos y mercancías
-[Alcance y controles](docs/F18/01-fundamentos-catalogo.md). Migración 076; catálogo opt-in por instalación, alta idempotente y retiro auditado, sin existencias ni movimientos reales. Validación CI pendiente.
+[Alcance y controles](docs/F18/01-fundamentos-catalogo.md). Migración 076; catálogo opt-in por instalación, alta idempotente y retiro auditado, sin existencias ni movimientos reales. Integrada; CI #348/#350 aprobados.
+
+### F18.02 — Registro de movimientos de bienes y documentación mínima
+[Contratos y controles](docs/F18/02-movimientos-documentacion.md). Migración 077; observaciones independientes de entrada/salida por turno propio confirmado, cantidades discretas y documento declarado, recibo idempotente, auditoría e inmutabilidad. Sin autorización física ni inventario. CI pendiente.
