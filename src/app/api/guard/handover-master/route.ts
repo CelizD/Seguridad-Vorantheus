@@ -34,8 +34,9 @@ export async function GET(request:NextRequest){
  const ctx=await evidenceContext(org);if(!ctx.ok)return evidenceError(ctx.status,ctx.reason);
  const {data,error}=await ctx.supabase.rpc("get_handover_master_file",{p_org:org,p_handover:id,p_signature:signEvidence(key,["master-read",ctx.actor,org,id].join("|"))});
  if(error)return rpcEvidenceError(error);if(!data)return evidenceError(404,"missing");
- if(!validMasterMeta(data,id)||typeof data.pdf_b64!=="string"||data.pdf_b64.length>5500000)return evidenceError(503,"file");
- const bytes=Buffer.from(data.pdf_b64,"base64");
+ const b64:unknown=data.pdf_b64;
+ if(!validMasterMeta(data,id)||typeof b64!=="string"||b64.length>5500000)return evidenceError(503,"file");
+ const bytes=Buffer.from(b64,"base64");
  if(bytes.length!==data.size_bytes||bytes.length>MAX_PATROL_PDF_BYTES||bytes.subarray(0,5).toString()!=="%PDF-"||digestBytes(bytes)!==data.sha256)return evidenceError(503,"file");
  return new Response(new Uint8Array(bytes),{headers:{...privateHeaders,"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="turno-maestro-'+id+'.pdf"',"Content-Length":String(bytes.length)}});
 }
