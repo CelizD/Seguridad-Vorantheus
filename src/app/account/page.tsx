@@ -4,6 +4,7 @@ import { SessionSignal } from "../session-signal";
 import { canUseGuardWorkspace,makeScope } from "../../guard-queue.mjs";
 import { canManagePersonnel,canVerifyPersonnel,isPersonnelRole } from "../../personnel.mjs";
 import { canMarkAttendance,canSuperviseShifts } from "../../attendance.mjs";
+import {canViewTeamLogbook,canWriteLogbook} from "../../logbook.mjs";
 import { canSuperviseInstructions, canReadInstructions } from "../../instructions.mjs";
 import { canViewPatrols } from "../../patrol.mjs";
 import { staffRole } from "../../lib/staff";
@@ -49,6 +50,8 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         {selected&&canMarkAttendance(selected.role)&&<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}
         {selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols" prefetch={false}>Puntos y recorridos QR</Link>}{selected&&canViewPatrols(selected.role)&&<Link className="nav-link" href="/account/patrols/runs" prefetch={false}>Historial de rondines</Link>}{selected&&canUseGuardWorkspace(selected.role)&&<Link className="nav-link" href="/guard/patrols" prefetch={false}>Mis rondines</Link>}
         {selected&&canSuperviseInstructions(selected.role)&&<Link className="nav-link" href="/account/instructions" prefetch={false}>Consignas operativas</Link>}
+        {selected&&canViewTeamLogbook(selected.role)&&<Link className="nav-link" href="/account/logbook" prefetch={false}>Bitácora digital</Link>}
+        {selected&&canWriteLogbook(selected.role)&&<Link className="nav-link" href="/guard/logbook" prefetch={false}>Mi bitácora</Link>}
         {selected&&canReadInstructions(selected.role)&&<Link className="nav-link" href="/guard/instructions" prefetch={false}>Mis consignas</Link>}
         {platformRole&&<Link className="nav-link" href="/staff">Vorantheus Staff</Link>}
         {selected&&canAdministerCompany(selected.role)&&<Link className="nav-link" href="/account/admin">Configuración empresarial</Link>}
