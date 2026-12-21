@@ -184,4 +184,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y puerta de cierre](docs/F10/05-auditoria-cierre.md). Migración 041, contrato de seguridad, integridad transversal y seis carreras de PostgreSQL. F10 cerrada para sandbox; CI #201, #202 y #203 aprobados.
 
 ### F11.01 — Prerregistro de visitantes
-[Guía y validación](docs/F11/01-prerregistro.md). Migración 042; programación por instalación y puesto, ventana de llegada, cancelación e historial auditado. Pendiente CI.
+[Guía y validación](docs/F11/01-prerregistro.md). Migración 042; programación por instalación y puesto, ventana de llegada, cancelación e historial auditado. Integrada; CI #206 y #207 aprobados.
+
+### F11.02 — Invitaciones revocables y consulta operativa
+[Guía](docs/F11/02-invitaciones.md). Migración 043; referencias opacas con hash, emisión y revocación, QR local y consulta con turno confirmado. Pendiente CI.

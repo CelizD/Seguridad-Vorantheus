@@ -17,13 +17,14 @@ export default async function Page({searchParams}:{searchParams:Promise<{shift?:
  const {supabase,selected}=await loadContext();
  if(!selected||!canWriteLogbook(selected.role))redirect("/account?status=forbidden");
  const query=await searchParams,page=instructionPage(query.page);
+ const prereg=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","preregistration").maybeSingle();
  const result=await supabase.rpc("list_logbook_shift_options",{p_org:selected.id});
  if(result.error)throw Error("Could not load shifts");
  const shifts=(result.data??[]) as ShiftOption[],shift=shifts.find(s=>s.shift_id===query.shift)??shifts[0];
  let rows:Visit[]=[];
  if(shift){const r=await supabase.rpc("list_visitors_on_shift",{p_org:selected.id,p_shift:shift.shift_id,p_offset:(page-1)*20});if(r.error)throw Error("Could not load visitors");rows=r.data??[];}
  const href=(n:number)=>"/guard/visitors?"+new URLSearchParams({shift:shift.shift_id,page:String(n)});
- return <main className="guard-shell"><header className="guard-header"><div className="brand"><span className="brand-mark">V</span>Seguridad Vorantheus</div><Link href="/guard" className="guard-link" prefetch={false}>Operación</Link></header><div className="guard-main"><h1>Visitantes</h1><p className="muted">{selected.name} · Requiere conexión</p>
+ return <main className="guard-shell"><header className="guard-header"><div className="brand"><span className="brand-mark">V</span>Seguridad Vorantheus</div><Link href="/guard" className="guard-link" prefetch={false}>Operación</Link></header><div className="guard-main"><h1>Visitantes</h1>{prereg.data?.enabled&&<Link className="guard-primary" href="/guard/visitors/invitations" prefetch={false}>Consultar invitaciones</Link>}<p className="muted">{selected.name} · Requiere conexión</p>
  {query.status&&Object.hasOwn(messages,query.status)&&<p role="status" className="notice">{messages[query.status]}</p>}
  {!shift?<section className="card"><p>No tienes turno abierto con entrada confirmada.</p></section>:<>
  <section className="card"><form method="get" className="form"><label>Turno<select name="shift" defaultValue={shift.shift_id}>{shifts.map(s=><option key={s.shift_id} value={s.shift_id}>{s.site_name} · {s.post_name}</option>)}</select></label><button>Consultar puesto</button></form></section>

@@ -8,4 +8,4 @@ F10 cerrada para sandbox por PR #48 y CI #201–#203.
 - Panel paginado por instalación y ventana. No crea entradas en visitor_visits, ni códigos QR, acceso público, escaneo o notificaciones. La admisión real seguirá siendo responsabilidad del guardia y el flujo F04.03; integración prevista F11.03.
 
 ## Evidencia
-Migración 042 tras 041, SQL/PGlite de permisos, ventana, idempotencia, filtros, cancelación y aislamiento; unitarias y smoke web. Pendiente CI, Auth real y pruebas de campo. No autoriza piloto o producción.
+Migración 042 tras 041, SQL/PGlite de permisos, ventana, idempotencia, filtros, cancelación y aislamiento; unitarias y smoke web. CI #206 y #207 aprobados; integrado por PR #49. Auth real y pruebas de campo pendientes. No autoriza piloto o producción.
