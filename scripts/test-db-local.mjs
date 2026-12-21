@@ -99,6 +99,7 @@ try {
     "supabase/migrations/202612200048_vehicle_movements.sql",
     "supabase/migrations/202612200049_vehicle_access.sql",
     "supabase/migrations/202612200050_vehicle_reporting.sql",
+    "supabase/migrations/202612200051_vehicle_export_integrity.sql",
     "tests/sql/form_templates.sql",
     "tests/sql/form_responses.sql",
     "tests/sql/form_distribution.sql",
@@ -115,6 +116,8 @@ try {
     "tests/sql/vehicle_movements.sql",
     "tests/sql/vehicle_access.sql",
     "tests/sql/vehicle_reporting.sql",
+    "tests/sql/f12_contract.sql",
+    "tests/sql/f12_integral.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

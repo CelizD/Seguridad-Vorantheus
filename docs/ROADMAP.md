@@ -89,15 +89,15 @@
 | F11.04 | Historial, seguimiento y reportes autorizados |
 | F11.05 | Auditoría integral y cierre técnico sandbox (CI #221/#222/#223) |
 
-### F12 — Control de vehículos (secuencia propuesta)
+### F12 — Control de vehículos (puerta de cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
 | F12.01 | Registro y clasificación de vehículos por instalación |
 | F12.02 | Registro operativo de entradas y salidas |
 | F12.03 | Validación de accesos y vinculación con visitantes |
-| F12.04 | Seguimiento, historial y reportes autorizados |
-| F12.05 | Auditoría integral y cierre técnico sandbox |
+| F12.04 | Seguimiento, historial y reportes autorizados (CI #234/#235) |
+| F12.05 | Auditoría integral y cierre técnico sandbox, condicionado a CI y fusión |
 
 ## Fase 3 (5 módulos)
 
