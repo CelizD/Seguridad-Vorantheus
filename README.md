@@ -358,4 +358,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y controles](docs/F21/02-consolidacion-asistencia.md). Migración 089; proyección provisional por turno/periodo, minutos observados solo con marcas oficiales válidas, manejo de faltantes, revisión, ausencia y sustitución, paginación y privacidad. Sin cálculo salarial ni exportación. Integrada (PR #102; CI #407/#408/#409 aprobados).
 
 ### F21.03 — Validación, revisión y autorización exclusivamente preliminar
-[Contratos y límites](docs/F21/03-revision-autorizacion-preliminar.md). Migración 090; versiones de proyección inmutables, revisión independiente, autorización preliminar separada y auditoría atómica. Sin cálculo de salarios, exportación, dispersión ni autorización laboral. En validación.
+[Contratos y límites](docs/F21/03-revision-autorizacion-preliminar.md). Migración 090; versiones de proyección inmutables, revisión independiente, autorización preliminar separada y auditoría atómica. Sin cálculo de salarios, exportación, dispersión ni autorización laboral. Integrada (PR #103; CI #415/#416 aprobados).
+
+### F21.04 — Historial, privacidad y reportes autorizados exclusivamente preliminares
+[Contratos y riesgos](docs/F21/04-historial-privacidad-reportes.md). Migración 091; historial por versión sin identidades, proyección agregada con supresión por trabajadores distintos y exportación auditada exclusivamente para la última versión activa autorizada y vigente. Sin dispersión, cálculo salarial ni datos reales. En validación.
