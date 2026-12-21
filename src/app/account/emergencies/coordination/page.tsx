@@ -29,7 +29,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  }
  const href=(cursor?:string)=>"/account/emergencies/coordination?"+new URLSearchParams({site:site?.id??"",state,...(cursor?{after:cursor}:{})});
  return <AdminShell title="Seguimiento de emergencias simuladas" description={selected.name+" · Coordinación administrativa"} email={user.email??""}>
- <p><Link href="/account/emergencies" prefetch={false}>Volver a referencias de coordinación</Link></p>
+ <p><Link href="/account/emergencies" prefetch={false}>Volver a referencias de coordinación</Link> · <Link href={"/account/emergencies/history"+(site?"?"+new URLSearchParams({site:site.id}):"")} prefetch={false}>Historial y reportes</Link></p>
  <p className="notice">SOLO SIMULACIÓN. Revisar o cerrar un registro no indica resolución de una emergencia real, ni activa comunicación, instrucciones o despacho.</p>
  {!site?<p>No hay instalaciones disponibles.</p>:<>
  <section className="card"><form method="get" className="shift-filters"><label>Instalación<select name="site" defaultValue={site.id}>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Estado<select name="state" defaultValue={state}><option value="all">Todos</option>{emergencyCoordinationStates.map(s=><option key={s} value={s}>{emergencyCoordinationLabels[s]}</option>)}</select></label><button>Consultar</button></form></section>

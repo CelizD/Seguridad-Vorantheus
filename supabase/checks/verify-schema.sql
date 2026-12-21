@@ -282,7 +282,10 @@ begin
     ('public.record_emergency_simulated_event(uuid,uuid,uuid,text,text,text,boolean)','authenticated'),
     ('public.list_shift_emergency_simulated_events(uuid,uuid)','authenticated'),
     ('public.advance_emergency_simulation(uuid,uuid,uuid,uuid,integer,text,boolean)','authenticated'),
-    ('public.list_emergency_simulation_coordination(uuid,uuid,uuid,text)','authenticated')
+    ('public.list_emergency_simulation_coordination(uuid,uuid,uuid,text)','authenticated'),
+    ('public.list_emergency_simulation_history(uuid,uuid,integer,timestamptz,uuid,text)','authenticated'),
+    ('public.get_emergency_simulation_report(uuid,uuid,integer)','authenticated'),
+    ('public.export_emergency_simulation_report(uuid,uuid,integer)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

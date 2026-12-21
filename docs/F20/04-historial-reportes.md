@@ -1,0 +1,10 @@
+# F20.04 — Historial, privacidad y reportes autorizados
+Estado: en desarrollo, sandbox; migración 087. F20.03 integrada mediante [PR #98](https://github.com/CelizD/Seguridad-Vorantheus/pull/98), [CI #394](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50911373529) aprobado.
+
+- Historial y reportes exclusivos de propietario/administrador activo de empresa activa, módulo habilitado y ámbito exacto de instalación. Sin acceso global de guardia/supervisor.
+- Ventanas UTC de 7/30 días (día actual parcial). Registro, revisión y cierre son sucesos independientes por su fecha; una revisión de una simulación anterior al periodo sí aparece si ocurrió dentro. Cursor fecha/UUID/tipo, 51 filas (50 visibles); no hay snapshot congelado entre páginas.
+- Cinco campos: identificador interno del evento, tipo de suceso, fecha, escenario y marcador de simulación. No incluye actor, turno, puesto, referencia de coordinación, solicitud, documentación o contacto. UUID correlacionable; historial interno no es anónimo.
+- Reporte por instalación de tres grupos (registros, revisiones, cierres) según fecha de cada suceso; no son conteos de estado actual, tasa de resolución, respuesta real ni tiempos de atención. Grupos positivos de 1–4 se suprimen, cero explícito y >=5 exacto. No hay totales cruzados, desglose por escenario ni datos de eventos individuales. Marcador `simulation_only=true` obligatorio.
+- Exportación JSON mediante POST del mismo origen, sesión confirmada y organización seleccionada; parámetros y respuesta exactos, tamaño acotado, no-store. RPC bloquea ámbito, recalcula y audita la emisión en la misma transacción; fallo de auditoría impide exportar. No se acredita recepción de descarga, ni revocación de copias.
+- La supresión no garantiza anonimización ni evita inferencias por diferencias entre ventanas u otras fuentes. Sin datos reales, llamadas, alertas, despachos, piloto o producción.
+- Pruebas: ventanas independientes, paginación, umbral, ausencia de eventos, proyecciones, aislamiento, suspensión, opt-in, rollback de auditoría, permisos y HTTP origen/parámetros/no-store. CI integral pendiente; F20.05 ampliará contrato y concurrencia.

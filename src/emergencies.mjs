@@ -32,3 +32,20 @@ export function validEmergencyCoordination(x){
  const {state,version,state_at,...event}=x;
  return validEmergencySimulation(event)&&Number.isInteger(version)&&version>=0&&version<=2&&state===emergencyCoordinationStates[version]&&typeof state_at==="string"&&Number.isFinite(Date.parse(state_at))&&Date.parse(state_at)>=Date.parse(event.recorded_at)&&(version!==0||state_at===event.recorded_at);
 }
+
+const emergencyDateOk=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+export function validEmergencyHistory(x){
+ const keys=["event_id","event_kind","event_at","scenario_kind","simulation_only"];
+ return !!x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))&&isUuid(x.event_id)&&emergencyCoordinationStates.includes(x.event_kind)&&emergencyDateOk(x.event_at)&&emergencyScenarioKinds.includes(x.scenario_kind)&&x.simulation_only===true;
+}
+export const emergencyReportKeys=Object.freeze(["closed","registered","reviewed"]);
+export const validEmergencyReportDays=x=>x==="7"||x==="30";
+export function validEmergencyReport(x,org,site,days){
+ const keys=["format","simulation_only","privacy_threshold","organization_id","site_id","days","from_day","to_day","as_of","rows"];
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k))||!isUuid(org)||!isUuid(site)||x.organization_id!==org||x.site_id!==site||x.format!=="vorantheus-emergency-simulation-report-v1"||x.simulation_only!==true||x.privacy_threshold!==5||![7,30].includes(days)||x.days!==days||!emergencyDateOk(x.as_of)||!Array.isArray(x.rows)||x.rows.length!==emergencyReportKeys.length)return false;
+ const date=new Date(x.as_of);
+ if(x.to_day!==date.toISOString().slice(0,10))return false;
+ date.setUTCDate(date.getUTCDate()-days+1);
+ if(x.from_day!==date.toISOString().slice(0,10))return false;
+ return x.rows.every((r,i)=>r&&typeof r==="object"&&!Array.isArray(r)&&Object.keys(r).length===3&&["key","status","count"].every(k=>Object.hasOwn(r,k))&&r.key===emergencyReportKeys[i]&&((r.status==="suppressed"&&r.count===null)||(r.status==="ok"&&Number.isSafeInteger(r.count)&&(r.count===0||r.count>=5))));
+}
