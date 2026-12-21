@@ -2,7 +2,7 @@
 import {redirect} from "next/navigation";
 import {loadContext} from "../../../lib/context";
 import {isUuid} from "../../../identity.mjs";
-import {canManageRules,normalizeRule,validSimulationReceipt} from "../../../automation.mjs";
+import {canManageRules,normalizeRule,validSimulationReceipt,validReviewDecision} from "../../../automation.mjs";
 import type {EvaluationState} from "../../../automation.mjs";
 const field=(f:FormData,k:string)=>{const v=f.get(k);return typeof v==="string"?v:"";};
 function finish(site:string,status:string):never{redirect("/account/automation?"+new URLSearchParams({status,...(isUuid(site)?{site}:{})}));}
@@ -34,4 +34,14 @@ export async function evaluateRule(_previous:EvaluationState,f:FormData):Promise
  if(error?.code==="42501")return {error:"Sin autorización, borrador archivado o módulo de origen deshabilitado."};
  if(error||!Array.isArray(data)||data.length!==1||!validSimulationReceipt(data[0]))return {error:"No se confirmó la simulación. Puedes reintentar la misma solicitud."};
  return {receipt:data[0]};
+}
+
+export async function reviewResult(f:FormData){
+ const {supabase,org,site}=await manager(f),rule=field(f,"rule"),run=field(f,"run"),request=field(f,"request"),decision=field(f,"decision"),after=field(f,"after");
+ if(!isUuid(rule))finish(site,"invalid");
+ const result=(status:string):never=>redirect("/account/automation/results?"+new URLSearchParams({site,rule,status,...(isUuid(after)?{after}:{})}));
+ if(!isUuid(run)||!isUuid(request)||!validReviewDecision(decision)||field(f,"confirm")!=="yes")result("invalid");
+ const {data,error}=await supabase.rpc("review_automation_result",{p_org:org,p_site:site,p_rule:rule,p_run:run,p_request:request,p_decision:decision});
+ if(error?.code==="42501")redirect("/account?status=forbidden");
+ result(error?.code==="23505"?"conflict":error?.code==="22023"?"invalid":error||!isUuid(data)?"failed":"reviewed");
 }
