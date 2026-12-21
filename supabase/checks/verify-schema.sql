@@ -91,7 +91,9 @@ declare
     'sv_private.parcel_delivery_authorizations',
     'sv_private.emergency_coordination_points',
     'sv_private.emergency_simulated_events',
-    'sv_private.emergency_simulation_transitions'
+    'sv_private.emergency_simulation_transitions',
+    'sv_private.prepayroll_periods',
+    'sv_private.prepayroll_period_days'
   ];
   item text;
   relation oid;
@@ -285,7 +287,10 @@ begin
     ('public.list_emergency_simulation_coordination(uuid,uuid,uuid,text)','authenticated'),
     ('public.list_emergency_simulation_history(uuid,uuid,integer,timestamptz,uuid,text)','authenticated'),
     ('public.get_emergency_simulation_report(uuid,uuid,integer)','authenticated'),
-    ('public.export_emergency_simulation_report(uuid,uuid,integer)','authenticated')
+    ('public.export_emergency_simulation_report(uuid,uuid,integer)','authenticated'),
+    ('public.create_prepayroll_period(uuid,date,date,uuid)','authenticated'),
+    ('public.retire_prepayroll_period(uuid,uuid)','authenticated'),
+    ('public.list_prepayroll_periods(uuid,uuid,text)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -296,5 +301,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 85 as expected_rls_tables, 161 as checked_rpc_permissions;
+select 'PASS' as result, 87 as expected_rls_tables, 164 as checked_rpc_permissions;
 commit;

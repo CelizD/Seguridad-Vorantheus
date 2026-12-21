@@ -346,7 +346,10 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contratos y controles](docs/F20/03-coordinacion-simulada.md). Migración 086; revisión y cierre administrativos, estado derivado de transiciones inmutables, control de versión e idempotencia, alcance por instalación y auditoría. Sin asistencia ni alertas reales. Integrada; CI #394 aprobado.
 
 ### F20.04 — Historial, privacidad y reportes autorizados
-[Controles y privacidad](docs/F20/04-historial-reportes.md). Migración 087; historial de sucesos simulados por ventanas UTC, reporte agregado con supresión de grupos pequeños y exportación JSON auditada. Integrada; CI #397 aprobado.
+[Controles y privacidad](docs/F20/04-historial-reportes.md). Migración 087; historial de sucesos simulados por ventanas UTC, reporte agregado con supresión de grupos pequeños y exportación JSON auditada. Integrada; CI #397/#398 aprobados.
 
 ### F20.05 — Auditoría integral y puerta de cierre
-[Matriz de aceptación y riesgos](docs/F20/05-auditoria-cierre.md). Contrato de 11 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro escenarios concurrentes. Validación pendiente; no habilita emergencias reales, piloto ni producción.
+[Matriz de aceptación y riesgos](docs/F20/05-auditoria-cierre.md). Contrato de 11 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro escenarios concurrentes. Cierre técnico sandbox acreditado (PR #100, CI #400/#401); no habilita emergencias reales, piloto ni producción.
+
+### F21.01 — Fundamentos de Prenómina
+[Alcance y controles](docs/F21/01-fundamentos-prenomina.md). Migración 088; módulo opt-in, periodos borrador por empresa no solapados, retiro idempotente, acceso administrativo restringido y auditoría atómica. Sin datos de empleados, cálculo monetario, dispersión ni nómina fiscal. En validación.
