@@ -290,7 +290,8 @@ begin
     ('public.export_emergency_simulation_report(uuid,uuid,integer)','authenticated'),
     ('public.create_prepayroll_period(uuid,date,date,uuid)','authenticated'),
     ('public.retire_prepayroll_period(uuid,uuid)','authenticated'),
-    ('public.list_prepayroll_periods(uuid,uuid,text)','authenticated')
+    ('public.list_prepayroll_periods(uuid,uuid,text)','authenticated'),
+    ('public.list_prepayroll_consolidation(uuid,uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -301,5 +302,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 87 as expected_rls_tables, 164 as checked_rpc_permissions;
+select 'PASS' as result, 87 as expected_rls_tables, 165 as checked_rpc_permissions;
 commit;

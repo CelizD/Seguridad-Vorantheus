@@ -352,4 +352,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y riesgos](docs/F20/05-auditoria-cierre.md). Contrato de 11 RPC, pruebas integrales de reversión, reintentos, privacidad, suspensión y cuatro escenarios concurrentes. Cierre técnico sandbox acreditado (PR #100, CI #400/#401); no habilita emergencias reales, piloto ni producción.
 
 ### F21.01 — Fundamentos de Prenómina
-[Alcance y controles](docs/F21/01-fundamentos-prenomina.md). Migración 088; módulo opt-in, periodos borrador por empresa no solapados, retiro idempotente, acceso administrativo restringido y auditoría atómica. Sin datos de empleados, cálculo monetario, dispersión ni nómina fiscal. En validación.
+[Alcance y controles](docs/F21/01-fundamentos-prenomina.md). Migración 088; módulo opt-in, periodos borrador por empresa no solapados, retiro idempotente, acceso administrativo restringido y auditoría atómica. Sin datos de empleados, cálculo monetario, dispersión ni nómina fiscal. Integrada; CI #403/#404 aprobados.
+
+### F21.02 — Consolidación de asistencia, turnos e incidencias operativas
+[Contratos y controles](docs/F21/02-consolidacion-asistencia.md). Migración 089; proyección provisional por turno/periodo, minutos observados solo con marcas oficiales válidas, manejo de faltantes, revisión, ausencia y sustitución, paginación y privacidad. Sin cálculo salarial ni exportación. En validación.

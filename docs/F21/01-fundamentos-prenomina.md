@@ -1,6 +1,6 @@
 # F21.01 — Fundamentos de Prenómina
 
-Estado: en validación, únicamente sandbox. No se trata de nómina fiscal ni de un cálculo salarial, y no se autorizan pagos, CFDI, dispersión bancaria ni integraciones externas.
+Estado: integrado mediante PR #101, CI #403/#404 aprobados; únicamente sandbox. No se trata de nómina fiscal ni de un cálculo salarial, y no se autorizan pagos, CFDI, dispersión bancaria ni integraciones externas.
 
 ## Contrato
 
@@ -14,7 +14,7 @@ Estado: en validación, únicamente sandbox. No se trata de nómina fiscal ni de
 
 ## Validación
 
-Migración 088 tras 087. Pruebas SQL con datos ficticios: activación, roles y permisos, aislamiento, rangos inválidos, no solapamiento, contigüidad, reintentos, historial, suspensión, desactivación, minimización, rollback de auditoría y reservas. Catálogo y etiquetas de módulo, pruebas del dominio y verificación de esquema actualizadas. CI completo pendiente; las pruebas de carreras dedicadas y de integración de datos operativos deberán acreditarse en incrementos posteriores.
+Migración 088 tras 087. Pruebas SQL con datos ficticios: activación, roles y permisos, aislamiento, rangos inválidos, no solapamiento, contigüidad, reintentos, historial, suspensión, desactivación, minimización, rollback de auditoría y reservas. Catálogo y etiquetas de módulo, pruebas del dominio y verificación de esquema actualizadas. CI #403 del PR y #404 posterior a fusión aprobados (143/143 pruebas, regresión SQL y verificación de permisos); las pruebas de carreras dedicadas y de integración de datos operativos deberán acreditarse en incrementos posteriores.
 
 ## Secuencia propuesta
 
