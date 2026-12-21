@@ -71,6 +71,7 @@ declare
     'sv_private.automation_rules',
     'sv_private.automation_simulations',
     'sv_private.automation_reviews',
+    'sv_private.integration_drafts',
     'sv_private.communication_channels',
     'sv_private.communication_messages',
     'sv_private.communication_read_receipts',
@@ -220,7 +221,10 @@ begin
     ('public.evaluate_automation_rule(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.list_automation_results(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.review_automation_result(uuid,uuid,uuid,uuid,uuid,text)','authenticated'),
-    ('public.automation_history(uuid,uuid,date,date,text,uuid)','authenticated')
+    ('public.automation_history(uuid,uuid,date,date,text,uuid)','authenticated'),
+    ('public.create_integration_draft(uuid,uuid,uuid,text,text,text,text)','authenticated'),
+    ('public.archive_integration_draft(uuid,uuid,uuid)','authenticated'),
+    ('public.list_integration_drafts(uuid,uuid,text)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
