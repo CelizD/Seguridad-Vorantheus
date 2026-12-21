@@ -23,7 +23,7 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
-  const guardPage=["/guard","/guard/","/guard/shifts","/guard/shifts/","/guard/instructions","/guard/instructions/","/guard/logbook","/guard/logbook/","/guard/visitors","/guard/visitors/","/guard/patrols","/guard/patrols/"].includes(url.pathname)||/^\/guard\/patrols\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/?$/i.test(url.pathname);
+  const guardPage=["/guard","/guard/","/guard/shifts","/guard/shifts/","/guard/instructions","/guard/instructions/","/guard/logbook","/guard/logbook/","/guard/visitors","/guard/visitors/","/guard/incidents","/guard/incidents/","/guard/patrols","/guard/patrols/"].includes(url.pathname)||/^\/guard\/patrols\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/?$/i.test(url.pathname);
   if(request.mode==="navigate"&&guardPage){
     // HTTP errors and redirects are NOT offline: respect the server's authorization decision.
     event.respondWith(fetch(request,{cache:"no-store"}).catch(async()=>{
