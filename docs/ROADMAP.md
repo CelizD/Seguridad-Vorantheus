@@ -69,6 +69,16 @@
 | F09.04 | Evidencias e historial (CI #172/#173/#174) |
 | F09.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #175/#176/#177) |
 
+### F10 — Formularios configurables
+
+| Incremento | Alcance |
+| --- | --- |
+| F10.01 | Motor de formularios y plantillas versionadas |
+| F10.02 | Captura operativa de respuestas y registros inmutables |
+| F10.03 | Asignación y distribución de formularios |
+| F10.04 | Consulta, evidencias y exportación autorizada |
+| F10.05 | Auditoría integral y cierre técnico sandbox |
+
 ## Fase 3 (5 módulos)
 
 14 Activos y mercancías; 15 Paquetería; 19 Emergencias; 28 Prenómina; 29 Administración comercial completa.
