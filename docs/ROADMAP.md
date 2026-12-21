@@ -99,15 +99,15 @@
 | F12.04 | Seguimiento, historial y reportes autorizados (CI #234/#235) |
 | F12.05 | Auditoría integral y cierre técnico sandbox (CI #239/#240/#241) |
 
-### F13 — Pánico (secuencia propuesta, sólo sandbox hasta validación)
+### F13 — Pánico (puerta de cierre técnico, sólo simulacros)
 
 | Incremento | Alcance |
 | --- | --- |
 | F13.01 | Fundamentos, simulacros opt-in y registro privado (CI #242/#243) |
 | F13.02 | Flujo de atención de simulacros: recepción, reconocimiento humano y cierre (CI #245/#246) |
 | F13.03 | Escalamiento y seguimiento de pruebas, revisión independiente y cierre condicionado (CI #248/#249) |
-| F13.04 | Historial y métricas de simulacros, exportación agregada y privacidad |
-| F13.05 | Auditoría, pruebas de fallos y decisión de piloto (no activación automática) |
+| F13.04 | Historial y métricas de simulacros, exportación agregada y privacidad (CI #251/#252) |
+| F13.05 | Auditoría, pruebas de fallos y cierre técnico sandbox condicionado a CI y fusión (piloto no autorizado) |
 
 ## Fase 3 (5 módulos)
 
