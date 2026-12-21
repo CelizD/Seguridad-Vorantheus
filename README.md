@@ -133,3 +133,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F07.04 — Ausencias administrativas
 [Registro, alertas en panel y cobertura proyectada](docs/F07/04-ausencias.md). Migración 028; las marcas oficiales de asistencia conservan prioridad.
+
+### F07.05 — Auditoría integral de cobertura
+[Matriz de aceptación y puerta de cierre](docs/F07/05-auditoria-cierre.md). Pruebas transversales y de permisos; validación pendiente del CI.
