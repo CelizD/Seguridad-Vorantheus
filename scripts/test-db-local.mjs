@@ -86,7 +86,9 @@ try {
     "tests/sql/f09_contract.sql",
     "tests/sql/f09_integral.sql",
     "supabase/migrations/202612200037_form_templates.sql",
+    "supabase/migrations/202612200038_form_responses.sql",
     "tests/sql/form_templates.sql",
+    "tests/sql/form_responses.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

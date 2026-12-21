@@ -60,6 +60,7 @@ declare
     'sv_private.supervision_finding_photos',
     'sv_private.form_templates',
     'sv_private.form_template_versions',
+    'sv_private.form_responses',
     'sv_private.visitor_visits',
     'sv_private.work_shifts'
   ];
@@ -143,7 +144,8 @@ begin
     ('public.publish_form_template(uuid,uuid,uuid,integer)','authenticated'),
     ('public.list_form_templates(uuid,uuid,text)','authenticated'),
     ('public.get_form_template(uuid,uuid,uuid,integer)','authenticated'),
-    ('public.validate_form_preview(uuid,uuid,uuid,integer,jsonb)','authenticated')
+    ('public.validate_form_preview(uuid,uuid,uuid,integer,jsonb)','authenticated'),
+    ('public.submit_form_response(uuid,uuid,uuid,uuid,uuid,jsonb)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -154,5 +156,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 58 as expected_rls_tables, 60 as checked_rpc_permissions;
+select 'PASS' as result, 59 as expected_rls_tables, 61 as checked_rpc_permissions;
 commit;
