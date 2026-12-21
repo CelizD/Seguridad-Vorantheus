@@ -12,6 +12,6 @@ Previo: F09 integrada y cerrada para sandbox con CI #175–#178 aprobados.
 
 ## Validación
 
-Migración 037 después de 036. Tests JS y PostgreSQL/PGlite de tipos, esquema malformado, duplicados, vista previa, versiones, permisos, revocación y auditoría. Smoke web de ruta protegida. CI y staging Auth real pendientes; prueba de concurrencia independiente se reserva para cierre.
+Migración 037 después de 036. Tests JS y PostgreSQL/PGlite de tipos, esquema malformado, duplicados, vista previa, versiones, permisos, revocación y auditoría. Smoke web de ruta protegida. CI #181 y #182 aprobados; integrada por PR #44. Staging Auth real pendiente; prueba de concurrencia independiente se reserva para cierre.
 
 Sin captura persistente de respuestas, asignaciones, evidencias, exportación ni modo offline hasta los incrementos siguientes. No autoriza piloto ni producción.

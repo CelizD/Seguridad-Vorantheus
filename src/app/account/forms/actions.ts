@@ -43,3 +43,17 @@ export async function publishTemplate(f:FormData){
  if(error?.code==="42501")redirect("/account?status=forbidden");
  finish(site,template,status(error?.code,"published"));
 }
+
+export type CaptureState={status:"idle"|"invalid"|"forbidden"|"conflict"|"failed"|"selection"|"submitted";responseId?:string;submittedAt?:string};
+export async function submitResponse(_previous:CaptureState,f:FormData):Promise<CaptureState>{
+ const {selected,supabase}=await loadContext(),site=field(f,"site"),template=field(f,"template"),version=field(f,"version_id"),request=field(f,"request_id"),raw=field(f,"answers");
+ if(!selected||!["owner","admin","supervisor"].includes(selected.role))return {status:"forbidden"};
+ if(selected.id!==field(f,"organization"))return {status:"selection"};
+ if(![site,template,version,request].every(isUuid)||field(f,"confirm")!=="yes"||new TextEncoder().encode(raw).length>48000)return {status:"invalid"};
+ let answers:unknown;try{answers=JSON.parse(raw);}catch{return {status:"invalid"};}
+ if(!answers||typeof answers!=="object"||Array.isArray(answers))return {status:"invalid"};
+ const {data,error}=await supabase.rpc("submit_form_response",{p_org:selected.id,p_site:site,p_template:template,p_version:version,p_request:request,p_answers:answers});
+ if(error)return {status:error.code==="42501"?"forbidden":error.code==="22023"?"invalid":error.code==="23505"?"conflict":"failed"};
+ if(!data||typeof data.response_id!=="string"||!isUuid(data.response_id)||typeof data.submitted_at!=="string"||data.version_id!==version)return {status:"failed"};
+ return {status:"submitted",responseId:data.response_id,submittedAt:data.submitted_at};
+}
