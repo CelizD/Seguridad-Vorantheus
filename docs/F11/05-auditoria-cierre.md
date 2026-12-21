@@ -1,6 +1,6 @@
 # F11.05 — Auditoría integral y puerta de cierre de F11
 
-Estado: candidato a cierre técnico sandbox, sujeto a los CI y fusión de F11.05. No autoriza piloto ni producción.
+Estado: F11 cerrada técnicamente para sandbox. No autoriza piloto ni producción.
 
 F11.04: [PR #52](https://github.com/CelizD/Seguridad-Vorantheus/pull/52), [CI #218](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50750408108), [CI #219](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50750416921), integrado en `8622ee928fa138bc4341ccacdb3ae940d685fbad`.
 
@@ -27,3 +27,8 @@ F11.04: [PR #52](https://github.com/CelizD/Seguridad-Vorantheus/pull/52), [CI #2
 1. Aprobar domain y postgres de F11.05, incluidas las cinco carreras y regresiones.
 2. Fusionar y aprobar CI de main posterior, registrar SHA y ejecuciones en acta.
 3. Cerrar sólo para sandbox; mantener pendientes de piloto. Siguiente módulo del roadmap: vehículos (F12).
+
+## Acta de cierre
+- [PR #53](https://github.com/CelizD/Seguridad-Vorantheus/pull/53) fusionado: `81b4f56651c0a637c4c398016d980c9a4672f769`.
+- [CI #221 push](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50751308759), [CI #222 PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50751325388), [CI #223 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50751935209): domain y postgres aprobados, incluyendo cinco carreras independientes, contrato de seguridad y rollback integral.
+- Puerta técnica cumplida exclusivamente para sandbox. Mantener pendientes de piloto y producción.

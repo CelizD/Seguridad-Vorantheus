@@ -79,7 +79,7 @@
 | F10.04 | Consulta, evidencias y exportación autorizada (CI #195/#196) |
 | F10.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #201/#202/#203) |
 
-### F11 — Prerregistro de visitantes
+### F11 — Prerregistro de visitantes (cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
@@ -87,7 +87,7 @@
 | F11.02 | Referencias de invitación revocables y consulta operativa |
 | F11.03 | Validación de llegada y vínculo transaccional con registro de visitantes |
 | F11.04 | Historial, seguimiento y reportes autorizados |
-| F11.05 | Auditoría integral y cierre técnico sandbox |
+| F11.05 | Auditoría integral y cierre técnico sandbox (CI #221/#222/#223) |
 
 ## Fase 3 (5 módulos)
 
