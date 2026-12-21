@@ -42,7 +42,7 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000091'
 do $$
 declare a uuid:=current_setting('hp.a')::uuid;si uuid:=current_setting('hp.site')::uuid;p uuid:=current_setting('hp.post')::uuid;
  g uuid:='00000000-0000-4000-8000-000000000093'; b uuid:='00000000-0000-4000-8000-000000000094';
- t timestamp:=date_trunc('hour',clock_timestamp() at time zone 'UTC'); slot timestamp:=t+interval '1 hour';s uuid;f uuid;r uuid;
+ t timestamp:=clock_timestamp() at time zone 'UTC'; slot timestamp:=date_trunc('hour',t)+interval '1 hour';s uuid;f uuid;r uuid;
 begin
  perform public.upsert_personnel_profile(a,g,'HP-93','Guard Fictitious');perform public.set_personnel_post(a,g,p,true);
  perform public.upsert_personnel_profile(a,b,'HP-94','Second Guard');perform public.set_personnel_post(a,b,p,true);
