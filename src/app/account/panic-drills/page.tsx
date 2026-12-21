@@ -25,6 +25,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  if(d.error?.code==="42501")redirect("/account?status=forbidden");if(d.error||p.error)throw Error("Could not load drills");rows=d.data??[];posts=p.data??[];}
  const href=(n:number)=>"/account/panic-drills?"+new URLSearchParams({site:site?.id??"",state:filter,page:String(n)});
  return <AdminShell title="Gestión de simulacros" description={selected.name+" · Sólo entrenamiento. No envía alertas reales ni solicita ayuda."} email={user.email??""}>
+ <nav className="section-nav"><Link className="nav-link" href={"/account/panic-drills/reports"+(site?"?site="+site.id:"")}>Historial y métricas</Link></nav>
  <p className="notice">Un registro pendiente sólo acredita almacenamiento. El reconocimiento requiere una acción humana. Actualiza la consulta manualmente; no hay recepción en tiempo real.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Estado<select name="state" defaultValue={filter}>{Object.entries(DRILL_STATUSES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><button className="secondary">Actualizar bandeja</button></form></section>

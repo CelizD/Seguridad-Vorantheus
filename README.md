@@ -224,4 +224,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F13.03 — Escalamiento y seguimiento de simulacros
 
-[Guía y límites](docs/F13/03-escalamiento-simulacros.md). Migración 054; escalamiento interno por rol, revisión independiente, cierre condicionado y concurrencia. Sin avisos ni destinos reales. Pendiente CI.
+[Guía y límites](docs/F13/03-escalamiento-simulacros.md). Migración 054; escalamiento interno por rol, revisión independiente, cierre condicionado y concurrencia. Sin avisos ni destinos reales. Integrada; CI #248/#249 aprobados.
+
+### F13.04 — Historial, métricas y privacidad
+
+[Guía y límites](docs/F13/04-historial-metricas.md). Migración 055; historial por periodo/puesto, métricas de entrenamiento y exportación agregada auditada sólo owner/admin, sin filas individuales. Pendiente CI.

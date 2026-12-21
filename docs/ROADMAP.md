@@ -105,8 +105,8 @@
 | --- | --- |
 | F13.01 | Fundamentos, simulacros opt-in y registro privado (CI #242/#243) |
 | F13.02 | Flujo de atención de simulacros: recepción, reconocimiento humano y cierre (CI #245/#246) |
-| F13.03 | Escalamiento y seguimiento de pruebas, revisión independiente y cierre condicionado |
-| F13.04 | Historial y métricas de simulacros, revisión de privacidad |
+| F13.03 | Escalamiento y seguimiento de pruebas, revisión independiente y cierre condicionado (CI #248/#249) |
+| F13.04 | Historial y métricas de simulacros, exportación agregada y privacidad |
 | F13.05 | Auditoría, pruebas de fallos y decisión de piloto (no activación automática) |
 
 ## Fase 3 (5 módulos)
