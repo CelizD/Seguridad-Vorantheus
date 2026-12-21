@@ -20,6 +20,7 @@ function time(v,zone){if(v==null)return "—";const d=new Date(v);if(!Number.isF
 const attendanceLabels={in:"Entrada",out:"Salida"},locLabels={not_configured:"Sin referencia",missing:"Sin ubicación",inside:"Dentro",outside:"Fuera",uncertain:"Imprecisa"},srcLabels={online:"En línea",offline_reviewed:"Diferida/revisada"},catLabels={routine:"Rutina",observation:"Observación",handover_note:"Nota de relevo",access:"Acceso",property:"Propiedad",safety:"Seguridad",other:"Otro"},sevLabels={low:"Baja",medium:"Media",high:"Alta"},statusLabels={open:"Abierto",in_review:"En revisión",resolved:"Resuelto",completed:"Completado",incomplete:"Incompleto"};
 export async function buildHandoverMaster(m){
  if(!m||!isUuid(m.handover_id)||!isUuid(m.shift_id)||!Array.isArray(m.participants)||m.participants.length!==2||m.participants[0]?.side!=="outgoing"||m.participants[1]?.side!=="incoming"||!Array.isArray(m.attendance)||m.attendance.length!==2||!Array.isArray(m.logbook)||m.logbook.length>150||!Array.isArray(m.incidents)||m.incidents.length>100||!Array.isArray(m.patrols)||m.patrols.length>100)throw Error("Invalid master manifest");
+ if(m.participants[0].shift_id!==m.shift_id||!isUuid(m.participants[1].shift_id)||m.participants[1].shift_id===m.shift_id||m.attendance[0]?.kind!=="in"||m.attendance[1]?.kind!=="out"||!Number.isFinite(Date.parse(m.attendance[0].recorded_at))||!Number.isFinite(Date.parse(m.attendance[1].recorded_at))||Date.parse(m.attendance[1].recorded_at)<Date.parse(m.attendance[0].recorded_at))throw Error("Invalid shift or attendance identity");
  for(const k of ["logbook_count","open_visitor_count","open_incident_count","visitors_in","visitors_out"])if(!Number.isSafeInteger(m[k])||m[k]<0)throw Error("Invalid count");
  const doc=await PDFDocument.create(),regular=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold),zone=m.time_zone;
  doc.setTitle("Informe maestro "+m.shift_id);doc.setAuthor("Seguridad Vorantheus");doc.setSubject("Turno y relevo operativo");
@@ -46,7 +47,7 @@ export async function buildHandoverMaster(m){
   const jpg=Buffer.from(p.jpeg_b64,"base64");if(jpg.length<100||jpg.length>MAX_EVIDENCE_BYTES||digestBytes(jpg)!==p.photo_sha256)throw Error("Photo integrity");
   newPage();section(p.side==="outgoing"?"Guardia saliente":"Guardia entrante");field("Operador",p.name);field("Turno",p.shift_id);
   field("Firma confirmada",time(p.signed_at,zone));field("Foto confirmada",time(p.uploaded_at,zone)+" · "+p.redactions+" zonas ocultadas");
-  ensure(250);const photo=await doc.embedJpg(jpg),scale=Math.min(535/photo.width,195/photo.height);
+  ensure(250);const photo=await doc.embedJpg(Uint8Array.from(jpg)),scale=Math.min(535/photo.width,195/photo.height);
   page.drawImage(photo,{x:30+(535-photo.width*scale)/2,y:y-205,width:photo.width*scale,height:photo.height*scale});y-=220;
   block(signatureConsent(p.side),{size:10});
   ensure(120);const w=535,h=96,base=y-h;

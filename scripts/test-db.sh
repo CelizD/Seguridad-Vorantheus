@@ -43,3 +43,6 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200018_hand
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/handover_signatures.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200019_handover_master_report.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/handover_master.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200020_handover_master_scope_lock.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f05_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f05_integral.sql
