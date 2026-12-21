@@ -100,6 +100,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200050_vehi
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200051_vehicle_export_integrity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200052_panic_drills.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200053_panic_drill_management.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200054_panic_drill_followups.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_templates.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_responses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_distribution.sql
@@ -120,6 +121,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f12_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f12_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/panic_drills.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/panic_drill_management.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/panic_drill_followups.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -134,3 +136,5 @@ bash scripts/test-db-vehicle-movements-concurrency.sh
 bash scripts/test-db-vehicle-access-concurrency.sh
 
 bash scripts/test-db-panic-drill-concurrency.sh
+
+bash scripts/test-db-panic-followup-concurrency.sh
