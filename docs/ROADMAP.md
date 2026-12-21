@@ -63,7 +63,7 @@
 
 | Incremento | Alcance |
 | --- | --- |
-| F09.01 | Registro de supervisiones por instalación y checklist fijo |
+| F09.01 | Registro de supervisiones por instalación y checklist fijo (CI #163/#164/#165) |
 | F09.02 | Planificación y seguimiento de visitas |
 | F09.03 | Hallazgos y acciones correctivas |
 | F09.04 | Evidencias e historial |
