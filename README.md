@@ -367,4 +367,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz y riesgos residuales](docs/F21/05-auditoria-cierre.md). Migración 092; invariantes defensivos de decisión, consistencia de bloqueadores, caducidad explícita por límite, contrato de 11 RPC y pruebas integrales y concurrentes. Cierre técnico backend/sandbox acreditado (PR #105; CI #427/#428 y main #429 aprobados). Sin autorización de producción, pago, cálculo fiscal ni datos reales.
 
 ### F22.01 — Fundamentos de administración comercial
-[Contrato y alcance](docs/F22/01-fundamentos-comerciales.md). Migración 093; catálogo de referencias por cliente, módulo opt-in, permisos, retiro inmutable, idempotencia y auditoría transaccional. Backend sandbox en validación; sin cotizaciones vinculantes, datos fiscales, facturación, cobro ni integraciones reales.
+[Contrato y alcance](docs/F22/01-fundamentos-comerciales.md). Migración 093; catálogo de referencias por cliente, módulo opt-in, permisos, retiro inmutable, idempotencia y auditoría transaccional. Backend sandbox integrado (PR #106; CI #433/#434 y main #435); sin cotizaciones vinculantes, datos fiscales, facturación, cobro ni integraciones reales.
+
+### F22.02 — Borradores versionados de propuestas comerciales
+[Contrato y límites](docs/F22/02-propuestas-versionadas.md). Migración 094; simulación de una referencia de servicio, aritmética entera, historial inmutable, versiones con concurrencia optimista, auditoría atómica. En validación, sin obligaciones, envío, facturación, cobro ni datos reales.
