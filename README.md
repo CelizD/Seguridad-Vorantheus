@@ -216,4 +216,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F13.01 — Fundamentos de pánico (sólo simulacros)
 
-[Guía y límites](docs/F13/01-fundamentos-panico.md). Migración 052; módulo `panic_drills` deshabilitado por defecto, registro explícito de entrenamiento, recibo sin despacho, trazabilidad y consulta por instalación. Sin botón de pánico real, notificaciones o servicios de emergencia. Pendiente CI.
+[Guía y límites](docs/F13/01-fundamentos-panico.md). Migración 052; módulo `panic_drills` deshabilitado por defecto, registro explícito de entrenamiento, recibo sin despacho, trazabilidad y consulta por instalación. Sin botón de pánico real, notificaciones o servicios de emergencia. Integrada; CI #242/#243 aprobados.
+
+### F13.02 — Recepción y gestión de simulacros
+
+[Guía y límites](docs/F13/02-gestion-simulacros.md). Migración 053; bandeja por instalación, reconocimiento humano explícito y cierre auditado, sin despacho real. Pendiente CI.

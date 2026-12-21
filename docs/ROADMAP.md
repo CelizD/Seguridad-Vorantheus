@@ -103,8 +103,8 @@
 
 | Incremento | Alcance |
 | --- | --- |
-| F13.01 | Fundamentos, simulacros opt-in y registro privado |
-| F13.02 | Flujo de atención de simulacros: recepción y reconocimiento humano |
+| F13.01 | Fundamentos, simulacros opt-in y registro privado (CI #242/#243) |
+| F13.02 | Flujo de atención de simulacros: recepción, reconocimiento humano y cierre |
 | F13.03 | Escalamiento y seguimiento de pruebas, sin destinos reales |
 | F13.04 | Historial y métricas de simulacros, revisión de privacidad |
 | F13.05 | Auditoría, pruebas de fallos y decisión de piloto (no activación automática) |

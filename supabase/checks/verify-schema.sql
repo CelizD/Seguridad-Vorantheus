@@ -69,6 +69,7 @@ declare
     'sv_private.vehicles',
     'sv_private.vehicle_movements',
     'sv_private.panic_drills',
+    'sv_private.panic_drill_events',
     'sv_private.work_shifts'
   ];
   item text;
@@ -189,7 +190,9 @@ begin
     ('public.report_vehicle_movements(uuid,uuid,date,date,uuid,text,text,text,integer)','authenticated'),
     ('public.export_vehicle_movements(uuid,uuid,date,date,uuid,text,text,text)','authenticated'),
     ('public.record_panic_drill(uuid,uuid,uuid,text,boolean)','authenticated'),
-    ('public.list_panic_drills(uuid,uuid,integer)','authenticated')
+    ('public.list_panic_drills(uuid,uuid,integer)','authenticated'),
+    ('public.list_panic_drill_queue(uuid,uuid,text,integer)','authenticated'),
+    ('public.transition_panic_drill(uuid,uuid,uuid,uuid,text,text,text,text,boolean)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -200,5 +203,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 66 as expected_rls_tables, 98 as checked_rpc_permissions;
+select 'PASS' as result, 67 as expected_rls_tables, 100 as checked_rpc_permissions;
 commit;
