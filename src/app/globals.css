@@ -27,3 +27,23 @@ textarea:focus-visible{outline:3px solid #55b5bf;outline-offset:2px}
 .instruction-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:15px;background:#f7fafb;border:1px solid var(--line);border-radius:8px;max-width:100%;font-size:.95rem}
 .instruction-pagination{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0;font-size:.86rem;color:var(--muted)}
 .instruction-ack{margin-top:0}.instruction-confirmed{color:#15634c;font-size:.85rem}
+
+/* F17.03 — responsive indicator dashboard; native visual meters retain textual values. */
+.indicator-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:20px 0}
+.indicator-kpi{display:grid;align-content:start;gap:12px}
+.indicator-kpi>.muted{margin:0;font-size:.82rem}
+.indicator-kpi h2{font-size:1.08rem;line-height:1.4}
+.indicator-value{font-size:clamp(1.7rem,3vw,2.65rem);line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.035em}
+.indicator-kpi details{border-top:1px solid var(--line);padding-top:12px;font-size:.85rem}
+.indicator-kpi details p{padding-top:8px;color:var(--muted)}
+.indicator-trend{margin:20px 0}
+.indicator-table{min-width:560px;font-variant-numeric:tabular-nums}
+.indicator-table th[scope="row"]{background:transparent;color:var(--ink);font-weight:600;font-size:.85rem;letter-spacing:0;text-transform:none}
+.indicator-table td,.indicator-table th{vertical-align:middle}
+.indicator-current{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.indicator-bar{display:grid;grid-template-columns:minmax(90px,1fr) 78px;align-items:center;gap:12px;min-width:185px}
+.indicator-bar strong{text-align:right;white-space:nowrap}
+.indicator-bar progress{appearance:none;width:100%;height:10px;overflow:hidden;border:0;border-radius:12px;background:#dfebed;accent-color:var(--accent)}
+.indicator-bar progress::-webkit-progress-bar{background:#dfebed}
+.indicator-bar progress::-webkit-progress-value{background:var(--accent)}
+.indicator-bar progress::-moz-progress-bar{background:var(--accent)}

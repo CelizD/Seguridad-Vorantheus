@@ -74,11 +74,13 @@ end $$;
 -- Source and organization gates; a live, in-progress run is not in the denominator.
 do $$ begin
  begin perform public.get_indicator_values(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Guard can read indicators';exception when insufficient_privilege then null;end;
+ begin perform public.get_indicator_dashboard(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Guard can read dashboard';exception when insufficient_privilege then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000091',true);
 do $$ declare a uuid:=current_setting('hp.a')::uuid;s uuid:=current_setting('hp.site')::uuid;
 begin
  begin perform public.get_indicator_values(a,s,7);raise exception 'Disabled module';exception when insufficient_privilege then null;end;
+ begin perform public.get_indicator_dashboard(a,s,7);raise exception 'Disabled dashboard';exception when insufficient_privilege then null;end;
  update public.organization_modules set enabled=true where organization_id=a and module_key in ('indicators','monitoring');
  update public.organization_modules set enabled=false where organization_id=a and module_key='equipment';
 end $$;
@@ -92,6 +94,11 @@ begin
  if (select count(*) from jsonb_object_keys(j))<>5 or exists(select 1 from jsonb_array_elements(j->'rows') x where (select count(*) from jsonb_object_keys(x))<>10 or x ?| array['user_id','site_id','organization_id','post_id','asset_id','run_id']) then raise exception 'Private projection';end if;
  begin perform public.get_indicator_values(a,s,null);raise exception 'Null window';exception when invalid_parameter_value then null;end;
  begin perform public.get_indicator_values(a,s,31);raise exception 'Unbounded window';exception when invalid_parameter_value then null;end;
+ begin perform public.get_indicator_dashboard(a,s,31);raise exception 'Unbounded dashboard';exception when invalid_parameter_value then null;end;
+ begin perform public.get_indicator_dashboard(a,current_setting('hp.bsite')::uuid,7);raise exception 'Foreign dashboard site';exception when insufficient_privilege then null;end;
+ begin perform public.get_indicator_dashboard(current_setting('hp.b')::uuid,current_setting('hp.bsite')::uuid,7);raise exception 'Foreign dashboard tenant';exception when insufficient_privilege then null;end;
+ j:=public.get_indicator_dashboard(a,s,7);
+ if jsonb_array_length(j->'patrol_daily')<>7 or exists(select 1 from jsonb_array_elements(j->'patrol_daily') x where x->>'status'<>'no_data' or x->'value'<>'null' or x->>'denominator'<>'0') then raise exception 'In-progress daily projection %',j;end if;
  begin perform public.get_indicator_values(a,s,0);raise exception 'Zero window';exception when invalid_parameter_value then null;end;
  begin perform public.get_indicator_values(a,current_setting('hp.bsite')::uuid,7);raise exception 'Foreign site';exception when insufficient_privilege then null;end;
  begin perform public.get_indicator_values(current_setting('hp.b')::uuid,current_setting('hp.bsite')::uuid,7);raise exception 'Foreign tenant';exception when insufficient_privilege then null;end;
@@ -141,31 +148,51 @@ begin
  if not exists(select 1 from jsonb_array_elements(j->'rows') x where x->>'metric_key'='patrol_completion_pct' and (x->>'value')::numeric=66.67 and x->>'numerator'='2' and x->>'denominator'='3') then raise exception '7-day inclusive boundary and rounding %',j;end if;
  j:=public.get_indicator_values(a,s,30);
  if not exists(select 1 from jsonb_array_elements(j->'rows') x where x->>'metric_key'='patrol_completion_pct' and (x->>'value')::numeric=75 and x->>'numerator'='3' and x->>'denominator'='4') or (j->>'to_day')::date-(j->>'from_day')::date<>29 then raise exception '30-day scope %',j;end if;
+ -- F17.03: period summary and all days derive from the same bounded cohort, not a mean of days.
+ j:=public.get_indicator_dashboard(a,s,7);
+ if j->'snapshot' is distinct from public.get_indicator_values(a,s,7) or (select count(*) from jsonb_object_keys(j))<>2 or jsonb_array_length(j->'patrol_daily')<>7 then raise exception 'Inconsistent dashboard summary %',j;end if;
+ if exists(select 1 from jsonb_array_elements(j->'patrol_daily') with ordinality x(item,n) where (x.item->>'day')::date<>(j#>>'{snapshot,from_day}')::date+(n-1)::integer or (select count(*) from jsonb_object_keys(x.item))<>5) then raise exception 'Daily order/projection %',j;end if;
+ if j#>>'{patrol_daily,0,numerator}'<>'2' or j#>>'{patrol_daily,0,denominator}'<>'2' or (j#>>'{patrol_daily,0,value}')::numeric<>100
+ or j#>>'{patrol_daily,6,status}'<>'ok' or (j#>>'{patrol_daily,6,value}')::numeric<>0 or j#>>'{patrol_daily,6,denominator}'<>'1'
+ or j#>>'{patrol_daily,1,status}'<>'no_data' or j#>'{patrol_daily,1,value}'<>'null'::jsonb then raise exception 'Daily boundary or zero/no-data %',j;end if;
+ if (select sum((x->>'numerator')::bigint) from jsonb_array_elements(j->'patrol_daily') x)<>2
+ or (select sum((x->>'denominator')::bigint) from jsonb_array_elements(j->'patrol_daily') x)<>3 then raise exception 'Daily totals %',j;end if;
+ j:=public.get_indicator_dashboard(a,s,30);
+ if jsonb_array_length(j->'patrol_daily')<>30 or (select sum((x->>'numerator')::bigint) from jsonb_array_elements(j->'patrol_daily') x)<>3
+ or (select sum((x->>'denominator')::bigint) from jsonb_array_elements(j->'patrol_daily') x)<>4 then raise exception '30-day daily scope %',j;end if;
+ j:=public.get_indicator_dashboard(a,current_setting('hp.other_site')::uuid,7);
+ if exists(select 1 from jsonb_array_elements(j->'patrol_daily') x where x->>'status'<>'no_data' or x->>'numerator'<>'0') then raise exception 'Other site leaked daily data %',j;end if;
  j:=public.get_indicator_values(a,current_setting('hp.other_site')::uuid,7);
  if not exists(select 1 from jsonb_array_elements(j->'rows') x where x->>'metric_key'='patrol_completion_pct' and x->>'status'='no_data') then raise exception 'Other site leaked patrols %',j;end if;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000096',true);
 do $$ begin
  begin perform public.get_indicator_values(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Monitor got indicator';exception when insufficient_privilege then null;end;
+ begin perform public.get_indicator_dashboard(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Monitor got dashboard';exception when insufficient_privilege then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000091',true);
 update public.organization_modules set enabled=false where organization_id=current_setting('hp.a')::uuid and module_key='monitoring';
 do $$ declare j jsonb:=public.get_indicator_values(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);
 begin
  if (select count(*) from jsonb_array_elements(j->'rows') x where x->>'status'='source_disabled' and x->'value'='null' and x->'numerator'='null' and x->'denominator'='null')<>2 then raise exception 'Revoked source leak %',j;end if;
+ j:=public.get_indicator_dashboard(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);
+ if j->'patrol_daily' is distinct from '[]'::jsonb then raise exception 'Disabled source daily leak %',j;end if;
 end $$;
 update public.organization_modules set enabled=false where organization_id=current_setting('hp.a')::uuid and module_key='indicators';
 do $$ begin
  begin perform public.get_indicator_values(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Revoked indicator';exception when insufficient_privilege then null;end;
+ begin perform public.get_indicator_dashboard(current_setting('hp.a')::uuid,current_setting('hp.site')::uuid,7);raise exception 'Revoked dashboard';exception when insufficient_privilege then null;end;
 end $$;
 reset role;
 do $$ declare r text;
 begin
  foreach r in array array['anon','authenticated','service_role'] loop
   if has_function_privilege(r,'public.get_indicator_values(uuid,uuid,integer)','EXECUTE') is distinct from (r='authenticated') then raise exception 'RPC privileges';end if;
+  if has_function_privilege(r,'public.get_indicator_dashboard(uuid,uuid,integer)','EXECUTE') is distinct from (r='authenticated') or has_function_privilege(r,'sv_private.calculate_indicator_dashboard(uuid,uuid,integer)','EXECUTE') then raise exception 'Dashboard/Helper privileges';end if;
  end loop;
  if not exists(select 1 from pg_proc p where p.oid=to_regprocedure('public.get_indicator_values(uuid,uuid,integer)') and p.prosecdef and p.provolatile='s' and exists(select 1 from unnest(p.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')) then raise exception 'RPC not hardened';end if;
+ if not exists(select 1 from pg_proc p where p.oid=to_regprocedure('public.get_indicator_dashboard(uuid,uuid,integer)') and p.prosecdef and p.provolatile='s' and exists(select 1 from unnest(p.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')) then raise exception 'Dashboard RPC not hardened';end if;
  if exists(select 1 from sv_private.integration_drafts) or exists(select 1 from sv_private.automation_simulations) then raise exception 'Unexpected operational effects';end if;
 end $$;
 rollback;
-select 'F17.02 UTC windows, counts, zero/no-data, permissions and source isolation passed' as result;
+select 'F17.02/03 UTC windows, daily totals, counts, zero/no-data, permissions and source isolation passed' as result;

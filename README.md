@@ -295,4 +295,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Definiciones y límites](docs/F17/01-fundamentos-indicadores.md). Migración 072; catálogo v1 opt-in y por instalación, acceso propietario/admin, fuentes y unidades explícitas. Sin cálculo ni valores ficticios.
 
 ### F17.02 — Motor de cálculo agregado
-[Semántica, ventanas y controles](docs/F17/02-motor-calculo.md). Migración 073; cálculo autorizado por instalación, periodos UTC 7/30 días, instantáneas y distinción de cero, sin datos y fuente deshabilitada. Validación pendiente.
+[Semántica, ventanas y controles](docs/F17/02-motor-calculo.md). Migración 073; cálculo autorizado por instalación, periodos UTC 7/30 días, instantáneas y distinción de cero, sin datos y fuente deshabilitada. Integrada; CI #330/#331 aprobados.
+
+### F17.03 — Visualización y seguimiento
+[Panel, serie diaria y controles](docs/F17/03-visualizacion-seguimiento.md). Migración 074; resumen y serie diaria consistentes por instalación/ventana UTC, tabla accesible y barras, sin históricos inventados de instantáneas. Validación pendiente.
