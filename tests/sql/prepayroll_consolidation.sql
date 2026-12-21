@@ -1,6 +1,6 @@
 \set ON_ERROR_STOP on
 begin;
-set local timezone 'UTC';
+set local timezone = 'UTC';
 insert into auth.users(id,email,email_confirmed_at) values
 ('00000000-0000-4000-8000-000000003291','pc-owner-a@example.test',now()),
 ('00000000-0000-4000-8000-000000003292','pc-owner-b@example.test',now()),
