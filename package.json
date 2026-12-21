@@ -18,7 +18,8 @@
     "test:web": "node scripts/smoke-web.mjs",
     "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs",
     "test:pwa": "node scripts/test-pwa-browser.mjs",
-    "configure:evidence": "node --env-file-if-exists=.env.local scripts/configure-patrol-evidence.mjs"
+    "configure:evidence": "node --env-file-if-exists=.env.local scripts/configure-patrol-evidence.mjs",
+    "staging:check": "node --env-file-if-exists=.env.local scripts/staging-preflight.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
