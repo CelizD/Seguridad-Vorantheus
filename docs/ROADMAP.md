@@ -73,11 +73,11 @@
 
 | Incremento | Alcance |
 | --- | --- |
-| F10.01 | Motor de formularios y plantillas versionadas |
-| F10.02 | Captura operativa de respuestas y registros inmutables |
-| F10.03 | Asignación y distribución de formularios |
-| F10.04 | Consulta, evidencias y exportación autorizada |
-| F10.05 | Auditoría integral y cierre técnico sandbox |
+| F10.01 | Motor de formularios y plantillas versionadas (CI #181/#182) |
+| F10.02 | Captura operativa de respuestas y registros inmutables (CI #187/#188) |
+| F10.03 | Asignación y distribución de formularios (CI #191/#192) |
+| F10.04 | Consulta, evidencias y exportación autorizada (CI #195/#196) |
+| F10.05 | Auditoría integral, concurrencia y cierre técnico sandbox (pendiente de CI y fusión) |
 
 ## Fase 3 (5 módulos)
 

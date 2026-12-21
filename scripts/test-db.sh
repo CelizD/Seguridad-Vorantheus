@@ -87,12 +87,16 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200037_form
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200038_form_responses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200039_form_distribution.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200040_form_response_evidence.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200041_form_integrity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_templates.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_responses.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_distribution.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/form_response_evidence.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f10_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f10_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
 bash scripts/test-db-concurrency.sh
 bash scripts/test-db-supervision-concurrency.sh
+bash scripts/test-db-forms-concurrency.sh
