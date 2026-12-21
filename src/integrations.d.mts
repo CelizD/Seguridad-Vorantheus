@@ -18,3 +18,6 @@ export function buildReconciliationBatch(plantRef:unknown,lines:unknown):Mainten
 export type ReconciliationReceipt={run_id:string;evaluated_at:string;contract_version:1;local_count:number;input_count:number;matched_count:number;retired_count:number;missing_count:number;unknown_count:number;status:"no_data"|"matched"|"differences";mode:"sandbox";effect:"none"};
 export type ReconciliationState={error?:string;receipt?:ReconciliationReceipt};
 export function validReconciliationReceipt(x:unknown):x is ReconciliationReceipt;
+
+export function validReconciliationStatus(x:unknown):x is ReconciliationReceipt["status"];
+export function validReconciliationHistory(x:unknown):x is ReconciliationReceipt[];

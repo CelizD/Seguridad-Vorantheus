@@ -150,6 +150,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200066_auto
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200067_integration_drafts.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200068_integration_mappings.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200069_integration_reconciliation.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200070_integration_history.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_rules.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_simulations.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_reviews.sql

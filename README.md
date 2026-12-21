@@ -284,3 +284,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F16.03 — Validación y reconciliación simuladas
 [Alcance y controles](docs/F16/03-reconciliacion-simulada.md). Migración 069; lote ficticio acotado, validación exacta del contrato v1, comparación agregada, recibo idempotente y sin intercambio ni efectos operativos.
+
+### F16.04 — Historial, seguimiento y privacidad
+[Alcance y controles](docs/F16/04-historial-privacidad.md). Migración 070; historial de resultados agregados, filtros, paginación y autorización vigente, sin conexión externa.
