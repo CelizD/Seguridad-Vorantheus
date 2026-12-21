@@ -228,4 +228,8 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F13.04 — Historial, métricas y privacidad
 
-[Guía y límites](docs/F13/04-historial-metricas.md). Migración 055; historial por periodo/puesto, métricas de entrenamiento y exportación agregada auditada sólo owner/admin, sin filas individuales. Pendiente CI.
+[Guía y límites](docs/F13/04-historial-metricas.md). Migración 055; historial por periodo/puesto, métricas de entrenamiento y exportación agregada auditada sólo owner/admin, sin filas individuales. Integrada; CI #251/#252 aprobados.
+
+### F13.05 — Auditoría integral y puerta de cierre
+
+[Matriz de aceptación y límites](docs/F13/05-auditoria-cierre.md). Migración 056; invariantes DB de independencia, cronología y cierre; contrato de seguridad y rollback integral. Cierre sólo para sandbox condicionado a CI y fusión; ninguna alerta real ni piloto autorizado.
