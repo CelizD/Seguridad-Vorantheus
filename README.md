@@ -252,4 +252,9 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F14.04 — Historial, consulta y privacidad
 
-[Alcance y controles](docs/F14/04-historial-privacidad.md). Migración 060; historial de metadatos por instalación y periodo, ámbito personal por defecto; administrador puede consultar metadatos archivados sin reabrir cuerpos. Cursor limitado, proyección estricta y auditoría de consultas. Sin exportación ni retención definitiva.
+[Alcance y controles](docs/F14/04-historial-privacidad.md). Migración 060; historial de metadatos por instalación y periodo, ámbito personal por defecto; administrador puede consultar metadatos archivados sin reabrir cuerpos. Cursor limitado, proyección estricta y auditoría de consultas. Integrada; CI #270/#271/#272 aprobados. Sin exportación ni retención definitiva.
+
+
+### F14.05 — Auditoría integral y puerta de cierre
+
+[Matriz de aceptación y límites](docs/F14/05-auditoria-cierre.md). Migración 061; preflight y triggers de integridad cronológica, archivo y versión de canal, pruebas de rollback integral y concurrencia. Cierre técnico sólo sandbox condicionado a CI y fusión; piloto y producción no autorizados.
