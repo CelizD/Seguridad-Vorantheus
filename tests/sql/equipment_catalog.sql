@@ -54,15 +54,15 @@ begin
  perform set_config('hp.asset',i::text,true);perform set_config('hp.asset2',j::text,true);
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000094',true);
-do $ declare a uuid:=current_setting('hp.a')::uuid;si uuid:=current_setting('hp.site')::uuid;
+do $$ declare a uuid:=current_setting('hp.a')::uuid;si uuid:=current_setting('hp.site')::uuid;
 begin
  if public.register_equipment(a,si,'EQ-2','Light','flashlight') is distinct from current_setting('hp.asset2')::uuid then raise exception 'Admin retry';end if;
  if (select count(*) from public.list_equipment(a,si,null,false))<>2 then raise exception 'Admin read';end if;
  update public.organization_modules set enabled=false where organization_id=a and module_key='equipment';
  if found then raise exception 'Admin changed module';end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000095',true);
-do $ declare a uuid:=current_setting('hp.a')::uuid;si uuid:=current_setting('hp.site')::uuid;
+do $$ declare a uuid:=current_setting('hp.a')::uuid;si uuid:=current_setting('hp.site')::uuid;
 begin
  if (select count(*) from public.list_equipment(a,si,null,false))<>2 then raise exception 'Supervisor scope';end if;
  begin perform public.list_equipment(a,current_setting('hp.other_site')::uuid,null,false);raise exception 'Unassigned site';exception when insufficient_privilege then null;end;
