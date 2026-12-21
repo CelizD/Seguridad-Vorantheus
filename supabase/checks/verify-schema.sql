@@ -47,6 +47,7 @@ declare
     'sv_private.platform_staff',
     'sv_private.provision_approvals',
     'sv_private.shift_handovers',
+    'sv_private.shift_substitutions',
     'sv_private.visitor_visits',
     'sv_private.work_shifts'
   ];
@@ -84,7 +85,12 @@ begin
     ('public.coverage_overview(uuid,uuid,integer)','authenticated'),
     ('public.set_coverage_target(uuid,uuid,uuid,integer)','authenticated'),
     ('public.coverage_forecast(uuid,uuid,uuid,date)','authenticated'),
-    ('public.set_coverage_weekly_slot(uuid,uuid,uuid,integer,integer,text,integer)','authenticated')
+    ('public.set_coverage_weekly_slot(uuid,uuid,uuid,integer,integer,text,integer)','authenticated'),
+    ('public.list_substitution_shifts(uuid,uuid)','authenticated'),
+    ('public.substitution_candidates(uuid,uuid)','authenticated'),
+    ('public.request_shift_substitution(uuid,uuid,uuid,text)','authenticated'),
+    ('public.decide_shift_substitution(uuid,uuid,boolean)','authenticated'),
+    ('public.list_shift_substitutions(uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -95,5 +101,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 45 as expected_rls_tables, 14 as checked_rpc_permissions;
+select 'PASS' as result, 46 as expected_rls_tables, 19 as checked_rpc_permissions;
 commit;

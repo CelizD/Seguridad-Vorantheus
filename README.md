@@ -127,3 +127,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F07.02 — Calendario de cobertura
 [Reglas semanales y proyección de dotación](docs/F07/02-cobertura-programada.md), migración 026.
+
+### F07.03 — Sustituciones de turno
+[Solicitud, candidatos y aprobación administrativa](docs/F07/03-sustituciones.md), migración 027. Sin asignación automática ni cambios de infraestructura.
