@@ -68,6 +68,7 @@ declare
     'sv_private.visitor_visits',
     'sv_private.vehicles',
     'sv_private.vehicle_movements',
+    'sv_private.automation_rules',
     'sv_private.communication_channels',
     'sv_private.communication_messages',
     'sv_private.communication_read_receipts',
@@ -210,7 +211,10 @@ begin
     ('public.acknowledge_communication_read(uuid,uuid,uuid,uuid,boolean)','authenticated'),
     ('public.read_communication_inbox_thread(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.list_communication_inbox(uuid,uuid,text)','authenticated'),
-    ('public.list_communication_history(uuid,uuid,date,date,text,text,text,uuid)','authenticated')
+    ('public.list_communication_history(uuid,uuid,date,date,text,text,text,uuid)','authenticated'),
+    ('public.create_automation_rule(uuid,uuid,uuid,text,text,integer,text,text)','authenticated'),
+    ('public.archive_automation_rule(uuid,uuid,uuid)','authenticated'),
+    ('public.list_automation_rules(uuid,uuid,text)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

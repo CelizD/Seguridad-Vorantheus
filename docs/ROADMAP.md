@@ -109,7 +109,7 @@
 | F13.04 | Historial y métricas de simulacros, exportación agregada y privacidad (CI #251/#252) |
 | F13.05 | Auditoría, pruebas de fallos y cierre técnico sandbox (CI #254/#255/#256; piloto no autorizado) |
 
-### F14 — Comunicación (puerta de cierre técnico sandbox)
+### F14 — Comunicación (cierre técnico sandbox)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
@@ -117,7 +117,17 @@
 | F14.02 | Mensajería interna autorizada, registro inmutable y trazabilidad por canal (CI #262/#263/#264) |
 | F14.03 | Recepción manual, acuses explícitos personales y seguimiento por canal (CI #266/#267/#268) |
 | F14.04 | Historial personal y de instalación, filtros, metadatos privados y auditoría (CI #270/#271/#272) |
-| F14.05 | Auditoría integral, pruebas de fallos y cierre técnico sandbox condicionado a CI y fusión |
+| F14.05 | Auditoría integral, pruebas de fallos y cierre técnico sandbox (CI #274/#275/#276) |
+
+### F15 — Automatización (en desarrollo, sólo simulación)
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F15.01 | Fundamentos: catálogo de borradores de reglas por instalación y tipos acotados |
+| F15.02 | Evaluación manual de condiciones y simulación sin efectos |
+| F15.03 | Seguimiento de resultados simulados y revisión explícita |
+| F15.04 | Historial, métricas y privacidad de simulaciones |
+| F15.05 | Auditoría integral y cierre técnico sandbox |
 
 ## Fase 3 (5 módulos)
 
