@@ -298,7 +298,10 @@ begin
     ('public.create_prepayroll_revision(uuid,uuid,uuid)','authenticated'),
     ('public.decide_prepayroll_revision(uuid,uuid,uuid,text,uuid)','authenticated'),
     ('public.get_prepayroll_revision(uuid,uuid)','authenticated'),
-    ('public.list_prepayroll_revision_rows(uuid,uuid,uuid,uuid)','authenticated')
+    ('public.list_prepayroll_revision_rows(uuid,uuid,uuid,uuid)','authenticated'),
+    ('public.list_prepayroll_revision_history(uuid,uuid,integer)','authenticated'),
+    ('public.get_prepayroll_preliminary_report(uuid,uuid,uuid)','authenticated'),
+    ('public.export_prepayroll_preliminary_report(uuid,uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -309,5 +312,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 90 as expected_rls_tables, 169 as checked_rpc_permissions;
+select 'PASS' as result, 90 as expected_rls_tables, 172 as checked_rpc_permissions;
 commit;

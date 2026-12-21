@@ -189,8 +189,8 @@
 | --- | --- |
 | F21.01 | Fundamentos: módulo opt-in, periodos borrador y permisos (CI #403/#404) |
 | F21.02 | Consolidación de asistencia, turnos e incidencias operativas con manejo de faltantes (PR #102; CI #407/#408/#409) |
-| F21.03 | Validación, revisión y autorización de prenómina exclusivamente preliminar ([contratos y límites](F21/03-revision-autorizacion-preliminar.md); en validación) |
-| F21.04 | Historial, privacidad y reportes autorizados, sin dispersión |
+| F21.03 | Validación, revisión y autorización de prenómina exclusivamente preliminar ([contratos y límites](F21/03-revision-autorizacion-preliminar.md); PR #103 integrado) |
+| F21.04 | Historial, privacidad y reportes autorizados, sin dispersión ([contratos](F21/04-historial-privacidad-reportes.md); en validación) |
 | F21.05 | Auditoría integral y cierre técnico sandbox |
 
 ## Criterios de piloto

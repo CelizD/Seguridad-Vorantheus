@@ -1,6 +1,6 @@
 # F21.03 — Validación, revisión y autorización de prenómina exclusivamente preliminar
 
-Estado: en validación, únicamente sandbox. Migración 090 tras 089. No autoriza pago, nómina fiscal, horas pagaderas, cálculo laboral o exportación.
+Estado: integrada (PR #103, CI #415/#416 aprobados), únicamente sandbox. Migración 090 tras 089. No autoriza pago, nómina fiscal, horas pagaderas, cálculo laboral o exportación.
 
 ## Flujo y contrato
 
@@ -17,4 +17,4 @@ Owner/admin activo, empresa activa, módulo opt-in, periodo propio no retirado. 
 
 ## Evidencia
 
-`tests/sql/prepayroll_review.sql` en ambos runners, comprobación de catálogo, permisos, separación de funciones, reintentos, fallos de auditoría, faltantes, aislamiento, inmutabilidad y rechazo de proyección obsoleta. Se prueban las carreras de versión nueva contra autorización repeatable read y suspensión del revisor contra autorización. Concurrencia exhaustiva y privacidad histórica se completarán en F21.05. No desplegar ni fusionar hasta CI aprobado y revisión.
+`tests/sql/prepayroll_review.sql` en ambos runners, comprobación de catálogo, permisos, separación de funciones, reintentos, fallos de auditoría, faltantes, aislamiento, inmutabilidad y rechazo de proyección obsoleta. Se prueban las carreras de versión nueva contra autorización repeatable read y suspensión del revisor contra autorización. Concurrencia exhaustiva y privacidad histórica se completarán en F21.05. Cierre técnico de este incremento acreditado; no desplegar ni usar datos reales.
