@@ -55,7 +55,7 @@ language plpgsql security definer set search_path='' as $$
 declare d sv_private.integration_drafts%rowtype;plant sv_private.integration_site_mappings%rowtype;asset sv_private.equipment_assets%rowtype;r sv_private.integration_asset_mappings%rowtype;code text:=upper(btrim(p_asset_code));
 begin
  perform sv_private.lock_integration_owner(p_org,p_site);
- if p_request is null or p_asset_code is null or char_length(p_asset_code)>64 or btrim(p_asset_code)!~'^[A-Za-z0-9-]{1,32}
+ if p_request is null or p_asset_code is null or char_length(p_asset_code)>64 or btrim(p_asset_code)!~'^[A-Za-z0-9-]{1,32}$'
  or p_asset_ref is null or p_asset_ref!~'^SIM-ASSET-[A-Z0-9][A-Z0-9-]{0,21}$' or p_version is distinct from 1 then raise exception 'Invalid mapping contract' using errcode='22023';end if;
  select * into d from sv_private.integration_drafts x where (x.organization_id,x.site_id,x.id)=(p_org,p_site,p_draft) for update;
  if not found or d.archived_at is not null then raise exception 'Forbidden' using errcode='42501';end if;
