@@ -151,3 +151,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F08.05 — Auditoría integral de equipos
 [Matriz de aceptación y puerta de cierre](docs/F08/05-auditoria-cierre.md). Pruebas de permisos, ciclo completo y concurrencia PostgreSQL. F08 cerrada para sandbox; CI #159, #160 y #161 aprobados.
+
+
+### F09.01 — Registro de supervisiones
+[Guía y validación](docs/F09/01-registro-supervisiones.md). Migración 033; módulo opt-in, checklist por instalación, registro inmutable y auditoría. Pendiente CI.

@@ -53,6 +53,7 @@ declare
     'sv_private.shift_handovers',
     'sv_private.shift_substitutions',
     'sv_private.shift_absences',
+    'sv_private.supervision_records',
     'sv_private.visitor_visits',
     'sv_private.work_shifts'
   ];
@@ -114,7 +115,9 @@ begin
     ('public.report_equipment_loss(uuid,uuid,uuid,text)','authenticated'),
     ('public.recover_equipment(uuid,uuid,uuid,text)','authenticated'),
     ('public.get_equipment_loss(uuid,uuid)','authenticated'),
-    ('public.list_equipment_losses(uuid,uuid,uuid)','authenticated')
+    ('public.list_equipment_losses(uuid,uuid,uuid)','authenticated'),
+    ('public.submit_supervision(uuid,uuid,uuid,text,text,text,text,text)','authenticated'),
+    ('public.list_supervisions(uuid,uuid,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -125,5 +128,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 51 as expected_rls_tables, 38 as checked_rpc_permissions;
+select 'PASS' as result, 52 as expected_rls_tables, 40 as checked_rpc_permissions;
 commit;
