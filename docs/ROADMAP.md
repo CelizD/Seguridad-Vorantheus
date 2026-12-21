@@ -139,7 +139,7 @@
 | F16.04 | Historial, seguimiento y privacidad de integraciones (CI #317/#318) |
 | F16.05 | Auditoría integral y cierre técnico sandbox (CI #321/#322; [acta](F16/05-auditoria-cierre.md)); conexión real requiere autorización independiente |
 
-### F17 — Indicadores (en desarrollo, sandbox)
+### F17 — Indicadores (cierre técnico sandbox)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
@@ -147,7 +147,7 @@
 | F17.02 | Motor de cálculo agregado, ventanas y manejo de ausencia de datos (CI #330/#331) |
 | F17.03 | Visualización y seguimiento por instalación y periodo (CI #334/#335) |
 | F17.04 | Reportes, privacidad y exportación autorizada (CI #338/#339) |
-| F17.05 | Auditoría integral y puerta de cierre técnico sandbox ([matriz](F17/05-auditoria-cierre.md)); pendiente de CI y fusión |
+| F17.05 | Auditoría integral y cierre técnico sandbox (CI #342/#343; [acta](F17/05-auditoria-cierre.md)) |
 
 ## Fase 3 (5 módulos)
 
