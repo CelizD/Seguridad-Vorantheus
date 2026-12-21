@@ -96,7 +96,8 @@ declare
     'sv_private.prepayroll_period_days',
     'sv_private.prepayroll_revisions',
     'sv_private.prepayroll_decisions',
-    'sv_private.prepayroll_revision_fences'
+    'sv_private.prepayroll_revision_fences',
+    'sv_private.commercial_service_references'
   ];
   item text;
   relation oid;
@@ -301,7 +302,10 @@ begin
     ('public.list_prepayroll_revision_rows(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.list_prepayroll_revision_history(uuid,uuid,integer)','authenticated'),
     ('public.get_prepayroll_preliminary_report(uuid,uuid,uuid)','authenticated'),
-    ('public.export_prepayroll_preliminary_report(uuid,uuid,uuid)','authenticated')
+    ('public.export_prepayroll_preliminary_report(uuid,uuid,uuid)','authenticated'),
+    ('public.register_commercial_service_reference(uuid,uuid,text,text,uuid)','authenticated'),
+    ('public.retire_commercial_service_reference(uuid,uuid,uuid)','authenticated'),
+    ('public.list_commercial_service_references(uuid,uuid,uuid,text)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -312,5 +316,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 90 as expected_rls_tables, 172 as checked_rpc_permissions;
+select 'PASS' as result, 91 as expected_rls_tables, 175 as checked_rpc_permissions;
 commit;
