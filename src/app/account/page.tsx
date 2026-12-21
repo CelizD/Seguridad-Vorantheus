@@ -51,6 +51,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","asset_goods").maybeSingle();
     goodsEnabled=!m.error&&m.data?.enabled===true;
   }
+  let parcelsEnabled=false;
+  if(selected&&["owner","admin","supervisor"].includes(selected.role)){
+    const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","parcels").maybeSingle();
+    parcelsEnabled=!m.error&&m.data?.enabled===true;
+  }
   let indicatorsEnabled=false;
   if(selected&&["owner","admin"].includes(selected.role)){
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","indicators").maybeSingle();
@@ -105,6 +110,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
       <nav className="section-nav" aria-label="Paneles disponibles">
         <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
         {goodsEnabled&&<Link className="nav-link" href="/account/goods" prefetch={false}>Activos y mercancías</Link>}
+        {parcelsEnabled&&<Link className="nav-link" href="/account/parcels" prefetch={false}>Paquetería</Link>}
         {indicatorsEnabled&&<Link className="nav-link" href="/account/indicators" prefetch={false}>Indicadores</Link>}
         {integrationsEnabled&&<Link className="nav-link" href="/account/integrations" prefetch={false}>Integraciones</Link>}
         {automationEnabled&&<Link className="nav-link" href="/account/automation" prefetch={false}>Automatización</Link>}
