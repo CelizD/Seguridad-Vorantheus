@@ -144,4 +144,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Reglas y validación](docs/F08/02-asignacion-custodia.md). Migración 030; entregas y devoluciones, condición observada e historial. Integrada; CI #148, #149 y #150 aprobados.
 
 ### F08.03 — Mantenimiento de equipos
-[Reglas y pruebas](docs/F08/03-mantenimiento.md). Migración 031; mantenimiento preventivo/correctivo y bloqueo administrativo de equipos dañados. Pendiente CI.
+[Reglas y pruebas](docs/F08/03-mantenimiento.md). Migración 031; mantenimiento preventivo/correctivo y bloqueo administrativo de equipos dañados. Integrada; CI #151, #152 y #153 aprobados.
+
+### F08.04 — Extravíos y recuperación
+[Reglas y pruebas](docs/F08/04-extravios-recuperacion.md). Migración 032; bloqueo de operaciones sobre equipo no localizado, recuperación e historial. Pendiente CI.
