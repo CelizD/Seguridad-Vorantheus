@@ -54,6 +54,7 @@
 | Incremento | Alcance |
 | --- | --- |
 | F08.01 | Catálogo de equipos por instalación, alta y baja auditadas |
+| F08.02 | Asignación a guardias o puestos, entrega, devolución y custodia |
 
 ## Fase 3 (5 módulos)
 

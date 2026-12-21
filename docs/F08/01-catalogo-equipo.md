@@ -13,3 +13,5 @@ SQL: tests/sql/equipment_catalog.sql comprueba alta, normalización, idempotenci
 
 ## Pendientes
 F08 posteriores: definir entrega, devolución, identificación, estado físico, mantenimiento y relación con turnos/relevos; no se marcan implementados. Validar autenticación, permisos concurrentes y operación real de staging con datos ficticios. No se despliega ni se conecta infraestructura.
+
+Integrada a main mediante PR #34; CI #145, #146 y #147 aprobados. Custodia y estado físico se incorporan en F08.02.

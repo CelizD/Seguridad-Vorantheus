@@ -138,4 +138,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Matriz de aceptación y puerta de cierre](docs/F07/05-auditoria-cierre.md). Pruebas transversales y de permisos; F07 cerrada para sandbox con CI #140 y #141 aprobados.
 
 ### F08.01 — Catálogo de equipo y activos
-[Alcance y validación](docs/F08/01-catalogo-equipo.md). Migración 029; módulo opt-in, permisos por instalación, alta y baja auditadas. Pendiente CI.
+[Alcance y validación](docs/F08/01-catalogo-equipo.md). Migración 029; módulo opt-in, permisos por instalación, alta y baja auditadas. Integrada; CI #145, #146 y #147 aprobados.
+
+### F08.02 — Asignación y custodia
+[Reglas y validación](docs/F08/02-asignacion-custodia.md). Migración 030; entregas y devoluciones, condición observada e historial. Pendiente CI.
