@@ -17,6 +17,7 @@ export default async function GuardPage(){
   const {user,selected,supabase}=await loadContext();
   if(!selected||!canUseGuardWorkspace(selected.role))redirect("/account?status=forbidden");
   const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","vehicles").maybeSingle();
+  const drill=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","panic_drills").maybeSingle();
   return <GuardWorkspace key={user.id+":"+selected.id} userId={user.id} organizationId={selected.id}
-    organizationName={selected.name} roleLabel={roleLabels[selected.role]} vehiclesEnabled={canWriteLogbook(selected.role)&&!m.error&&m.data?.enabled===true}/>;
+    organizationName={selected.name} roleLabel={roleLabels[selected.role]} vehiclesEnabled={canWriteLogbook(selected.role)&&!m.error&&m.data?.enabled===true} panicDrillsEnabled={canWriteLogbook(selected.role)&&!drill.error&&drill.data?.enabled===true}/>;
 }

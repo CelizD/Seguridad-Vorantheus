@@ -15,8 +15,8 @@ const errors:Record<string,string>={
   invalid:"El registro requiere revisión. Se mantuvo en la cola.",
   locked:"Interfaz local bloqueada. Vuelve a verificar tu sesión.",
 };
-export function GuardWorkspace({userId,organizationId,organizationName,roleLabel,vehiclesEnabled}:{
-  userId:string;organizationId:string;organizationName:string;roleLabel:string;vehiclesEnabled:boolean;
+export function GuardWorkspace({userId,organizationId,organizationName,roleLabel,vehiclesEnabled,panicDrillsEnabled}:{
+  userId:string;organizationId:string;organizationName:string;roleLabel:string;vehiclesEnabled:boolean;panicDrillsEnabled:boolean;
 }){
   const scope=useMemo(()=>makeScope(userId,organizationId),[userId,organizationId]);
   const queueRef=useRef<GuardQueue|null>(null),busyRef=useRef(false),lockedRef=useRef(false);
@@ -104,6 +104,7 @@ export function GuardWorkspace({userId,organizationId,organizationName,roleLabel
       <section className="card"><h2>Consignas operativas</h2><p className="muted">Consulta las indicaciones vigentes para tu puesto y confirma cada versión.</p><a className="guard-primary" href="/guard/instructions">Mis consignas</a></section>
       <section className="card"><h2>Bitácora digital</h2><p className="muted">Registra observaciones durante tu turno activo.</p><a className="guard-primary" href="/guard/logbook">Mi bitácora</a></section>
       <section className="card"><h2>Visitantes</h2><p className="muted">Registra entradas y salidas del puesto durante tu turno activo.</p><a className="guard-primary" href="/guard/visitors">Control de visitantes</a></section>
+      {panicDrillsEnabled&&<section className="card"><h2>Entrenamiento</h2><p className="muted">Simulacros de pánico; no envía alertas ni solicita ayuda.</p><a className="guard-link" href="/guard/panic-drills">Registrar simulacro</a></section>}
       {vehiclesEnabled&&<section className="card"><h2>Vehículos</h2><p className="muted">Registra entradas y salidas de vehículos del puesto.</p><a className="guard-primary" href="/guard/vehicles">Control de vehículos</a></section>}
       <section className="card"><h2>Incidentes</h2><p className="muted">Reporta novedades y consulta el estado de seguimiento.</p><a className="guard-primary" href="/guard/incidents">Mis incidentes</a></section>
       <section className="card"><h2>Entrega y recepción</h2><p className="muted">Prepara un relevo con el operador entrante.</p><a className="guard-primary" href="/guard/handovers">Mis relevos</a></section>

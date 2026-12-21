@@ -46,6 +46,11 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","supervision").maybeSingle();
     supervisionEnabled=!m.error&&m.data?.enabled===true;
   }
+  let panicDrillsEnabled=false;
+  if(selected&&["owner","admin","supervisor"].includes(selected.role)){
+    const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","panic_drills").maybeSingle();
+    panicDrillsEnabled=!m.error&&m.data?.enabled===true;
+  }
   let vehiclesEnabled=false;
   if(selected&&["owner","admin","supervisor"].includes(selected.role)){
     const m=await supabase.from("organization_modules").select("enabled").eq("organization_id",selected.id).eq("module_key","vehicles").maybeSingle();
@@ -74,6 +79,7 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
       <div className="heading"><div><p className="eyebrow">ESPACIO DE TRABAJO</p><h1>{selected ? selected.name : "Tus empresas"}</h1><p className="muted">{selected ? roleLabels[selected.role] : "Selecciona una empresa o acepta una invitación."}</p></div></div>
       <nav className="section-nav" aria-label="Paneles disponibles">
         <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
+        {panicDrillsEnabled&&<Link className="nav-link" href="/account/panic-drills" prefetch={false}>Historial de simulacros</Link>}
         {vehiclesEnabled&&<Link className="nav-link" href="/account/vehicles" prefetch={false}>Control de vehículos</Link>}
         {preregistrationEnabled&&<Link className="nav-link" href="/account/visitors/preregistration" prefetch={false}>Prerregistro de visitantes</Link>}
         {formsEnabled&&<Link className="nav-link" href="/account/forms" prefetch={false}>Formularios configurables</Link>}
