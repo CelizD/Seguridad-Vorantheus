@@ -69,4 +69,6 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200029_equi
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/equipment_catalog.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200030_equipment_custody.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/equipment_custody.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200031_equipment_maintenance.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/equipment_maintenance.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql

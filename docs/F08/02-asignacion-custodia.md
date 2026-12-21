@@ -19,3 +19,5 @@ tests/sql/equipment_custody.sql cubre entrega a guardia/puesto, devolución, con
 
 ## Pendiente
 Verificar concurrencia con conexiones independientes, gestión de pérdidas, mantenimiento, traslado entre instalaciones y aceptación/firma por guardias en incrementos posteriores. No se implementa custodia offline ni se afirma que el equipo esté físicamente en el lugar. Sin despliegue externo; no habilita producción.
+
+Integrada a main mediante PR #35, CI #148 y #149 aprobados y [CI #150 de main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50735591898) aprobado. El mantenimiento y los bloqueos por daño se incorporan en F08.03.
