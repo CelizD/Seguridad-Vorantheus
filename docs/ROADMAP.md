@@ -191,7 +191,7 @@
 | F21.02 | Consolidación de asistencia, turnos e incidencias operativas con manejo de faltantes (PR #102; CI #407/#408/#409) |
 | F21.03 | Validación, revisión y autorización de prenómina exclusivamente preliminar ([contratos y límites](F21/03-revision-autorizacion-preliminar.md); PR #103 integrado) |
 | F21.04 | Historial, privacidad y reportes autorizados, sin dispersión ([contratos](F21/04-historial-privacidad-reportes.md); PR #104 integrado) |
-| F21.05 | Auditoría integral y puerta de cierre técnico sandbox ([matriz y riesgos](F21/05-auditoria-cierre.md); en validación) |
+| F21.05 | Auditoría integral y cierre técnico backend/sandbox acreditado ([acta, matriz y riesgos](F21/05-auditoria-cierre.md); PR #105; CI main #429) |
 
 ## Criterios de piloto
 
