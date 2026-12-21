@@ -198,6 +198,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200086_emer
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/emergency_simulation_coordination.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200087_emergency_simulation_history.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/emergency_simulation_history.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f20_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f20_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -230,3 +232,5 @@ bash scripts/test-db-f17-concurrency.sh
 bash scripts/test-db-f18-concurrency.sh
 
 bash scripts/test-db-f19-concurrency.sh
+
+bash scripts/test-db-f20-concurrency.sh
