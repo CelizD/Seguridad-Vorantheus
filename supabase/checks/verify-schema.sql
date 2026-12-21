@@ -170,7 +170,8 @@ begin
     ('public.revoke_visitor_invitation(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.get_visitor_invitation_history(uuid,uuid,uuid)','authenticated'),
     ('public.list_shift_visitor_invitations(uuid,uuid,integer)','authenticated'),
-    ('public.resolve_visitor_invitation(uuid,uuid,uuid)','authenticated')
+    ('public.resolve_visitor_invitation(uuid,uuid,uuid)','authenticated'),
+    ('public.confirm_visitor_arrival(uuid,uuid,uuid,uuid,boolean)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
@@ -181,5 +182,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 63 as expected_rls_tables, 82 as checked_rpc_permissions;
+select 'PASS' as result, 63 as expected_rls_tables, 83 as checked_rpc_permissions;
 commit;

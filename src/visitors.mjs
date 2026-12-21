@@ -5,7 +5,7 @@ export function validVisitor(name,purpose){
 }
 export function visitorState(state){return state==="open"||state==="closed"?state:"all";}
 
-export const PREREGISTRATION_STATES=Object.freeze(["all","planned","active","expired","cancelled"]);
+export const PREREGISTRATION_STATES=Object.freeze(["all","planned","active","expired","cancelled","arrived"]);
 export function validPreregistrationName(name,purpose){
  return validVisitor(name,purpose)&&!/[\u0000-\u001f\u007f-\u009f]/u.test(name);
 }

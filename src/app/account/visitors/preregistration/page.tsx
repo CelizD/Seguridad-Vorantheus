@@ -10,7 +10,7 @@ import {AdminShell} from "../../../components/admin-shell";
 import {createPreregistration,cancelPreregistration} from "./actions";
 export const dynamic="force-dynamic";
 type Row={preregistration_id:string;visitor_name:string;purpose:string;post_name:string;starts_at:string;ends_at:string;time_zone:string;state:string;created_at:string;cancelled_at:string|null};
-const states:Record<string,string>={all:"Todas",planned:"Programada",active:"En ventana",expired:"Vencida",cancelled:"Cancelada"};
+const states:Record<string,string>={all:"Todas",planned:"Programada",active:"En ventana",expired:"Vencida",cancelled:"Cancelada",arrived:"Llegada registrada"};
 const messages:Record<string,string>={created:"Prerregistro creado. No autoriza el ingreso.",cancelled:"Prerregistro cancelado; se conserva el historial.",invalid:"Revisa los datos y la ventana de llegada.",conflict:"El identificador se utilizó con datos diferentes.",unavailable:"La ventana ya venció.",failed:"No se pudo confirmar. Consulta el historial antes de reintentar.",selection:"Cambió la empresa seleccionada."};
 const format=(v:string,z:string)=>new Date(v).toLocaleString("es-MX",{timeZone:z,dateStyle:"short",timeStyle:"short"});
 export default async function Page({searchParams}:{searchParams:Promise<{site?:string;state?:string;after?:string;status?:string}>}){

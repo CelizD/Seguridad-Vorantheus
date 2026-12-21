@@ -92,6 +92,7 @@ try {
     "supabase/migrations/202612200041_form_integrity.sql",
     "supabase/migrations/202612200042_visitor_preregistration.sql",
     "supabase/migrations/202612200043_visitor_invitations.sql",
+    "supabase/migrations/202612200044_visitor_arrival.sql",
     "tests/sql/form_templates.sql",
     "tests/sql/form_responses.sql",
     "tests/sql/form_distribution.sql",
@@ -100,6 +101,7 @@ try {
     "tests/sql/f10_integral.sql",
     "tests/sql/visitor_preregistration.sql",
     "tests/sql/visitor_invitations.sql",
+    "tests/sql/visitor_arrival.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);
