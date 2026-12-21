@@ -59,7 +59,7 @@
 | F08.04 | Extravíos, recuperación y bloqueo administrativo |
 | F08.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #159/#160/#161) |
 
-### F09 — Supervisiones
+### F09 — Supervisiones (cierre técnico sandbox)
 
 | Incremento | Alcance |
 | --- | --- |
@@ -67,7 +67,7 @@
 | F09.02 | Planificación y seguimiento de visitas (CI #166/#167/#168) |
 | F09.03 | Hallazgos y acciones correctivas (CI #169/#170/#171) |
 | F09.04 | Evidencias e historial (CI #172/#173/#174) |
-| F09.05 | Auditoría integral, concurrencia y puerta de cierre técnico sandbox |
+| F09.05 | Auditoría integral, concurrencia y cierre técnico sandbox (CI #175/#176/#177) |
 
 ## Fase 3 (5 módulos)
 

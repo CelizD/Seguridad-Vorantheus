@@ -166,4 +166,4 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Guía y validación](docs/F09/04-evidencias-historial.md). Migración 036; fotografías protegidas ligadas a revisión, hash, descarga autorizada e historial de acciones. Reutiliza la clave de evidencias de rondines. Integrada; CI #172, #173 y #174 aprobados.
 
 ### F09.05 — Auditoría integral de supervisiones
-[Matriz de aceptación y puerta de cierre](docs/F09/05-auditoria-cierre.md). Contrato de seguridad, flujo transversal y concurrencia PostgreSQL. Pendiente CI e integración.
+[Matriz de aceptación y puerta de cierre](docs/F09/05-auditoria-cierre.md). Contrato de seguridad, flujo transversal y concurrencia PostgreSQL. F09 cerrada para sandbox; CI #175, #176 y #177 aprobados.

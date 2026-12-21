@@ -1,6 +1,6 @@
 # F09.05 — Auditoría integral y puerta de cierre de F09
 
-Estado: candidato técnico para sandbox, pendiente de CI, integración y CI posterior en main. No autoriza piloto ni producción.
+Estado: F09 cerrada técnicamente para sandbox. No autoriza piloto ni producción.
 
 F09.04: [PR #42](https://github.com/CelizD/Seguridad-Vorantheus/pull/42), CI [#172](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50740886730), [#173](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50740924634), [#174 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50741460483) aprobados. Commit integrado `9e2037aa65896f4c3ae5fdaef0e02cb01fcac04b`.
 
@@ -30,3 +30,9 @@ Las pruebas transaccionales se incorporan a PostgreSQL y PGlite. El script concu
 1. Aprobar domain y postgres del PR F09.05, incluidas las cuatro carreras.
 2. Fusionar a main y comprobar CI posterior.
 3. Registrar ejecuciones y SHA, cerrar F09 exclusivamente para sandbox y conservar pendientes de piloto.
+
+## Acta de cierre
+
+- [PR #43](https://github.com/CelizD/Seguridad-Vorantheus/pull/43) fusionado: `1fb11ff71399ea35033cf82d5fee12e90e059495`.
+- [CI #175 push](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50741756570), [CI #176 PR](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50741780233) y [CI #177 main](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/50741970141): domain y postgres aprobados íntegramente, incluidas las cuatro carreras de F09 y las regresiones previas.
+- Puerta técnica cumplida. Se mantienen los pendientes de piloto, retención/privacidad, Auth real y pruebas de restauración.
