@@ -170,8 +170,8 @@
 | F19.01 | Fundamentos: módulo opt-in, puestos de recepción y permisos (CI #370/#372) |
 | F19.02 | Registro de recepción y documentación mínima (CI #374/#375) |
 | F19.03 | Custodia, entrega autorizada y trazabilidad (CI #377) |
-| F19.04 | Historial, seguimiento, privacidad y reportes autorizados (en desarrollo) |
-| F19.05 | Auditoría integral y cierre técnico sandbox |
+| F19.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #380/#381) |
+| F19.05 | Auditoría integral y cierre técnico sandbox (en desarrollo; [puerta de cierre](F19/05-auditoria-cierre.md)) |
 
 ## Criterios de piloto
 
