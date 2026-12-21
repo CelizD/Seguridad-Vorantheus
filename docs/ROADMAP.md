@@ -173,15 +173,25 @@
 | F19.04 | Historial, seguimiento, privacidad y reportes autorizados (CI #380/#381) |
 | F19.05 | Auditoría integral y cierre técnico sandbox (CI #385/#386; [acta](F19/05-auditoria-cierre.md)) |
 
-### F20 — Emergencias (en desarrollo, sandbox)
+### F20 — Emergencias (cierre técnico sandbox)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
 | F20.01 | Fundamentos: módulo opt-in, referencias de coordinación y permisos (CI #388/#389) |
 | F20.02 | Registro estructurado de eventos simulados y documentación mínima (CI #391/#392) |
 | F20.03 | Seguimiento y coordinación autorizada exclusivamente simulados (CI #394) |
-| F20.04 | Historial, privacidad y reportes autorizados (CI #397; PR #99 integrado) |
-| F20.05 | Auditoría integral y puerta de cierre técnico sandbox (en validación; [matriz](F20/05-auditoria-cierre.md)) |
+| F20.04 | Historial, privacidad y reportes autorizados (CI #397/#398; PR #99 integrado) |
+| F20.05 | Auditoría integral y cierre técnico sandbox (CI #400/#401; [acta](F20/05-auditoria-cierre.md)) |
+
+### F21 — Prenómina (en desarrollo, sandbox)
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F21.01 | Fundamentos: módulo opt-in, periodos borrador y permisos (en validación) |
+| F21.02 | Consolidación de asistencia, turnos e incidencias operativas con manejo de faltantes |
+| F21.03 | Validación, revisión y autorización de prenómina exclusivamente preliminar |
+| F21.04 | Historial, privacidad y reportes autorizados, sin dispersión |
+| F21.05 | Auditoría integral y cierre técnico sandbox |
 
 ## Criterios de piloto
 
