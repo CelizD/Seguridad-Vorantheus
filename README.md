@@ -107,4 +107,7 @@ Vinculación de dos turnos en el mismo puesto, conteos operativos, preparación 
 Captura individual de ambos guardias, ocultamiento manual y descarga por ámbito, sin reconocimiento biométrico. [Guía](docs/F05/02-fotos-relevo.md). Migración 017 después de 016; utiliza la clave de evidencias existente. CI #75 y #76 aprobados; validación de campo pendiente.
 
 ### F05.03 — Firmas operativas de relevo
-Trazado individual con consentimiento explícito, foto propia confirmada, registro inmutable y hashes vinculados al relevo preliminar. [Guía](docs/F05/03-firmas-relevo.md). Migración 018 tras 017. Pendiente de CI y validación de campo; no constituye firma electrónica avanzada ni certifica presencia.
+Trazado individual con consentimiento explícito, foto propia confirmada, registro inmutable y hashes vinculados al relevo preliminar. [Guía](docs/F05/03-firmas-relevo.md). Migración 018 tras 017. CI #81 y #82 aprobados; validación de campo pendiente; no constituye firma electrónica avanzada ni certifica presencia.
+
+### F05.04 — PDF maestro del turno
+Consolidación de asistencia, bitácora, conteos y movimientos de visitantes, incidentes, referencias verificables de rondines, fotografías y firmas. Acceso exclusivo de supervisión por instalación o administración. [Guía](docs/F05/04-pdf-maestro.md). Migración 019 tras 018; pendiente de CI y validación de campo.
