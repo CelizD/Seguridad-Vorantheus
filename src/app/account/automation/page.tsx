@@ -5,6 +5,7 @@ import {authConfig} from "../../../lib/config";
 import {loadContext} from "../../../lib/context";
 import {AdminShell} from "../../components/admin-shell";
 import {canManageRules,canReadRules,validRuleCode,AUTOMATION_EVENTS,AUTOMATION_ACTIONS} from "../../../automation.mjs";
+import {EvaluationForm} from "./evaluation-form";
 import {createRule,archiveRule} from "./actions";
 export const dynamic="force-dynamic";
 type Site={id:string;name:string};
@@ -27,7 +28,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  }
  const href=(cursor?:string)=>"/account/automation?"+new URLSearchParams({site:site?.id??"",...(cursor?{after:cursor}:{})});
  return <AdminShell title="Automatización" description={selected.name+" · Catálogo de borradores"} email={user.email??""}>
- <p className="notice">Sólo configuración de simulaciones. Las reglas no se evalúan ni ejecutan, no envían comunicados ni crean tareas.</p>
+ <p className="notice">Evaluación manual de simulaciones. No se ejecutan acciones, no se envían comunicados ni se crean tareas.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="secondary">Consultar</button></form></section>
  {manager&&site&&<section className="card"><h2>Crear borrador</h2><form action={createRule} className="form"><input type="hidden" name="organization" value={selected.id}/><input type="hidden" name="site" value={site.id}/><input type="hidden" name="request" value={randomUUID()}/>
@@ -37,6 +38,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  <label>Acción simulada<select name="action" required defaultValue=""><option value="" disabled>Seleccionar</option>{Object.entries(AUTOMATION_ACTIONS).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
  <label className="check-label"><input type="checkbox" name="mode" value="simulation" required/>Confirmo que es sólo un borrador de simulación.</label><button>Crear borrador</button></form></section>}
  {!rows.length?<p className="muted">No hay reglas en esta página.</p>:rows.slice(0,50).map(v=><article className="card" key={v.rule_id}><h2>{v.rule_code}</h2><p>{v.archived_at?"Archivado":"Borrador"} · Simulación</p><p>{AUTOMATION_EVENTS[v.event_kind]} ≥ {v.threshold}</p><p>{AUTOMATION_ACTIONS[v.action_kind]}</p>
+ {manager&&site&&!v.archived_at&&<EvaluationForm key={v.rule_id} org={selected.id} site={site.id} rule={v.rule_id} initialRequest={randomUUID()}/>}
  {manager&&site&&!v.archived_at&&<form action={archiveRule} className="form"><input type="hidden" name="organization" value={selected.id}/><input type="hidden" name="site" value={site.id}/><input type="hidden" name="rule" value={v.rule_id}/><label className="check-label"><input type="checkbox" name="confirm" value="yes" required/>Confirmo archivar definitivamente el borrador.</label><button className="secondary">Archivar</button></form>}</article>)}
  <nav className="instruction-pagination" aria-label="Páginas de reglas">{after&&<Link href={href()} prefetch={false}>Primera página</Link>}{rows.length>50&&<Link href={href(rows[49].rule_code)} prefetch={false}>Siguiente</Link>}</nav></AdminShell>;
 }

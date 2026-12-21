@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {canManageRules,canReadRules,normalizeRule,validRuleCode} from "../src/automation.mjs";
+import {canManageRules,canReadRules,normalizeRule,validRuleCode,validSimulationReceipt} from "../src/automation.mjs";
 import {ROLES} from "../src/access.mjs";
 test("Automatización: gestores y supervisor de consulta",()=>{
  for(const r of [...ROLES,"support",null]){
@@ -17,4 +17,12 @@ test("Borradores de simulación con umbrales acotados y enums",()=>{
  for(const action of ["webhook","execute_sql","__proto__"])assert.equal(normalizeRule("A","coverage_gap","1",action,"simulation"),null);
  for(const event of ["panic","__proto__","arbitrary"])assert.equal(normalizeRule("A",event,"1","review_preview","simulation"),null);
  assert.equal(validRuleCode("COV-1"),true);assert.equal(validRuleCode("cov-1"),false);
+});
+
+test("Recibo agregado y sin efectos",()=>{
+ const v={run_id:"00000000-0000-4000-8000-000000000001",evaluated_at:"2026-12-20T00:00:00Z",examined_count:2,matched_count:1,status:"matched",mode:"simulation",effect:"none"};
+ assert.equal(validSimulationReceipt(v),true);
+ assert.equal(validSimulationReceipt({...v,matched_count:0,status:"not_matched"}),true);
+ assert.equal(validSimulationReceipt({...v,examined_count:0,matched_count:0,status:"no_data"}),true);
+ for(const p of [{effect:"sent"},{mode:"live"},{matched_count:3},{matched_count:-1},{status:"no_data"},{examined_count:1.5},{run_id:"bad"},{evaluated_at:"bad"}])assert.equal(validSimulationReceipt({...v,...p}),false);
 });
