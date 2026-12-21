@@ -206,6 +206,8 @@ try {
     "tests/sql/prepayroll_periods.sql",
     "supabase/migrations/202612200089_prepayroll_consolidation.sql",
     "tests/sql/prepayroll_consolidation.sql",
+    "supabase/migrations/202612200090_prepayroll_review.sql",
+    "tests/sql/prepayroll_review.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

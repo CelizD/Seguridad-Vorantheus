@@ -1,6 +1,6 @@
 # F21.02 — Consolidación de asistencia, turnos e incidencias operativas con manejo de faltantes
 
-Estado: en validación, únicamente sandbox. Migración 089 tras 088. No es cálculo laboral, fiscal, salario ni horas pagaderas.
+Estado: integrada en sandbox (PR #102, CI #407/#408/#409 aprobados). Migración 089 tras 088. No es cálculo laboral, fiscal, salario ni horas pagaderas.
 
 ## Consolidación provisional
 
@@ -22,4 +22,4 @@ RPC `list_prepayroll_consolidation(p_org,p_period,p_after = null)`, de solo lect
 
 ## Evidencias
 
-Prueba SQL `tests/sql/prepayroll_consolidation.sql` en ambos runners: estados de fuentes y conflictos sintéticos, límites de fecha local (incluida medianoche), no duplicación entre periodos, falta de datos, paginación 55 filas, privacidad, permisos, suspensión, retiro, desactivación y ausencia de escrituras. Se amplía la verificación de esquema. CI pendiente. No certifica exactitud salarial ni autoriza producción.
+Prueba SQL `tests/sql/prepayroll_consolidation.sql` en ambos runners: estados de fuentes y conflictos sintéticos, límites de fecha local (incluida medianoche), no duplicación entre periodos, falta de datos, paginación 55 filas, privacidad, permisos, suspensión, retiro, desactivación y ausencia de escrituras. Se amplía la verificación de esquema. CI #407/#408/#409 aprobados. No certifica exactitud salarial ni autoriza producción.

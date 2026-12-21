@@ -355,4 +355,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Alcance y controles](docs/F21/01-fundamentos-prenomina.md). Migración 088; módulo opt-in, periodos borrador por empresa no solapados, retiro idempotente, acceso administrativo restringido y auditoría atómica. Sin datos de empleados, cálculo monetario, dispersión ni nómina fiscal. Integrada; CI #403/#404 aprobados.
 
 ### F21.02 — Consolidación de asistencia, turnos e incidencias operativas
-[Contratos y controles](docs/F21/02-consolidacion-asistencia.md). Migración 089; proyección provisional por turno/periodo, minutos observados solo con marcas oficiales válidas, manejo de faltantes, revisión, ausencia y sustitución, paginación y privacidad. Sin cálculo salarial ni exportación. En validación.
+[Contratos y controles](docs/F21/02-consolidacion-asistencia.md). Migración 089; proyección provisional por turno/periodo, minutos observados solo con marcas oficiales válidas, manejo de faltantes, revisión, ausencia y sustitución, paginación y privacidad. Sin cálculo salarial ni exportación. Integrada (PR #102; CI #407/#408/#409 aprobados).
+
+### F21.03 — Validación, revisión y autorización exclusivamente preliminar
+[Contratos y límites](docs/F21/03-revision-autorizacion-preliminar.md). Migración 090; versiones de proyección inmutables, revisión independiente, autorización preliminar separada y auditoría atómica. Sin cálculo de salarios, exportación, dispersión ni autorización laboral. En validación.
