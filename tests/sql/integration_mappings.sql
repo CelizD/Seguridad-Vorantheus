@@ -111,7 +111,9 @@ begin
  begin update sv_private.integration_site_mappings set plant_ref='SIM-PLANT-02' where id=p;raise exception 'Mutable plant';exception when object_not_in_prerequisite_state then null;end;
  begin delete from sv_private.integration_asset_mappings where id=m;raise exception 'Deleted mapping';exception when object_not_in_prerequisite_state then null;end;
  begin insert into sv_private.integration_asset_mappings(organization_id,site_id,draft_id,site_mapping_id,asset_id,asset_ref,created_by,request_id)
- values(a,s,d,p,current_setting('int.otherasset')::uuid,'SIM-ASSET-OTHER',gen_random_uuid(),gen_random_uuid());raise exception 'Cross site FK';exception when foreign_key_violation then null;end;
+ select a,x.site_id,x.draft_id,x.id,(select asset_id from sv_private.integration_asset_mappings where id=m),'SIM-ASSET-OTHER',gen_random_uuid(),gen_random_uuid()
+ from sv_private.integration_site_mappings x where x.organization_id=a and x.site_id=current_setting('visitors.other_site')::uuid;
+ raise exception 'Cross site FK';exception when foreign_key_violation then null;end;
  foreach t in array array['integration_site_mappings','integration_asset_mappings'] loop
   if not exists(select 1 from pg_class where oid=to_regclass('sv_private.'||t) and relrowsecurity) then raise exception 'RLS missing';end if;
   foreach r in array array['anon','authenticated','service_role'] loop

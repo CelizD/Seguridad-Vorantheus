@@ -287,3 +287,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 
 ### F16.04 — Historial, seguimiento y privacidad
 [Alcance y controles](docs/F16/04-historial-privacidad.md). Migración 070; historial de resultados agregados, filtros, paginación y autorización vigente, sin conexión externa.
+
+### F16.05 — Auditoría integral y puerta de cierre
+[Matriz de aceptación y riesgos](docs/F16/05-auditoria-cierre.md). Migración 071; preflight y marca privada de actividad, integridad de archivo, contrato de seguridad y pruebas integrales/concurrentes. Validación pendiente; no autoriza piloto, producción ni conexión real a QSS.

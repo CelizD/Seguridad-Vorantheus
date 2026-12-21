@@ -151,6 +151,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200067_inte
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200068_integration_mappings.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200069_integration_reconciliation.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200070_integration_history.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200071_integration_integrity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_rules.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_simulations.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/automation_reviews.sql
@@ -160,6 +161,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f15_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/integration_drafts.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/integration_mappings.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/integration_reconciliation.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f16_contract.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f16_integral.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -184,3 +187,5 @@ bash scripts/test-db-communication-receipt-concurrency.sh
 bash scripts/test-db-f14-concurrency.sh
 
 bash scripts/test-db-f15-concurrency.sh
+
+bash scripts/test-db-f16-concurrency.sh
