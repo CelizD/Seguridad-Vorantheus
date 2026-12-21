@@ -149,7 +149,7 @@ begin
   values(p_org,'tenant',auth.uid(),'consume','goods_authorization',a.id::text,jsonb_build_object('site_id',s.site_id,'post_id',s.post_id,'movement_id',m.id));
  end if;
  return m.id;
-end $;
+end $$;
 create or replace function public.record_goods_movement(p_org uuid,p_shift uuid,p_request uuid,p_code text,p_direction text,p_quantity integer,p_document_kind text,p_document_ref text,p_confirm boolean) returns uuid
 language sql security definer set search_path='' as $$
  select sv_private.record_goods_movement_checked(p_org,p_shift,p_request,p_code,p_direction,p_quantity,p_document_kind,p_document_ref,p_confirm,null)
