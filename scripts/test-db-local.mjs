@@ -213,6 +213,8 @@ try {
     "supabase/migrations/202612200092_prepayroll_integrity.sql",
     "tests/sql/f21_contract.sql",
     "tests/sql/f21_integral.sql",
+    "supabase/migrations/202612200093_commercial_service_catalog.sql",
+    "tests/sql/commercial_service_references.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     await db.exec(sql);

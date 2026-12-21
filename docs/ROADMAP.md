@@ -183,7 +183,7 @@
 | F20.04 | Historial, privacidad y reportes autorizados (CI #397/#398; PR #99 integrado) |
 | F20.05 | Auditoría integral y cierre técnico sandbox (CI #400/#401; [acta](F20/05-auditoria-cierre.md)) |
 
-### F21 — Prenómina (en desarrollo, sandbox)
+### F21 — Prenómina (cierre técnico backend/sandbox)
 
 | Incremento | Alcance propuesto |
 | --- | --- |
@@ -192,6 +192,19 @@
 | F21.03 | Validación, revisión y autorización de prenómina exclusivamente preliminar ([contratos y límites](F21/03-revision-autorizacion-preliminar.md); PR #103 integrado) |
 | F21.04 | Historial, privacidad y reportes autorizados, sin dispersión ([contratos](F21/04-historial-privacidad-reportes.md); PR #104 integrado) |
 | F21.05 | Auditoría integral y cierre técnico backend/sandbox acreditado ([acta, matriz y riesgos](F21/05-auditoria-cierre.md); PR #105; CI main #429) |
+
+### F22 — Administración comercial completa (en desarrollo, sandbox)
+Propuesta de incrementos del módulo 29; el alcance financiero real requiere decisión y autorización separadas.
+
+| Incremento | Alcance propuesto |
+| --- | --- |
+| F22.01 | Fundamentos: módulo opt-in, catálogo de referencias de servicio por cliente y permisos ([contrato](F22/01-fundamentos-comerciales.md); en validación) |
+| F22.02 | Borradores versionados de propuestas y condiciones comerciales, importes de simulación sin obligaciones |
+| F22.03 | Revisión y autorización interna no vinculante, cambios y vencimientos |
+| F22.04 | Historial, indicadores comerciales, privacidad y reportes autorizados |
+| F22.05 | Auditoría integral, concurrencia y cierre técnico sandbox |
+
+La facturación fiscal, cobranza, contratos vinculantes y conexión a pasarelas se mantienen fuera de esta secuencia sandbox hasta definir requisitos y autorizar su implementación.
 
 ## Criterios de piloto
 
