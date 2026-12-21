@@ -209,7 +209,8 @@ begin
     ('public.read_communication_thread(uuid,uuid,uuid,uuid)','authenticated'),
     ('public.acknowledge_communication_read(uuid,uuid,uuid,uuid,boolean)','authenticated'),
     ('public.read_communication_inbox_thread(uuid,uuid,uuid,uuid)','authenticated'),
-    ('public.list_communication_inbox(uuid,uuid,text)','authenticated')
+    ('public.list_communication_inbox(uuid,uuid,text)','authenticated'),
+    ('public.list_communication_history(uuid,uuid,date,date,text,text,text,uuid)','authenticated')
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;

@@ -27,6 +27,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
  }
  const href=(cursor?:string)=>"/account/communication?"+new URLSearchParams({site:site?.id??"",...(cursor?{after:cursor}:{})});
  return <AdminShell title="Comunicación" description={selected.name+" · Bandeja de canales internos"} email={user.email??""}>
+ {site&&<nav className="section-nav"><Link className="nav-link" href={"/account/communication/history?"+new URLSearchParams({site:site.id})} prefetch={false}>Historial de comunicación</Link></nav>}
  <p className="notice">Los pendientes son mensajes de otras personas aún sin tu confirmación. No se marcan por abrir el canal.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="secondary">Consultar</button></form></section>

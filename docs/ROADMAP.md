@@ -115,8 +115,8 @@
 | --- | --- |
 | F14.01 | Fundamentos: catálogo de canales internos opt-in, por instalación y rol (CI #258/#259/#260) |
 | F14.02 | Mensajería interna autorizada, registro inmutable y trazabilidad por canal (CI #262/#263/#264) |
-| F14.03 | Recepción manual, acuses explícitos personales y seguimiento por canal |
-| F14.04 | Historial, consulta y privacidad |
+| F14.03 | Recepción manual, acuses explícitos personales y seguimiento por canal (CI #266/#267/#268) |
+| F14.04 | Historial personal y de instalación, filtros, metadatos privados y auditoría |
 | F14.05 | Auditoría integral y cierre técnico sandbox |
 
 ## Fase 3 (5 módulos)
