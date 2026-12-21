@@ -9,3 +9,9 @@ export function normalizeRule(code,event,threshold,action,mode){
  if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,31}$/.test(raw)||n<1||n>(event==="coverage_gap"?1000:43200))return null;
  return {code:raw.toUpperCase(),event,threshold:n,action,mode};
 }
+
+export function validSimulationReceipt(x){
+ if(!x||typeof x!=="object"||typeof x.run_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.run_id)||typeof x.evaluated_at!=="string"||!Number.isFinite(Date.parse(x.evaluated_at))||x.mode!=="simulation"||x.effect!=="none")return false;
+ const n=x.examined_count,m=x.matched_count;
+ return Number.isSafeInteger(n)&&Number.isSafeInteger(m)&&n>=0&&m>=0&&m<=n&&x.status===(n===0?"no_data":m===0?"not_matched":"matched");
+}

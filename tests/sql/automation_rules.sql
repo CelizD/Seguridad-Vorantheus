@@ -125,7 +125,7 @@ do $$ declare c uuid:=current_setting('auto.id')::uuid;r text;fn text;priv text;
 begin
  if exists(select 1 from sv_private.automation_rules where mode<>'simulation') then raise exception 'Live rule persisted';end if;
  if exists(select 1 from sv_private.communication_messages) or exists(select 1 from sv_private.communication_read_receipts) then raise exception 'Unexpected communication action';end if;
- if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%automation%')<>3 then raise exception 'Unexpected automation RPC';end if;
+ if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like '%automation%')<>4 then raise exception 'Unexpected automation RPC';end if;
  begin insert into sv_private.automation_rules(organization_id,site_id,rule_code,event_kind,threshold,action_kind,mode,created_by,request_id)
  values(current_setting('visitors.a')::uuid,current_setting('visitors.site')::uuid,'ILLEGAL','coverage_gap',1,'review_preview','live',gen_random_uuid(),gen_random_uuid());raise exception 'Internal live rule accepted';exception when check_violation then null;end;
  if (select count(*) from sv_private.automation_rules)<>2 or (select count(*) from sv_private.audit_events where entity_type='automation_rule')<>3 then raise exception 'Incorrect channel/audit counts';end if;

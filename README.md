@@ -263,3 +263,6 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 ### F15.01 — Fundamentos de automatización
 
 [Alcance y controles](docs/F15/01-fundamentos-automatizacion.md). Migración 062; catálogo privado de borradores por instalación con eventos y acciones de simulación acotados, permisos y auditoría. Sin evaluación ni ejecución automática, destinos externos o efectos operativos.
+
+### F15.02 — Evaluación manual de condiciones
+[Alcance y controles](docs/F15/02-evaluacion-simulada.md). Migración 063; evaluación de cobertura confirmada, asignaciones pendientes y mantenimiento abierto, con recibos agregados e idempotentes. Sin efectos operativos.
