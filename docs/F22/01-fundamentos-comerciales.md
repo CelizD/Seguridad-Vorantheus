@@ -1,5 +1,5 @@
 # F22.01 — Fundamentos de administración comercial
-Estado: candidato en sandbox, pendiente de CI y revisión. Migración 093 después de 092. Este incremento del módulo 29 no administra las suscripciones SaaS de Vorantheus ni autoriza contratos, obligaciones, cotizaciones vinculantes, facturación o pagos.
+Estado: integrado en sandbox mediante PR #106; CI #433/#434 y main #435 aprobados. Migración 093 después de 092. Este incremento del módulo 29 no administra las suscripciones SaaS de Vorantheus ni autoriza contratos, obligaciones, cotizaciones vinculantes, facturación o pagos.
 
 ## Contrato
 - `commercial` deshabilitado por defecto para empresas nuevas y existentes; solo owner activo puede habilitarlo mediante la administración de módulos existente. Owner/admin activos gestionan referencias de clientes de su propia empresa; roles operativos, HR, auditor, usuarios de portal y no miembros no tienen acceso al catálogo. Staff no obtiene permiso por ser staff. Empresa suspendida o módulo deshabilitado bloquean acceso.
@@ -10,7 +10,7 @@ Estado: candidato en sandbox, pendiente de CI y revisión. Migración 093 despu�
 - Solo backend y etiqueta en configuración de módulos. No se añade pantalla comercial, exportación, envío, integración, portal comercial o programación operativa automática.
 
 ## QA
-Pruebas SQL en ambos runners: contratos, RLS, grants, clientes cruzados, roles, suspensiones, valores inválidos, reintento, unicidad incluso tras retiro, paginación, auditoría mínima, rollback de auditoría, inmutabilidad y FK. Cuatro carreras PostgreSQL independientes: reintento simultáneo, código duplicado, retiro simultáneo y deshabilitación antes de escritura. También se amplía el catálogo tipado de módulos y la comprobación de esquema. CI pendiente; no usar datos reales.
+Pruebas SQL en ambos runners: contratos, RLS, grants, clientes cruzados, roles, suspensiones, valores inválidos, reintento, unicidad incluso tras retiro, paginación, auditoría mínima, rollback de auditoría, inmutabilidad y FK. Cuatro carreras PostgreSQL independientes: reintento simultáneo, código duplicado, retiro simultáneo y deshabilitación antes de escritura. También se amplía el catálogo tipado de módulos y la comprobación de esquema. CI #433/#434 y main #435 aprobados; no usar datos reales.
 
 ## Siguiente secuencia
 F22.02 borradores de propuestas y condiciones con importes simulados; F22.03 revisión interna no vinculante; F22.04 historial y reportes autorizados; F22.05 auditoría integral sandbox. Umbrales, tipos de servicio, roles delegables, flujos de contratación, monedas y requisitos fiscales/contables necesitan validación con responsables antes de un piloto. Facturación, cobro y contratos reales requieren autorización independiente.
