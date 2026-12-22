@@ -15,7 +15,7 @@ Estado: en validación backend/sandbox. Migración 097, posterior a 096. La apro
 | Borradores y versiones, aritmética exacta, replay, FK de cabecera, retiro | tests/sql/commercial_proposal_drafts.sql |
 | Revisión independiente, autorización interna, caducidad UTC, reintento, cambios, auditoría | tests/sql/commercial_proposal_review.sql |
 | Historial, grupos pequeños, separación de moneda/unidad, cota 1000, exportación | tests/sql/commercial_reports.sql |
-| 12 RPC públicas, 10 helpers privados, search_path, volatilidad, grants, RLS, triggers y FK de scope | tests/sql/f22_contract.sql |
+| 12 RPC públicas, 11 helpers privados, search_path, volatilidad, grants, RLS, triggers y FK de scope | tests/sql/f22_contract.sql |
 | Estados equivalentes, 53 versiones y paginación, grupos de 5, importes no cruzados, inserciones internas inválidas, auditoría | tests/sql/f22_integral.sql |
 | Carreras de catálogo, versiones, decisiones, revocación y exportación | scripts/test-db-f22*-concurrency.sh |
 | Dos carreras nuevas: inserción interna contra revisión nueva y contra retiro | scripts/test-db-f22-integrity-concurrency.sh |
@@ -23,7 +23,9 @@ Estado: en validación backend/sandbox. Migración 097, posterior a 096. La apro
 
 ## Hardening 097
 - Un único helper privado inmutable aplica la precedencia superseded > reference_retired > expired > decisión registrada; rechaza datos nulos, fechas no finitas y decisiones inválidas. Lo consumen lectura puntual, historial e indicadores. No cambia firmas públicas ni añade tablas o permisos.
-- El trigger de inserción de decisiones también adquiere locks de gestor, referencia y cabecera en el orden del RPC y relee cabecera después del bloqueo. Mantiene separación de actores, revisión vigente, cronología y no mutabilidad. Defensa contra futuras rutinas internas que no reproduzcan el protocolo; no sustituye la auditoría transaccional del RPC ni limita a DBA privilegiado.
+- El trigger de inserción de decisiones también adquiere locks de gestor, referencia y cabecera en el orden del RPC y relee cabecera después del bloqueo. Mantiene separación de actores, revisión vigente, cronología y no mutabilidad. Defensa contra futuras rutinas internas que no reproduzcan el protocolo; no limita a DBA privilegiado.
+- Auditoría AFTER INSERT de decisiones: el RPC conserva idempotencia y la inserción efectiva crea un único evento, incluso para una rutina interna válida; si falla el evento se revierte la decisión. La prueba incluye una inserción interna válida y una falla de auditoría. Sin cambio de payload ni permisos.
+- Fecha de observación inválida rechazada aun para cliente sin propuestas. Los contratos verifican el vínculo real de cada trigger y FK (origen/destino).
 - Ambos runners incluyen contrato y suite integral; PostgreSQL real ejecuta el conjunto de carreras con base desechable.
 - La puerta de cierre requiere CI completo de la cabeza auditada, integración y CI de main posterior, con acta de evidencia; no se declara cierre hasta verificarlos.
 

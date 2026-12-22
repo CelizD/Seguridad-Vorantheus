@@ -38,8 +38,13 @@ do $$ begin
  begin perform sv_private.commercial_effective_state(true,false,'2026-01-01','2026-01-01',null);raise exception 'Null decision accepted';exception when object_not_in_prerequisite_state then null;end;
  begin perform sv_private.commercial_effective_state(true,false,'2026-01-01','2026-01-01','unknown');raise exception 'Unknown decision accepted';exception when object_not_in_prerequisite_state then null;end;
 end $$;
-set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003391',true);
+update public.organization_modules set enabled=true where organization_id=current_setting('fc.a')::uuid and module_key='commercial';
+do $$ begin
+ begin perform sv_private.commercial_report(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid,null);raise exception 'Null empty observation';exception when object_not_in_prerequisite_state then null;end;
+ begin perform sv_private.commercial_report(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid,'infinity');raise exception 'Infinite empty observation';exception when object_not_in_prerequisite_state then null;end;
+end $$;
+set local role authenticated;
 do $$ declare a uuid:=current_setting('fc.a')::uuid;c uuid:=current_setting('fc.c')::uuid;c2 uuid:=current_setting('fc.c2')::uuid;r uuid;p uuid;d date:=(statement_timestamp() at time zone 'UTC')::date;
 begin
  update public.organization_modules set enabled=true where organization_id=a and module_key='commercial';
@@ -71,7 +76,20 @@ begin
  begin insert into sv_private.commercial_proposal_decisions(organization_id,client_id,proposal_id,version,step,decision,actor_id,request_id) values(a,c,p,1,1,'reviewed',actor,gen_random_uuid());raise exception 'Direct stale insert';exception when serialization_failure then null;end;
  begin insert into sv_private.commercial_proposal_decisions(organization_id,client_id,proposal_id,version,step,decision,actor_id,request_id) values(a,c,p,53,2,'authorized_internal',actor,gen_random_uuid());raise exception 'Direct authorization without review';exception when object_not_in_prerequisite_state then null;end;
  begin insert into sv_private.commercial_proposal_decisions(organization_id,client_id,proposal_id,version,step,decision,actor_id,request_id) values(a,c,p,53,1,'reviewed','00000000-0000-4000-8000-000000003391',gen_random_uuid());raise exception 'Forged decision actor';exception when insufficient_privilege then null;end;
+ insert into sv_private.commercial_proposal_decisions(organization_id,client_id,proposal_id,version,step,decision,actor_id,request_id) values(a,c,p,53,1,'reviewed',actor,gen_random_uuid());
+ if not exists(select 1 from sv_private.audit_events where organization_id=a and entity_type='commercial_proposal' and entity_id=p::text and action='reviewed' and actor_user_id=actor and details->>'version'='53') then raise exception 'Direct decision missing audit';end if;
 end $$;
+create function sv_private.fi_reject_decision_audit() returns trigger language plpgsql set search_path='' as $$
+begin if new.entity_type='commercial_proposal' and new.action='authorized_internal' then raise exception 'Synthetic audit failure' using errcode='P2205';end if;return new;end $$;
+create trigger fi_reject_decision_audit before insert on sv_private.audit_events for each row execute function sv_private.fi_reject_decision_audit();
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003391',true);
+do $$ declare a uuid:=current_setting('fc.a')::uuid;c uuid:=current_setting('fc.c2')::uuid;p uuid:=current_setting('fi.page')::uuid;
+begin
+ begin insert into sv_private.commercial_proposal_decisions(organization_id,client_id,proposal_id,version,step,decision,actor_id,request_id) values(a,c,p,53,2,'authorized_internal',auth.uid(),gen_random_uuid());raise exception 'Direct decision without audit';exception when sqlstate 'P2205' then null;end;
+ if exists(select 1 from sv_private.commercial_proposal_decisions where proposal_id=p and step=2) then raise exception 'Direct decision audit rollback';end if;
+end $$;
+drop trigger fi_reject_decision_audit on sv_private.audit_events;
+drop function sv_private.fi_reject_decision_audit();
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003391',true);
 do $$ declare a uuid:=current_setting('fc.a')::uuid;c uuid:=current_setting('fc.c')::uuid;p uuid;v jsonb;g jsonb;
@@ -98,7 +116,7 @@ end $$;
 reset role;
 set constraints all immediate;
 do $$ begin
- if (select count(*) from sv_private.commercial_proposal_decisions where organization_id=current_setting('fc.a')::uuid)<>30 or (select count(*) from sv_private.audit_events where organization_id=current_setting('fc.a')::uuid and entity_type='commercial_proposal' and action in ('reviewed','authorized_internal'))<>30 then raise exception 'Decision audit cardinality';end if;
+ if (select count(*) from sv_private.commercial_proposal_decisions where organization_id=current_setting('fc.a')::uuid)<>31 or (select count(*) from sv_private.audit_events where organization_id=current_setting('fc.a')::uuid and entity_type='commercial_proposal' and action in ('reviewed','authorized_internal'))<>31 then raise exception 'Decision audit cardinality';end if;
  if (select count(*) from sv_private.audit_events where organization_id=current_setting('fc.a')::uuid and entity_type='commercial_simulation_report')<>1 then raise exception 'Export audit cardinality';end if;
 end $$;
 rollback;
