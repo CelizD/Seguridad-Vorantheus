@@ -31,6 +31,7 @@ begin
   perform pg_sleep(0.05);
  end loop;
 end \$barrier\$;
+select 'release_marker='||extract(epoch from clock_timestamp())::text;
 commit;
 SQL
  ) &
@@ -63,6 +64,11 @@ race "$owner" "$owner" "update public.organization_members set status='suspended
 # Identical authorization replay has exactly one audit and decision.
 request2=93000000-0000-4000-8000-000000003692
 authorize="select public.decide_commercial_proposal('$org','$client','$proposal',1,2,'authorized_internal','$request2');"
+# Reviewer is still active, but the authorization must wait on the reviewer lock.
+race "$owner" "$owner" "update public.organization_members set status='active' where organization_id='$org' and user_id='$admin';" "$authorize"
+marker=$(grep -oE 'release_marker=[0-9]+[.][0-9]+' "$scratch/a.log" | tail -1 | cut -d= -f2)
+[[ "$marker" =~ ^[0-9]+[.][0-9]+$ ]] || exit 1
+[[ $("${db[@]}" -Atc "select extract(epoch from created_at)>=$marker from sv_private.commercial_proposal_decisions where proposal_id='$proposal' and step=2") == t ]]
 race "$owner" "$owner" "set local role authenticated; $authorize" "$authorize"
 [[ $("${db[@]}" -Atc "select count(*) from sv_private.commercial_proposal_decisions where proposal_id='$proposal' and step=2") == 1 ]]
 # A newer version wins before a stale repeatable-read reviewer acquires the head.

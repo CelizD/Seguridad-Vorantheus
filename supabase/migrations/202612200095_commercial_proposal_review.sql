@@ -25,16 +25,20 @@ begin
  if p.current_version is distinct from new.version then raise exception 'Superseded proposal version' using errcode='40001';end if;
  select * into v from sv_private.commercial_proposal_versions x where (x.organization_id,x.client_id,x.proposal_id,x.version)=(new.organization_id,new.client_id,new.proposal_id,new.version);
  if not found or v.simulation_only is not true then raise exception 'Invalid simulation version' using errcode='55000';end if;
- -- UTC civil validity is inclusive. Check after the RPC's lock acquisition.
- if (clock_timestamp() at time zone 'UTC')::date>v.valid_until or new.created_at<v.created_at or new.created_at>clock_timestamp() then raise exception 'Expired or invalid decision chronology' using errcode='55000';end if;
  if new.step=1 then
   if v.created_by=new.actor_id then raise exception 'Independent review required' using errcode='42501';end if;
  elsif new.step=2 then
   select * into r from sv_private.commercial_proposal_decisions x where (x.organization_id,x.client_id,x.proposal_id,x.version,x.step)=(new.organization_id,new.client_id,new.proposal_id,new.version,1);
-  if not found or r.decision<>'reviewed' or new.created_at<r.created_at then raise exception 'Review required' using errcode='55000';end if;
+  if not found or r.decision<>'reviewed' then raise exception 'Review required' using errcode='55000';end if;
   if r.actor_id=new.actor_id then raise exception 'Independent authorization required' using errcode='42501';end if;
   perform 1 from public.organization_members m where m.organization_id=new.organization_id and m.user_id=r.actor_id and m.status='active' and m.role in ('owner','admin') for share;
   if not found then raise exception 'Reviewer no longer authorized' using errcode='42501';end if;
+ end if;
+ -- Stamp and check validity only after all locks, including reviewer membership.
+ -- A waiter crossing midnight cannot record an apparently timely decision.
+ new.created_at:=clock_timestamp();
+ if (new.created_at at time zone 'UTC')::date>v.valid_until or new.created_at<v.created_at or (new.step=2 and new.created_at<r.created_at) then
+  raise exception 'Expired or invalid decision chronology' using errcode='55000';
  end if;
  return new;
 end $$;
