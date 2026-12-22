@@ -376,4 +376,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contrato y límites](docs/F22/03-revision-interna.md). Migración 095; decisiones inmutables por versión, revisión independiente, autorización interna separada, solicitud de cambios, vigencia UTC y estado histórico explícito. Integrada (PR #108; CI #443/#444 y main #445 aprobados); sin aceptación contractual, envío, facturación ni cobro.
 
 ### F22.04 — Historial, indicadores comerciales, privacidad y reportes autorizados
-[Contrato y límites](docs/F22/04-historial-reportes.md). Migración 096; historial por versión, indicadores de cabeceras por cliente, supresión complementaria, importes simulados separados por moneda/unidad y exportación JSON auditada. En validación sandbox; sin aceptación contractual, envío, facturación, cobro ni datos reales.
+[Contrato y límites](docs/F22/04-historial-reportes.md). Migración 096; historial por versión, indicadores de cabeceras por cliente, supresión complementaria, importes simulados separados por moneda/unidad y exportación JSON auditada. Integrada (PR #109; CI #450/#451 aprobados); sin aceptación contractual, envío, facturación, cobro ni datos reales.
+
+### F22.05 — Auditoría integral y puerta de cierre técnico comercial
+[Matriz y riesgos](docs/F22/05-auditoria-cierre.md). Migración 097; semántica única de estado efectivo, protocolo defensivo de bloqueo en inserciones de decisiones, contrato de 12 RPC/11 auxiliares, QA integral y concurrencia. En validación sandbox; no autoriza producción, datos reales, contratos ni facturación.

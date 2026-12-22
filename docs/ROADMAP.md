@@ -201,8 +201,8 @@ Propuesta de incrementos del módulo 29; el alcance financiero real requiere dec
 | F22.01 | Fundamentos: módulo opt-in, catálogo de referencias de servicio por cliente y permisos ([contrato](F22/01-fundamentos-comerciales.md); PR #106 integrado) |
 | F22.02 | Borradores versionados de propuestas y condiciones comerciales, importes de simulación sin obligaciones ([contrato](F22/02-propuestas-versionadas.md); PR #107 integrado) |
 | F22.03 | Revisión y autorización interna no vinculante, cambios y vencimientos ([contrato](F22/03-revision-interna.md); integrada PR #108) |
-| F22.04 | Historial, indicadores comerciales, privacidad y reportes autorizados ([contrato](F22/04-historial-reportes.md); en validación) |
-| F22.05 | Auditoría integral, concurrencia y cierre técnico sandbox |
+| F22.04 | Historial, indicadores comerciales, privacidad y reportes autorizados ([contrato](F22/04-historial-reportes.md); PR #109 integrado) |
+| F22.05 | Auditoría integral, concurrencia y cierre técnico sandbox ([matriz](F22/05-auditoria-cierre.md); en validación) |
 
 La facturación fiscal, cobranza, contratos vinculantes y conexión a pasarelas se mantienen fuera de esta secuencia sandbox hasta definir requisitos y autorizar su implementación.
 
