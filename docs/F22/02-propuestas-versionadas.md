@@ -1,5 +1,5 @@
 # F22.02 — Borradores versionados de propuestas comerciales
-Estado: candidato backend/sandbox, pendiente de CI y revisión. Migración 094 después de 093. Simulación de una sola referencia de servicio, no constituye oferta enviada, aceptación, contrato, factura, impuesto, obligación, cuenta por cobrar ni precio real.
+Estado: integrado backend/sandbox (PR #107, CI #438/#439 y main #440 aprobados). Migración 094 después de 093. Simulación de una sola referencia de servicio, no constituye oferta enviada, aceptación, contrato, factura, impuesto, obligación, cuenta por cobrar ni precio real.
 
 ## Contrato
 - Reutiliza alcance de F22.01: owner/admin activos, empresa y módulo activos, cliente exacto. El servicio debe seguir activo para crear/revisar (también para reintentar escrituras). El historial de propuestas de referencias retiradas sigue accesible al administrador autorizado y señala el retiro.
