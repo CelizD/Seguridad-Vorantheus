@@ -64,4 +64,14 @@ race "$owner" "$admin" "update public.organization_members set status='suspended
 race "$admin" "$owner" "set local role authenticated; $export_report" "$disable"
 [[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='commercial_simulation_report'") == 1 ]]
 [[ $("${db[@]}" -Atc "select enabled from public.organization_modules where organization_id='$org' and module_key='commercial'") == f ]]
-echo "F22.04 concurrent export, disabled module and suspended manager passed"
+# An active module can hold the same lock without revoking authorization.
+# The export must label its observation only AFTER the lock wait.
+"${db[@]}" -c "$enable"
+stamp="select 'report_marker='||extract(epoch from (public.export_commercial_report('$org','$client')->>'as_of')::timestamptz)::text;"
+race "$owner" "$admin" "$enable" "$stamp"
+released=$(grep -oE 'release_marker=[0-9]+[.][0-9]+' "$scratch/a.log" | tail -1 | cut -d= -f2)
+observed=$(grep -oE 'report_marker=[0-9]+[.][0-9]+' "$scratch/b.log" | tail -1 | cut -d= -f2)
+[[ "$released" =~ ^[0-9]+[.][0-9]+$ && "$observed" =~ ^[0-9]+[.][0-9]+$ ]] || exit 1
+[[ $("${db[@]}" -Atc "select $observed >= $released") == t ]]
+[[ $("${db[@]}" -Atc "select count(*) from sv_private.audit_events where organization_id='$org' and entity_type='commercial_simulation_report'") == 2 ]]
+echo "F22.04 concurrent export, observation after locks, disabled module and suspended manager passed"

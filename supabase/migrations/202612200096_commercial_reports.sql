@@ -21,7 +21,7 @@ end $$;
 
 -- One consistent observation, only latest versions, never silently truncate.
 -- No breakdown by person/service/identity; sums only in homogeneous currency/unit groups.
-create function sv_private.commercial_report(p_org uuid,p_client uuid) returns jsonb
+create function sv_private.commercial_report(p_org uuid,p_client uuid,p_observed_at timestamptz) returns jsonb
 language plpgsql stable set search_path='' as $$
 declare n integer;safe boolean;summary jsonb;privacy text;
 begin
@@ -32,7 +32,7 @@ begin
   order by p.id limit 1001
  ), rows as materialized (
   select h.id,v.currency,v.billing_unit,v.total_minor,
-   case when r.retired_at is not null then 'reference_retired' when (statement_timestamp() at time zone 'UTC')::date>v.valid_until then 'expired'
+   case when r.retired_at is not null then 'reference_retired' when (p_observed_at at time zone 'UTC')::date>v.valid_until then 'expired'
     else coalesce(d.decision,'draft') end effective_state
   from heads h
   join sv_private.commercial_proposal_versions v on (v.organization_id,v.client_id,v.proposal_id,v.version)=(h.organization_id,h.client_id,h.id,h.current_version)
@@ -48,13 +48,13 @@ begin
    'authorized_simulated_totals',(select coalesce(jsonb_agg(jsonb_build_object('currency',currency,'billing_unit',billing_unit,'proposals',authorized_groups.n,'total_minor',amount_minor) order by currency,billing_unit),'[]'::jsonb) from authorized_groups))
  into n,safe,summary;
  privacy:=case when n>1000 then 'limit_exceeded' when safe then 'ok' else 'suppressed' end;
- return jsonb_build_object('format','vorantheus-commercial-simulation-report-v1','as_of',statement_timestamp(),
+ return jsonb_build_object('format','vorantheus-commercial-simulation-report-v1','as_of',p_observed_at,
   'simulation_only',true,'nonbinding',true,'privacy_threshold',5,'privacy_status',privacy,
   'summary',case when privacy='ok' then summary else null end);
 end $$;
 create function public.get_commercial_report(p_org uuid,p_client uuid) returns jsonb
 language sql stable security definer set search_path='' as $$
- select sv_private.commercial_report(p_org,p_client)
+ select sv_private.commercial_report(p_org,p_client,statement_timestamp())
 $$;
 create function public.export_commercial_report(p_org uuid,p_client uuid) returns jsonb
 language plpgsql security definer set search_path='' as $$
@@ -63,13 +63,14 @@ begin
  -- Lock authorization through the audit commit; the report is an observed
  -- snapshot, not a freeze of proposals nor a certification of current terms.
  perform sv_private.lock_commercial_manager(p_org,p_client);
- result:=sv_private.commercial_report(p_org,p_client);
+ -- Stamp the observation after authorization locks, not before a lock wait.
+ result:=sv_private.commercial_report(p_org,p_client,clock_timestamp());
  if result->>'privacy_status'='limit_exceeded' then raise exception 'Commercial report limit exceeded' using errcode='54000';end if;
  if result->>'privacy_status' is distinct from 'ok' then raise exception 'Commercial report suppressed' using errcode='55000';end if;
  insert into sv_private.audit_events(organization_id,scope,actor_user_id,action,entity_type,entity_id,details)
  values(p_org,'tenant',auth.uid(),'export','commercial_simulation_report',delivery::text,jsonb_build_object('sandbox_only',true,'format',result->'format','privacy_status',result->'privacy_status'));
  return result||jsonb_build_object('export_id',delivery);
 end $$;
-revoke all on function sv_private.commercial_report(uuid,uuid),public.get_commercial_report(uuid,uuid),public.export_commercial_report(uuid,uuid),public.list_commercial_proposal_review_history(uuid,uuid,uuid,integer) from public,anon,authenticated,service_role;
+revoke all on function sv_private.commercial_report(uuid,uuid,timestamptz),public.get_commercial_report(uuid,uuid),public.export_commercial_report(uuid,uuid),public.list_commercial_proposal_review_history(uuid,uuid,uuid,integer) from public,anon,authenticated,service_role;
 grant execute on function public.get_commercial_report(uuid,uuid),public.export_commercial_report(uuid,uuid),public.list_commercial_proposal_review_history(uuid,uuid,uuid,integer) to authenticated;
 commit;

@@ -35,7 +35,7 @@ begin
  foreach f in array array['list_commercial_proposal_review_history(uuid,uuid,uuid,integer)','get_commercial_report(uuid,uuid)','export_commercial_report(uuid,uuid)'] loop
   if not exists(select 1 from pg_proc p where p.oid=to_regprocedure('public.'||f) and p.prosecdef and exists(select 1 from unnest(p.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')) then raise exception 'Unsafe RPC %',f;end if;
   foreach r in array array['anon','authenticated','service_role'] loop
-   if has_function_privilege(r,'public.'||f,'EXECUTE') is distinct from (r='authenticated') or has_function_privilege(r,'sv_private.commercial_report(uuid,uuid)','EXECUTE') then raise exception 'Grant % %',r,f;end if;
+   if has_function_privilege(r,'public.'||f,'EXECUTE') is distinct from (r='authenticated') or has_function_privilege(r,'sv_private.commercial_report(uuid,uuid,timestamptz)','EXECUTE') then raise exception 'Grant % %',r,f;end if;
   end loop;
  end loop;
 end $$;
