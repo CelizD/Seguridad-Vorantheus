@@ -370,4 +370,7 @@ Migraciones 021–024: centro operativo, ubicación puntual, portal del cliente,
 [Contrato y alcance](docs/F22/01-fundamentos-comerciales.md). Migración 093; catálogo de referencias por cliente, módulo opt-in, permisos, retiro inmutable, idempotencia y auditoría transaccional. Backend sandbox integrado (PR #106; CI #433/#434 y main #435); sin cotizaciones vinculantes, datos fiscales, facturación, cobro ni integraciones reales.
 
 ### F22.02 — Borradores versionados de propuestas comerciales
-[Contrato y límites](docs/F22/02-propuestas-versionadas.md). Migración 094; simulación de una referencia de servicio, aritmética entera, historial inmutable, versiones con concurrencia optimista, auditoría atómica. En validación, sin obligaciones, envío, facturación, cobro ni datos reales.
+[Contrato y límites](docs/F22/02-propuestas-versionadas.md). Migración 094; simulación de una referencia de servicio, aritmética entera, historial inmutable, versiones con concurrencia optimista, auditoría atómica. Integrado (PR #107, CI #438/#439 y main #440); sin obligaciones, envío, facturación, cobro ni datos reales.
+
+### F22.03 — Revisión y autorización comercial interna no vinculante
+[Contrato y límites](docs/F22/03-revision-interna.md). Migración 095; decisiones inmutables por versión, revisión independiente, autorización interna separada, solicitud de cambios, vigencia UTC y estado histórico explícito. En validación sandbox; sin aceptación contractual, envío, facturación ni cobro.
