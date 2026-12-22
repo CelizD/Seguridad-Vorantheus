@@ -217,6 +217,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200094_comm
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/commercial_proposal_drafts.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200095_commercial_proposal_review.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/commercial_proposal_review.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200096_commercial_reports.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/commercial_reports.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
@@ -259,3 +261,5 @@ bash scripts/test-db-f22-concurrency.sh
 bash scripts/test-db-f22-proposals-concurrency.sh
 
 bash scripts/test-db-f22-review-concurrency.sh
+
+bash scripts/test-db-f22-report-concurrency.sh
