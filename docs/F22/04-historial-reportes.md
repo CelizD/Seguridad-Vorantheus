@@ -13,3 +13,5 @@ Umbral conservador de cinco **propuestas**, no cinco personas. Si hay menos de c
 
 ## QA
 Ambos runners SQL prueban grants, aislamiento, desactivación, histórico, cursor, estado vencido/retirado, supresión de estados y monedas, suma entera, tope, exportación y rollback por fallo de auditoría. PostgreSQL real añade carreras de revocación de módulo y membresía antes de exportar, desactivación después de que exportación obtuvo los locks, y comprobación de sello posterior a la espera de un lock sin revocación. F22.05 queda pendiente de auditoría independiente y cierre; no autoriza producción ni tratamiento de datos reales.
+
+Integrada por PR #109, CI #450/#451 aprobados tras corrección del sello de observación posterior a los locks.
