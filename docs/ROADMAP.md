@@ -193,7 +193,7 @@
 | F21.04 | Historial, privacidad y reportes autorizados, sin dispersión ([contratos](F21/04-historial-privacidad-reportes.md); PR #104 integrado) |
 | F21.05 | Auditoría integral y cierre técnico backend/sandbox acreditado ([acta, matriz y riesgos](F21/05-auditoria-cierre.md); PR #105; CI main #429) |
 
-### F22 — Administración comercial completa (en desarrollo, sandbox)
+### F22 — Administración comercial completa (cierre técnico backend/sandbox)
 Propuesta de incrementos del módulo 29; el alcance financiero real requiere decisión y autorización separadas.
 
 | Incremento | Alcance propuesto |
@@ -202,7 +202,7 @@ Propuesta de incrementos del módulo 29; el alcance financiero real requiere dec
 | F22.02 | Borradores versionados de propuestas y condiciones comerciales, importes de simulación sin obligaciones ([contrato](F22/02-propuestas-versionadas.md); PR #107 integrado) |
 | F22.03 | Revisión y autorización interna no vinculante, cambios y vencimientos ([contrato](F22/03-revision-interna.md); integrada PR #108) |
 | F22.04 | Historial, indicadores comerciales, privacidad y reportes autorizados ([contrato](F22/04-historial-reportes.md); PR #109 integrado) |
-| F22.05 | Auditoría integral, concurrencia y cierre técnico sandbox ([matriz](F22/05-auditoria-cierre.md); en validación) |
+| F22.05 | Auditoría integral, concurrencia y cierre técnico sandbox ([matriz](F22/05-auditoria-cierre.md); PR #110 integrado, CI main #457) |
 
 La facturación fiscal, cobranza, contratos vinculantes y conexión a pasarelas se mantienen fuera de esta secuencia sandbox hasta definir requisitos y autorizar su implementación.
 
