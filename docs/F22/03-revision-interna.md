@@ -12,4 +12,4 @@ Estado: candidato backend/sandbox, pendiente de CI y revisión. Migración 095 t
 ## QA
 Pruebas SQL en ambos runners: permisos, aislamiento, separación, vigencia, cambios en ambos pasos, supersesión, reintento, suspensión de revisor, desactivación y retiro, inmutabilidad, rollback de auditoría. Seis carreras PostgreSQL: espera de autorización por membresía activa con comprobación de sello posterior al desbloqueo, reintento simultáneo de revisión y autorización, suspensión de revisor, revisión stale repeatable read frente a nueva versión, retiro antes de revisión. No sustituye una validación de negocio, privacidad, retención ni pruebas de carga/entorno real.
 
-Integrada en main mediante PR #108 (CI #443/#444 aprobados), incluida la regresión del sello posterior al bloqueo del revisor.
+Integrada en main mediante PR #108 (CI #443/#444 y main #445 aprobados), incluida la regresión del sello posterior al bloqueo del revisor.

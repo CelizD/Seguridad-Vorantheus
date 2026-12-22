@@ -106,7 +106,7 @@ end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003393',true);
 select public.decide_commercial_proposal(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid,current_setting('fr.p1')::uuid,2,1,'reviewed',gen_random_uuid());
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003391',true);
-do $ declare a uuid:=current_setting('fc.a')::uuid;c uuid:=current_setting('fc.c')::uuid;p uuid:=current_setting('fr.p1')::uuid;d date:=(statement_timestamp() at time zone 'UTC')::date;v jsonb;
+do $$ declare a uuid:=current_setting('fc.a')::uuid;c uuid:=current_setting('fc.c')::uuid;p uuid:=current_setting('fr.p1')::uuid;d date:=(statement_timestamp() at time zone 'UTC')::date;v jsonb;
 begin
  perform public.decide_commercial_proposal(a,c,p,2,2,'authorized_internal',gen_random_uuid());
  if public.get_commercial_report(a,c)->>'privacy_status' is distinct from 'suppressed' then raise exception 'Small currency group';end if;
@@ -115,9 +115,9 @@ begin
  perform public.retire_commercial_service_reference(a,c,current_setting('fr.r')::uuid);
  v:=public.get_commercial_report(a,c);
  if v#>>'{summary,effective_states,reference_retired}' is distinct from '5' or v#>'{summary,authorized_simulated_totals}' is distinct from '[]'::jsonb then raise exception 'Retired amounts';end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000003394',true);
-do $ begin
+do $$ begin
  begin perform public.get_commercial_report(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid);raise exception 'Operations report';exception when insufficient_privilege then null;end;
  begin perform public.export_commercial_report(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid);raise exception 'Operations export';exception when insufficient_privilege then null;end;
  begin perform public.list_commercial_proposal_review_history(current_setting('fc.a')::uuid,current_setting('fc.c')::uuid,current_setting('fr.p1')::uuid);raise exception 'Operations history';exception when insufficient_privilege then null;end;
