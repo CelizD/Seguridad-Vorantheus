@@ -1,6 +1,22 @@
 import { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
 const db = new PGlite();
+
+// psql envía una sentencia a la vez; PGlite.exec envía el texto completo, lo que congela
+// statement_timestamp() para todo el archivo. Se separa respetando comillas y comentarios.
+const token = /--[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^']|'')*'|"(?:[^"]|"")*"|(\$(?:[A-Za-z_]\w*)?\$)[\s\S]*?\1|;/g;
+function statements(sql) {
+  const parts = [];
+  let start = 0;
+  for (const match of sql.matchAll(token)) {
+    if (match[0] !== ";") continue;
+    parts.push(sql.slice(start, match.index + 1));
+    start = match.index + 1;
+  }
+  parts.push(sql.slice(start));
+  return parts.filter(part => part.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "").trim());
+}
+
 try {
   for (const file of [
     "tests/sql/bootstrap.sql",
@@ -226,7 +242,7 @@ try {
     "tests/sql/f22_integral.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
-    await db.exec(sql);
+    for (const statement of statements(sql)) await db.exec(statement);
     console.log("PASS",file);
   }
 } finally { await db.close(); }
