@@ -1,6 +1,6 @@
 # F06.05 — Validación integral y preparación del piloto
 
-Estado: candidato técnico de sandbox, no lanzamiento comercial. La suite integra las migraciones 001–024 y añade una prueba de coherencia entre monitoreo, ubicación puntual, estadísticas y portal. No sustituye Supabase Auth real, pruebas de dispositivos, restauración ni aceptación del cliente.
+Estado: candidato técnico de sandbox, no lanzamiento comercial. La suite de F06 integró las migraciones 001–024 y añadió una prueba de coherencia entre monitoreo, ubicación puntual, estadísticas y portal. No sustituye Supabase Auth real, pruebas de dispositivos, restauración ni aceptación del cliente.
 
 ## Matriz de aceptación
 | Caso | Evidencia automatizada | Campo / pendiente |
@@ -16,7 +16,7 @@ Estado: candidato técnico de sandbox, no lanzamiento comercial. La suite integr
 
 ## Preparación del entorno aislado
 1. Crear un proyecto Supabase de staging separado y un despliegue HTTPS no productivo; limitar accesos, habilitar confirmación de correo y configurar URLs de retorno exactas.
-2. Aplicar migraciones 001–024 en orden contra un proyecto vacío de staging. No ejecutar scripts/test-db.sh ni bootstrap.sql sobre staging o producción: simulan auth sobre una base desechable.
+2. Aplicar en orden todas las migraciones de `supabase/migrations/` (97 archivos, hasta `202612200097`) contra un proyecto vacío de staging y ejecutar `supabase/checks/verify-schema.sql`. No ejecutar scripts/test-db.sh ni bootstrap.sql sobre staging o producción: simulan auth sobre una base desechable.
 3. Configurar variables según .env.example; claves privadas solo en el entorno de provisioning, nunca en el navegador. Configurar evidencia con scripts/configure-patrol-evidence.mjs de acuerdo con F03.03. Verificar backup y restauración aislada antes de probar.
 4. Crear empresas A/B, clientes y sitios distintos, puestos, turnos y cuentas ficticias. Asignar supervisor/monitor solo a A1; conceder portal a una identidad confirmada independiente. Configurar QR de prueba.
 5. Ejecutar flujo completo entrada → rondín → evidencia → salida/relevo → PDF maestro; comparar panel y portal. Repetir con conexión interrumpida y reintento. Probar revocaciones e intentos fuera de ámbito. Usar fotos ficticias; nunca INE, rostros o placas reales.
