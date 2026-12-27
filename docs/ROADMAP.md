@@ -206,6 +206,20 @@ Propuesta de incrementos del módulo 29; el alcance financiero real requiere dec
 
 La facturación fiscal, cobranza, contratos vinculantes y conexión a pasarelas se mantienen fuera de esta secuencia sandbox hasta definir requisitos y autorizar su implementación.
 
+## F23 — Auditoría técnica integral y preparación de cierre (abierta)
+
+| Incremento | Alcance |
+| --- | --- |
+| F23.01 | Inventario técnico integral ([matriz y línea base](F23/01-inventario-tecnico.md)) |
+| F23.02 | Auditoría de interfaces, navegación, accesibilidad y flujos por rol |
+| F23.03 | Auditoría backend, contratos, procesamiento y persistencia |
+| F23.04 | Auditoría de seguridad, permisos, privacidad y aislamiento multiempresa |
+| F23.05 | Auditoría de infraestructura, operación, staging y recuperación |
+| F23.06 | Clasificación y resolución de deuda técnica y brechas verificadas |
+| F23.07 | Matriz de aceptación, evidencias y cierre formal condicionado |
+
+La auditoría no habilita producción, piloto, datos reales, pagos ni integraciones externas.
+
 ## Criterios de piloto
 
 - 90 % o más de rondines con todos los puntos.
