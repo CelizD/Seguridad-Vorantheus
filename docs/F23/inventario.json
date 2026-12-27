@@ -1,0 +1,1577 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "5fd89d8a92128d67072c4fd046dbe450c523930e",
+  "baselineCI": {
+    "runNumber": 463,
+    "runId": 52164112149,
+    "jobs": [
+      "domain",
+      "postgres"
+    ]
+  },
+  "counts": {
+    "trackedFiles": 728,
+    "pages": 89,
+    "routeHandlers": 21,
+    "actionFiles": 46,
+    "migrations": 97,
+    "domainTestFiles": 38,
+    "sqlFiles": 143
+  },
+  "modules": [
+    {
+      "id": "01",
+      "name": "Gestión multiempresa",
+      "phase": "F01",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/admin/actions.ts",
+        "src/app/account/admin/client-access/actions.ts",
+        "src/app/account/admin/client-access/page.tsx",
+        "src/app/account/admin/page.tsx",
+        "src/app/account/page.tsx",
+        "src/app/auth/confirm/page.tsx",
+        "src/app/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql",
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/isolation.sql",
+        "tests/sql/identity.sql"
+      ],
+      "docs": [
+        "docs/F01/01-multiempresa.md",
+        "docs/F01/02-identidad.md",
+        "docs/F01/03-staff-auditoria.md"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Personal y credenciales",
+      "phase": "F02",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/personnel/actions.ts",
+        "src/app/account/personnel/card/page.tsx",
+        "src/app/account/personnel/page.tsx",
+        "src/app/account/personnel/verify/page.tsx",
+        "src/app/account/personnel/verify/verifier.tsx",
+        "src/app/api/personnel/photo/route.ts"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/personnel.sql"
+      ],
+      "docs": [
+        "docs/F02/01-pwa-offline.md",
+        "docs/F02/02-personal-credenciales.md",
+        "docs/F02/03-asistencia-turnos.md",
+        "docs/F02/04-sincronizacion-operativa.md"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Asistencia y turnos",
+      "phase": "F02",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/shifts/absences/actions.ts",
+        "src/app/account/shifts/absences/page.tsx",
+        "src/app/account/shifts/actions.ts",
+        "src/app/account/shifts/attendance-button.tsx",
+        "src/app/account/shifts/attendance-provider.tsx",
+        "src/app/account/shifts/locations/page.tsx",
+        "src/app/account/shifts/mine/my-shifts.tsx",
+        "src/app/account/shifts/mine/page.tsx",
+        "src/app/account/shifts/operation-types.ts",
+        "src/app/account/shifts/page.tsx",
+        "src/app/account/shifts/shared.tsx",
+        "src/app/account/shifts/substitutions/actions.ts",
+        "src/app/account/shifts/substitutions/page.tsx",
+        "src/app/account/shifts/sync/page.tsx",
+        "src/app/api/guard/attendance/route.ts",
+        "src/app/guard/shifts/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200006_shifts_attendance.sql",
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/attendance.sql",
+        "tests/sql/attendance_sync.sql"
+      ],
+      "docs": [
+        "docs/F02/01-pwa-offline.md",
+        "docs/F02/02-personal-credenciales.md",
+        "docs/F02/03-asistencia-turnos.md",
+        "docs/F02/04-sincronizacion-operativa.md"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Cobertura",
+      "phase": "F07",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/monitoring/coverage/actions.ts",
+        "src/app/account/monitoring/coverage/calendar/actions.ts",
+        "src/app/account/monitoring/coverage/calendar/page.tsx",
+        "src/app/account/monitoring/coverage/page.tsx",
+        "src/app/account/shifts/absences/actions.ts",
+        "src/app/account/shifts/absences/page.tsx",
+        "src/app/account/shifts/substitutions/actions.ts",
+        "src/app/account/shifts/substitutions/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200025_coverage_targets.sql",
+        "supabase/migrations/202612200026_coverage_weekly.sql",
+        "supabase/migrations/202612200027_shift_substitutions.sql",
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/coverage.sql",
+        "tests/sql/coverage_forecast.sql",
+        "tests/sql/shift_substitutions.sql",
+        "tests/sql/shift_absences.sql",
+        "tests/sql/f07_integral.sql"
+      ],
+      "docs": [
+        "docs/F07/01-cobertura.md",
+        "docs/F07/02-cobertura-programada.md",
+        "docs/F07/03-sustituciones.md",
+        "docs/F07/04-ausencias.md",
+        "docs/F07/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Equipo y activos",
+      "phase": "F08",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/equipment/actions.ts",
+        "src/app/account/equipment/custody/actions.ts",
+        "src/app/account/equipment/custody/page.tsx",
+        "src/app/account/equipment/losses/actions.ts",
+        "src/app/account/equipment/losses/page.tsx",
+        "src/app/account/equipment/maintenance/actions.ts",
+        "src/app/account/equipment/maintenance/page.tsx",
+        "src/app/account/equipment/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200029_equipment_catalog.sql",
+        "supabase/migrations/202612200030_equipment_custody.sql",
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/equipment_catalog.sql",
+        "tests/sql/equipment_custody.sql",
+        "tests/sql/equipment_maintenance.sql",
+        "tests/sql/equipment_losses.sql",
+        "tests/sql/f08_integral.sql"
+      ],
+      "docs": [
+        "docs/F08/01-catalogo-equipo.md",
+        "docs/F08/02-asignacion-custodia.md",
+        "docs/F08/03-mantenimiento.md",
+        "docs/F08/04-extravios-recuperacion.md",
+        "docs/F08/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Rondines digitales",
+      "phase": "F03",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/patrols/actions.ts",
+        "src/app/account/patrols/history/page.tsx",
+        "src/app/account/patrols/page.tsx",
+        "src/app/account/patrols/print/page.tsx",
+        "src/app/account/patrols/print/selection.tsx",
+        "src/app/account/patrols/print/sheet/route.ts",
+        "src/app/account/patrols/route-editor.tsx",
+        "src/app/account/patrols/runs/[id]/page.tsx",
+        "src/app/account/patrols/runs/page.tsx",
+        "src/app/account/patrols/types.ts",
+        "src/app/account/patrols/verify/page.tsx",
+        "src/app/account/patrols/verify/verifier.tsx",
+        "src/app/api/guard/patrol/route.ts",
+        "src/app/guard/patrols/[id]/page.tsx",
+        "src/app/guard/patrols/evidence.tsx",
+        "src/app/guard/patrols/operator.tsx",
+        "src/app/guard/patrols/page.tsx",
+        "src/app/guard/patrols/queue-client.tsx",
+        "src/app/guard/patrols/shared.tsx",
+        "src/app/guard/patrols/types.ts"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql",
+        "supabase/migrations/202612200009_patrol_execution.sql",
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/patrol_configuration.sql",
+        "tests/sql/patrol_execution.sql",
+        "tests/sql/patrol_sync.sql"
+      ],
+      "docs": [
+        "docs/F03/01-puntos-qr-recorridos.md",
+        "docs/F03/02-ejecucion-rondines.md",
+        "docs/F03/03-evidencias-pdf.md",
+        "docs/F03/04-sincronizacion-rondines.md"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Bitácora y consignas",
+      "phase": "F04",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/instructions/[id]/page.tsx",
+        "src/app/account/instructions/actions.ts",
+        "src/app/account/instructions/page.tsx",
+        "src/app/account/instructions/shared.tsx",
+        "src/app/account/instructions/types.ts",
+        "src/app/account/logbook/page.tsx",
+        "src/app/api/guard/instructions/route.ts",
+        "src/app/guard/instructions/page.tsx",
+        "src/app/guard/instructions/reader.tsx",
+        "src/app/guard/logbook/actions.ts",
+        "src/app/guard/logbook/page.tsx",
+        "src/app/guard/logbook/shared.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql",
+        "supabase/migrations/202612200013_digital_logbook.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/instructions.sql",
+        "tests/sql/logbook.sql"
+      ],
+      "docs": [
+        "docs/F04/01-consignas-operativas.md",
+        "docs/F04/02-bitacora-digital.md",
+        "docs/F04/03-visitantes.md",
+        "docs/F04/04-incidentes.md",
+        "docs/F04/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Entrega y recepción",
+      "phase": "F05",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/handovers/master.tsx",
+        "src/app/account/handovers/page.tsx",
+        "src/app/api/guard/handover-master/route.ts",
+        "src/app/api/guard/handover-photo/route.ts",
+        "src/app/api/guard/handover-signature/route.ts",
+        "src/app/guard/handovers/actions.ts",
+        "src/app/guard/handovers/page.tsx",
+        "src/app/guard/handovers/photo.tsx",
+        "src/app/guard/handovers/shared.tsx",
+        "src/app/guard/handovers/signature.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200016_shift_handovers.sql",
+        "supabase/migrations/202612200017_handover_photos.sql",
+        "supabase/migrations/202612200018_handover_signatures.sql",
+        "supabase/migrations/202612200019_handover_master_report.sql",
+        "supabase/migrations/202612200020_handover_master_scope_lock.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/handovers.sql",
+        "tests/sql/handover_photos.sql",
+        "tests/sql/handover_signatures.sql",
+        "tests/sql/f05_integral.sql"
+      ],
+      "docs": [
+        "docs/F05/01-relevo-base.md",
+        "docs/F05/02-fotos-relevo.md",
+        "docs/F05/03-firmas-relevo.md",
+        "docs/F05/04-pdf-maestro.md",
+        "docs/F05/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Supervisiones",
+      "phase": "F09",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/supervisions/actions.ts",
+        "src/app/account/supervisions/findings/actions.ts",
+        "src/app/account/supervisions/findings/detail/page.tsx",
+        "src/app/account/supervisions/findings/detail/photo.tsx",
+        "src/app/account/supervisions/findings/page.tsx",
+        "src/app/account/supervisions/page.tsx",
+        "src/app/account/supervisions/visits/actions.ts",
+        "src/app/account/supervisions/visits/page.tsx",
+        "src/app/api/supervision/evidence/route.ts"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200033_supervision_records.sql",
+        "supabase/migrations/202612200034_supervision_visits.sql",
+        "supabase/migrations/202612200035_supervision_findings.sql",
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/supervision_records.sql",
+        "tests/sql/supervision_visits.sql",
+        "tests/sql/supervision_findings.sql",
+        "tests/sql/supervision_evidence.sql",
+        "tests/sql/f09_integral.sql"
+      ],
+      "docs": [
+        "docs/F09/01-registro-supervisiones.md",
+        "docs/F09/02-planificacion-visitas.md",
+        "docs/F09/03-hallazgos-correctivas.md",
+        "docs/F09/04-evidencias-historial.md",
+        "docs/F09/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Formularios configurables",
+      "phase": "F10",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/forms/actions.ts",
+        "src/app/account/forms/builder.tsx",
+        "src/app/account/forms/capture.tsx",
+        "src/app/account/forms/distribution/actions.ts",
+        "src/app/account/forms/distribution/page.tsx",
+        "src/app/account/forms/page.tsx",
+        "src/app/account/forms/responses/detail/page.tsx",
+        "src/app/account/forms/responses/page.tsx",
+        "src/app/account/forms/responses/photo.tsx",
+        "src/app/api/forms/evidence/route.ts",
+        "src/app/api/forms/export/route.ts",
+        "src/app/guard/forms/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql",
+        "supabase/migrations/202612200038_form_responses.sql",
+        "supabase/migrations/202612200039_form_distribution.sql",
+        "supabase/migrations/202612200040_form_response_evidence.sql",
+        "supabase/migrations/202612200041_form_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/form_templates.sql",
+        "tests/sql/form_responses.sql",
+        "tests/sql/form_distribution.sql",
+        "tests/sql/form_response_evidence.sql",
+        "tests/sql/f10_integral.sql"
+      ],
+      "docs": [
+        "docs/F10/01-motor-plantillas.md",
+        "docs/F10/02-captura-respuestas.md",
+        "docs/F10/03-distribucion.md",
+        "docs/F10/04-consulta-evidencias-exportacion.md",
+        "docs/F10/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Visitantes manuales",
+      "phase": "F04",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/visitors/page.tsx",
+        "src/app/guard/visitors/actions.ts",
+        "src/app/guard/visitors/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200014_visitor_register.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/visitors.sql"
+      ],
+      "docs": [
+        "docs/F04/01-consignas-operativas.md",
+        "docs/F04/02-bitacora-digital.md",
+        "docs/F04/03-visitantes.md",
+        "docs/F04/04-incidentes.md",
+        "docs/F04/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Prerregistro de visitantes",
+      "phase": "F11",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/visitors/preregistration/actions.ts",
+        "src/app/account/visitors/preregistration/invitations/actions.ts",
+        "src/app/account/visitors/preregistration/invitations/issue.tsx",
+        "src/app/account/visitors/preregistration/invitations/page.tsx",
+        "src/app/account/visitors/preregistration/page.tsx",
+        "src/app/account/visitors/preregistration/reports/page.tsx",
+        "src/app/api/visitors/report/route.ts",
+        "src/app/guard/visitors/invitations/actions.ts",
+        "src/app/guard/visitors/invitations/lookup.tsx",
+        "src/app/guard/visitors/invitations/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql",
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql",
+        "supabase/migrations/202612200045_visitor_reporting.sql",
+        "supabase/migrations/202612200046_visitor_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/visitor_preregistration.sql",
+        "tests/sql/visitor_invitations.sql",
+        "tests/sql/visitor_arrival.sql",
+        "tests/sql/visitor_reporting.sql",
+        "tests/sql/f11_integral.sql"
+      ],
+      "docs": [
+        "docs/F11/01-prerregistro.md",
+        "docs/F11/02-invitaciones.md",
+        "docs/F11/03-llegada.md",
+        "docs/F11/04-seguimiento-reportes.md",
+        "docs/F11/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Vehículos",
+      "phase": "F12",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/vehicles/actions.ts",
+        "src/app/account/vehicles/page.tsx",
+        "src/app/account/vehicles/reports/page.tsx",
+        "src/app/api/vehicles/report/route.ts",
+        "src/app/guard/vehicles/access.tsx",
+        "src/app/guard/vehicles/actions.ts",
+        "src/app/guard/vehicles/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql",
+        "supabase/migrations/202612200048_vehicle_movements.sql",
+        "supabase/migrations/202612200049_vehicle_access.sql",
+        "supabase/migrations/202612200050_vehicle_reporting.sql",
+        "supabase/migrations/202612200051_vehicle_export_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/vehicle_catalog.sql",
+        "tests/sql/vehicle_movements.sql",
+        "tests/sql/vehicle_access.sql",
+        "tests/sql/vehicle_reporting.sql",
+        "tests/sql/f12_integral.sql"
+      ],
+      "docs": [
+        "docs/F12/01-catalogo-vehiculos.md",
+        "docs/F12/02-movimientos.md",
+        "docs/F12/03-validacion-accesos.md",
+        "docs/F12/04-seguimiento-reportes.md",
+        "docs/F12/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Activos y mercancías",
+      "phase": "F18",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/goods/actions.ts",
+        "src/app/account/goods/authorizations/actions.ts",
+        "src/app/account/goods/authorizations/page.tsx",
+        "src/app/account/goods/history/page.tsx",
+        "src/app/account/goods/page.tsx",
+        "src/app/api/goods/report/route.ts",
+        "src/app/guard/goods/actions.ts",
+        "src/app/guard/goods/authorization-form.tsx",
+        "src/app/guard/goods/movement-form.tsx",
+        "src/app/guard/goods/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200076_goods_catalog.sql",
+        "supabase/migrations/202612200077_goods_movements.sql",
+        "supabase/migrations/202612200078_goods_authorizations.sql",
+        "supabase/migrations/202612200079_goods_history.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/goods_catalog.sql",
+        "tests/sql/goods_movements.sql",
+        "tests/sql/goods_authorizations.sql",
+        "tests/sql/f18_integral.sql"
+      ],
+      "docs": [
+        "docs/F18/01-fundamentos-catalogo.md",
+        "docs/F18/02-movimientos-documentacion.md",
+        "docs/F18/03-autorizacion-trazabilidad.md",
+        "docs/F18/04-historial-reportes.md",
+        "docs/F18/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Paquetería",
+      "phase": "F19",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/parcels/actions.ts",
+        "src/app/account/parcels/custody/actions.ts",
+        "src/app/account/parcels/custody/page.tsx",
+        "src/app/account/parcels/history/page.tsx",
+        "src/app/account/parcels/page.tsx",
+        "src/app/api/parcels/report/route.ts",
+        "src/app/guard/parcels/actions.ts",
+        "src/app/guard/parcels/delivery-form.tsx",
+        "src/app/guard/parcels/page.tsx",
+        "src/app/guard/parcels/receipt-form.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql",
+        "supabase/migrations/202612200081_parcel_receipts.sql",
+        "supabase/migrations/202612200082_parcel_custody.sql",
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/parcel_receiving_points.sql",
+        "tests/sql/parcel_receipts.sql",
+        "tests/sql/parcel_custody.sql",
+        "tests/sql/parcel_history.sql",
+        "tests/sql/f19_integral.sql"
+      ],
+      "docs": [
+        "docs/F19/01-fundamentos-paqueteria.md",
+        "docs/F19/02-recepcion-documentacion.md",
+        "docs/F19/03-custodia-entrega.md",
+        "docs/F19/04-historial-reportes.md",
+        "docs/F19/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Centro de monitoreo",
+      "phase": "F06",
+      "scope": "ubicacion_puntual",
+      "surface": [
+        "src/app/account/monitoring/locations/page.tsx",
+        "src/app/account/monitoring/page.tsx",
+        "src/app/account/monitoring/statistics/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200021_monitoring_overview.sql",
+        "supabase/migrations/202612200022_monitoring_locations.sql",
+        "supabase/migrations/202612200023_client_portal.sql",
+        "supabase/migrations/202612200024_monitoring_statistics.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/monitoring.sql",
+        "tests/sql/monitoring_locations.sql",
+        "tests/sql/monitoring_statistics.sql",
+        "tests/sql/f06_integral.sql"
+      ],
+      "docs": [
+        "docs/F06/01-monitoring.md",
+        "docs/F06/02-monitoring-locations.md",
+        "docs/F06/03-client-portal.md",
+        "docs/F06/04-monitoring-statistics.md",
+        "docs/F06/05-validacion-piloto.md"
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Incidentes",
+      "phase": "F04",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/incidents/actions.ts",
+        "src/app/account/incidents/page.tsx",
+        "src/app/guard/incidents/actions.ts",
+        "src/app/guard/incidents/page.tsx",
+        "src/app/guard/incidents/shared.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200015_incident_management.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/incidents.sql",
+        "tests/sql/f04_integral.sql"
+      ],
+      "docs": [
+        "docs/F04/01-consignas-operativas.md",
+        "docs/F04/02-bitacora-digital.md",
+        "docs/F04/03-visitantes.md",
+        "docs/F04/04-incidentes.md",
+        "docs/F04/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Pánico",
+      "phase": "F13",
+      "scope": "simulacion",
+      "surface": [
+        "src/app/account/panic-drills/actions.ts",
+        "src/app/account/panic-drills/page.tsx",
+        "src/app/account/panic-drills/reports/page.tsx",
+        "src/app/api/panic-drills/metrics/route.ts",
+        "src/app/guard/panic-drills/actions.ts",
+        "src/app/guard/panic-drills/form.tsx",
+        "src/app/guard/panic-drills/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200052_panic_drills.sql",
+        "supabase/migrations/202612200053_panic_drill_management.sql",
+        "supabase/migrations/202612200054_panic_drill_followups.sql",
+        "supabase/migrations/202612200055_panic_drill_reporting.sql",
+        "supabase/migrations/202612200056_panic_drill_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/panic_drills.sql",
+        "tests/sql/panic_drill_management.sql",
+        "tests/sql/panic_drill_followups.sql",
+        "tests/sql/panic_drill_reporting.sql",
+        "tests/sql/f13_integral.sql"
+      ],
+      "docs": [
+        "docs/F13/01-fundamentos-panico.md",
+        "docs/F13/02-gestion-simulacros.md",
+        "docs/F13/03-escalamiento-simulacros.md",
+        "docs/F13/04-historial-metricas.md",
+        "docs/F13/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Emergencias",
+      "phase": "F20",
+      "scope": "simulacion",
+      "surface": [
+        "src/app/account/emergencies/actions.ts",
+        "src/app/account/emergencies/coordination/actions.ts",
+        "src/app/account/emergencies/coordination/coordination-form.tsx",
+        "src/app/account/emergencies/coordination/page.tsx",
+        "src/app/account/emergencies/history/page.tsx",
+        "src/app/account/emergencies/page.tsx",
+        "src/app/api/emergencies/report/route.ts",
+        "src/app/guard/emergencies/actions.ts",
+        "src/app/guard/emergencies/page.tsx",
+        "src/app/guard/emergencies/simulation-form.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql",
+        "supabase/migrations/202612200085_emergency_simulated_events.sql",
+        "supabase/migrations/202612200086_emergency_simulation_coordination.sql",
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/emergency_coordination_points.sql",
+        "tests/sql/emergency_simulated_events.sql",
+        "tests/sql/emergency_simulation_coordination.sql",
+        "tests/sql/emergency_simulation_history.sql",
+        "tests/sql/f20_integral.sql"
+      ],
+      "docs": [
+        "docs/F20/01-fundamentos-emergencias.md",
+        "docs/F20/02-eventos-simulados.md",
+        "docs/F20/03-coordinacion-simulada.md",
+        "docs/F20/04-historial-reportes.md",
+        "docs/F20/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Comunicación",
+      "phase": "F14",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/communication/actions.ts",
+        "src/app/account/communication/history/page.tsx",
+        "src/app/account/communication/page.tsx",
+        "src/app/account/communication/thread/actions.ts",
+        "src/app/account/communication/thread/form.tsx",
+        "src/app/account/communication/thread/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200057_communication_channels.sql",
+        "supabase/migrations/202612200058_communication_messages.sql",
+        "supabase/migrations/202612200059_communication_receipts.sql",
+        "supabase/migrations/202612200060_communication_history.sql",
+        "supabase/migrations/202612200061_communication_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/communication_channels.sql",
+        "tests/sql/communication_messages.sql",
+        "tests/sql/communication_receipts.sql",
+        "tests/sql/communication_history.sql",
+        "tests/sql/f14_integral.sql"
+      ],
+      "docs": [
+        "docs/F14/01-fundamentos-comunicacion.md",
+        "docs/F14/02-mensajeria-interna.md",
+        "docs/F14/03-recepcion-seguimiento.md",
+        "docs/F14/04-historial-privacidad.md",
+        "docs/F14/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Evidencias y privacidad",
+      "phase": "F03/F05",
+      "scope": "componente",
+      "surface": [
+        "src/app/api/guard/handover-photo/route.ts",
+        "src/app/api/guard/patrol-evidence/route.ts",
+        "src/app/guard/handovers/photo.tsx",
+        "src/app/guard/patrols/evidence.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql",
+        "supabase/migrations/202612200017_handover_photos.sql",
+        "supabase/migrations/202612200018_handover_signatures.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/patrol_evidence.sql",
+        "tests/sql/patrol_sync.sql",
+        "tests/sql/handover_photos.sql"
+      ],
+      "docs": [
+        "docs/F03/01-puntos-qr-recorridos.md",
+        "docs/F03/02-ejecucion-rondines.md",
+        "docs/F03/03-evidencias-pdf.md",
+        "docs/F03/04-sincronizacion-rondines.md",
+        "docs/F05/01-relevo-base.md",
+        "docs/F05/02-fotos-relevo.md",
+        "docs/F05/03-firmas-relevo.md",
+        "docs/F05/04-pdf-maestro.md",
+        "docs/F05/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "22",
+      "name": "PDF de rondín y maestro",
+      "phase": "F03/F05",
+      "scope": "componente",
+      "surface": [
+        "src/app/account/handovers/master.tsx",
+        "src/app/api/guard/handover-master/route.ts",
+        "src/app/api/guard/patrol-report/route.ts"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+        "supabase/migrations/202612200016_shift_handovers.sql",
+        "supabase/migrations/202612200017_handover_photos.sql",
+        "supabase/migrations/202612200018_handover_signatures.sql",
+        "supabase/migrations/202612200019_handover_master_report.sql",
+        "supabase/migrations/202612200020_handover_master_scope_lock.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/patrol_evidence.sql",
+        "tests/sql/handover_master.sql"
+      ],
+      "docs": [
+        "docs/F03/01-puntos-qr-recorridos.md",
+        "docs/F03/02-ejecucion-rondines.md",
+        "docs/F03/03-evidencias-pdf.md",
+        "docs/F03/04-sincronizacion-rondines.md",
+        "docs/F05/01-relevo-base.md",
+        "docs/F05/02-fotos-relevo.md",
+        "docs/F05/03-firmas-relevo.md",
+        "docs/F05/04-pdf-maestro.md",
+        "docs/F05/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Automatización",
+      "phase": "F15",
+      "scope": "simulacion",
+      "surface": [
+        "src/app/account/automation/actions.ts",
+        "src/app/account/automation/evaluation-form.tsx",
+        "src/app/account/automation/history/page.tsx",
+        "src/app/account/automation/page.tsx",
+        "src/app/account/automation/results/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200062_automation_rules.sql",
+        "supabase/migrations/202612200063_automation_simulations.sql",
+        "supabase/migrations/202612200064_automation_reviews.sql",
+        "supabase/migrations/202612200065_automation_history.sql",
+        "supabase/migrations/202612200066_automation_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/automation_rules.sql",
+        "tests/sql/automation_simulations.sql",
+        "tests/sql/automation_reviews.sql",
+        "tests/sql/automation_history.sql",
+        "tests/sql/f15_integral.sql"
+      ],
+      "docs": [
+        "docs/F15/01-fundamentos-automatizacion.md",
+        "docs/F15/02-evaluacion-simulada.md",
+        "docs/F15/03-seguimiento-revision.md",
+        "docs/F15/04-historial-metricas-privacidad.md",
+        "docs/F15/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Integraciones / QSS",
+      "phase": "F16",
+      "scope": "sin_conexion",
+      "surface": [
+        "src/app/account/integrations/actions.ts",
+        "src/app/account/integrations/history/page.tsx",
+        "src/app/account/integrations/mappings/page.tsx",
+        "src/app/account/integrations/mappings/reconciliation-form.tsx",
+        "src/app/account/integrations/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200067_integration_drafts.sql",
+        "supabase/migrations/202612200068_integration_mappings.sql",
+        "supabase/migrations/202612200069_integration_reconciliation.sql",
+        "supabase/migrations/202612200070_integration_history.sql",
+        "supabase/migrations/202612200071_integration_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/integration_drafts.sql",
+        "tests/sql/integration_mappings.sql",
+        "tests/sql/integration_reconciliation.sql",
+        "tests/sql/f16_integral.sql"
+      ],
+      "docs": [
+        "docs/F16/01-fundamentos-integraciones.md",
+        "docs/F16/02-mapeo-contrato.md",
+        "docs/F16/03-reconciliacion-simulada.md",
+        "docs/F16/04-historial-privacidad.md",
+        "docs/F16/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "25",
+      "name": "PWA y modo sin conexión",
+      "phase": "F02/F03",
+      "scope": "componente",
+      "surface": [
+        "public/guard-assets/icon-192.png",
+        "public/guard-assets/icon-512.png",
+        "public/guard-assets/manifest.webmanifest",
+        "public/guard-assets/offline.css",
+        "public/guard-assets/offline.html",
+        "public/guard-sw.js",
+        "src/app/api/guard/sync/route.ts",
+        "src/app/guard/page.tsx",
+        "src/app/guard/patrols/queue-client.tsx",
+        "src/app/guard/workspace.tsx",
+        "src/attendance-queue.mjs",
+        "src/guard-queue.mjs",
+        "src/patrol-queue.mjs"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200004_guard_queue.sql",
+        "supabase/migrations/202612200007_attendance_sync.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/guard_queue.sql",
+        "tests/sql/attendance_sync.sql",
+        "tests/sql/patrol_sync.sql"
+      ],
+      "docs": [
+        "docs/F02/01-pwa-offline.md",
+        "docs/F02/02-personal-credenciales.md",
+        "docs/F02/03-asistencia-turnos.md",
+        "docs/F02/04-sincronizacion-operativa.md",
+        "docs/F03/01-puntos-qr-recorridos.md",
+        "docs/F03/02-ejecucion-rondines.md",
+        "docs/F03/03-evidencias-pdf.md",
+        "docs/F03/04-sincronizacion-rondines.md"
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Portal cliente",
+      "phase": "F06",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/admin/client-access/actions.ts",
+        "src/app/account/admin/client-access/page.tsx",
+        "src/app/client/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/client_portal.sql"
+      ],
+      "docs": [
+        "docs/F06/01-monitoring.md",
+        "docs/F06/02-monitoring-locations.md",
+        "docs/F06/03-client-portal.md",
+        "docs/F06/04-monitoring-statistics.md",
+        "docs/F06/05-validacion-piloto.md"
+      ]
+    },
+    {
+      "id": "27",
+      "name": "Indicadores",
+      "phase": "F17",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/indicators/page.tsx",
+        "src/app/account/indicators/reports/page.tsx",
+        "src/app/api/indicators/report/route.ts"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200072_indicator_definitions.sql",
+        "supabase/migrations/202612200073_indicator_values.sql",
+        "supabase/migrations/202612200074_indicator_dashboard.sql",
+        "supabase/migrations/202612200075_indicator_reporting.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/indicator_definitions.sql",
+        "tests/sql/indicator_values.sql",
+        "tests/sql/f17_integral.sql"
+      ],
+      "docs": [
+        "docs/F17/01-fundamentos-indicadores.md",
+        "docs/F17/02-motor-calculo.md",
+        "docs/F17/03-visualizacion-seguimiento.md",
+        "docs/F17/04-reportes-privacidad.md",
+        "docs/F17/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Prenómina",
+      "phase": "F21",
+      "scope": "backend_preliminar",
+      "surface": [],
+      "migrations": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql",
+        "supabase/migrations/202612200089_prepayroll_consolidation.sql",
+        "supabase/migrations/202612200090_prepayroll_review.sql",
+        "supabase/migrations/202612200091_prepayroll_history.sql",
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/prepayroll_periods.sql",
+        "tests/sql/prepayroll_consolidation.sql",
+        "tests/sql/prepayroll_review.sql",
+        "tests/sql/prepayroll_history.sql",
+        "tests/sql/f21_contract.sql",
+        "tests/sql/f21_integral.sql"
+      ],
+      "docs": [
+        "docs/F21/01-fundamentos-prenomina.md",
+        "docs/F21/02-consolidacion-asistencia.md",
+        "docs/F21/03-revision-autorizacion-preliminar.md",
+        "docs/F21/04-historial-privacidad-reportes.md",
+        "docs/F21/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Administración comercial",
+      "phase": "F22",
+      "scope": "backend_no_vinculante",
+      "surface": [],
+      "migrations": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql",
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql",
+        "supabase/migrations/202612200095_commercial_proposal_review.sql",
+        "supabase/migrations/202612200096_commercial_reports.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/commercial_service_references.sql",
+        "tests/sql/commercial_proposal_drafts.sql",
+        "tests/sql/commercial_proposal_review.sql",
+        "tests/sql/commercial_reports.sql",
+        "tests/sql/f22_contract.sql",
+        "tests/sql/f22_integral.sql"
+      ],
+      "docs": [
+        "docs/F22/01-fundamentos-comerciales.md",
+        "docs/F22/02-propuestas-versionadas.md",
+        "docs/F22/03-revision-interna.md",
+        "docs/F22/04-historial-reportes.md",
+        "docs/F22/05-auditoria-cierre.md"
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Staff y auditoría",
+      "phase": "F01",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/audit/page.tsx",
+        "src/app/staff/actions.ts",
+        "src/app/staff/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/staff_audit.sql"
+      ],
+      "docs": [
+        "docs/F01/01-multiempresa.md",
+        "docs/F01/02-identidad.md",
+        "docs/F01/03-staff-auditoria.md"
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Configuración empresarial",
+      "phase": "F01",
+      "scope": "roles_fijos",
+      "surface": [
+        "src/app/account/admin/actions.ts",
+        "src/app/account/admin/client-access/actions.ts",
+        "src/app/account/admin/client-access/page.tsx",
+        "src/app/account/admin/page.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql",
+        "supabase/migrations/202612200002_identity_invitations.sql",
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/identity.sql",
+        "tests/sql/isolation.sql",
+        "tests/sql/staff_audit.sql"
+      ],
+      "docs": [
+        "docs/F01/01-multiempresa.md",
+        "docs/F01/02-identidad.md",
+        "docs/F01/03-staff-auditoria.md"
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Generador QR",
+      "phase": "F03",
+      "scope": "interfaz",
+      "surface": [
+        "src/app/account/patrols/print/page.tsx",
+        "src/app/account/patrols/print/selection.tsx",
+        "src/app/account/patrols/print/sheet/route.ts",
+        "src/app/account/patrols/verify/page.tsx",
+        "src/app/account/patrols/verify/verifier.tsx"
+      ],
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "sqlTests": [
+        "tests/sql/patrol_configuration.sql"
+      ],
+      "docs": [
+        "docs/F03/01-puntos-qr-recorridos.md",
+        "docs/F03/02-ejecucion-rondines.md",
+        "docs/F03/03-evidencias-pdf.md",
+        "docs/F03/04-sincronizacion-rondines.md"
+      ]
+    }
+  ],
+  "files": {
+    "pages": [
+      "src/app/account/admin/client-access/page.tsx",
+      "src/app/account/admin/page.tsx",
+      "src/app/account/audit/page.tsx",
+      "src/app/account/automation/history/page.tsx",
+      "src/app/account/automation/page.tsx",
+      "src/app/account/automation/results/page.tsx",
+      "src/app/account/communication/history/page.tsx",
+      "src/app/account/communication/page.tsx",
+      "src/app/account/communication/thread/page.tsx",
+      "src/app/account/emergencies/coordination/page.tsx",
+      "src/app/account/emergencies/history/page.tsx",
+      "src/app/account/emergencies/page.tsx",
+      "src/app/account/equipment/custody/page.tsx",
+      "src/app/account/equipment/losses/page.tsx",
+      "src/app/account/equipment/maintenance/page.tsx",
+      "src/app/account/equipment/page.tsx",
+      "src/app/account/forms/distribution/page.tsx",
+      "src/app/account/forms/page.tsx",
+      "src/app/account/forms/responses/detail/page.tsx",
+      "src/app/account/forms/responses/page.tsx",
+      "src/app/account/goods/authorizations/page.tsx",
+      "src/app/account/goods/history/page.tsx",
+      "src/app/account/goods/page.tsx",
+      "src/app/account/handovers/page.tsx",
+      "src/app/account/incidents/page.tsx",
+      "src/app/account/indicators/page.tsx",
+      "src/app/account/indicators/reports/page.tsx",
+      "src/app/account/instructions/[id]/page.tsx",
+      "src/app/account/instructions/page.tsx",
+      "src/app/account/integrations/history/page.tsx",
+      "src/app/account/integrations/mappings/page.tsx",
+      "src/app/account/integrations/page.tsx",
+      "src/app/account/logbook/page.tsx",
+      "src/app/account/monitoring/coverage/calendar/page.tsx",
+      "src/app/account/monitoring/coverage/page.tsx",
+      "src/app/account/monitoring/locations/page.tsx",
+      "src/app/account/monitoring/page.tsx",
+      "src/app/account/monitoring/statistics/page.tsx",
+      "src/app/account/page.tsx",
+      "src/app/account/panic-drills/page.tsx",
+      "src/app/account/panic-drills/reports/page.tsx",
+      "src/app/account/parcels/custody/page.tsx",
+      "src/app/account/parcels/history/page.tsx",
+      "src/app/account/parcels/page.tsx",
+      "src/app/account/patrols/history/page.tsx",
+      "src/app/account/patrols/page.tsx",
+      "src/app/account/patrols/print/page.tsx",
+      "src/app/account/patrols/runs/[id]/page.tsx",
+      "src/app/account/patrols/runs/page.tsx",
+      "src/app/account/patrols/verify/page.tsx",
+      "src/app/account/personnel/card/page.tsx",
+      "src/app/account/personnel/page.tsx",
+      "src/app/account/personnel/verify/page.tsx",
+      "src/app/account/shifts/absences/page.tsx",
+      "src/app/account/shifts/locations/page.tsx",
+      "src/app/account/shifts/mine/page.tsx",
+      "src/app/account/shifts/page.tsx",
+      "src/app/account/shifts/substitutions/page.tsx",
+      "src/app/account/shifts/sync/page.tsx",
+      "src/app/account/supervisions/findings/detail/page.tsx",
+      "src/app/account/supervisions/findings/page.tsx",
+      "src/app/account/supervisions/page.tsx",
+      "src/app/account/supervisions/visits/page.tsx",
+      "src/app/account/vehicles/page.tsx",
+      "src/app/account/vehicles/reports/page.tsx",
+      "src/app/account/visitors/page.tsx",
+      "src/app/account/visitors/preregistration/invitations/page.tsx",
+      "src/app/account/visitors/preregistration/page.tsx",
+      "src/app/account/visitors/preregistration/reports/page.tsx",
+      "src/app/auth/confirm/page.tsx",
+      "src/app/client/page.tsx",
+      "src/app/guard/emergencies/page.tsx",
+      "src/app/guard/forms/page.tsx",
+      "src/app/guard/goods/page.tsx",
+      "src/app/guard/handovers/page.tsx",
+      "src/app/guard/incidents/page.tsx",
+      "src/app/guard/instructions/page.tsx",
+      "src/app/guard/logbook/page.tsx",
+      "src/app/guard/page.tsx",
+      "src/app/guard/panic-drills/page.tsx",
+      "src/app/guard/parcels/page.tsx",
+      "src/app/guard/patrols/[id]/page.tsx",
+      "src/app/guard/patrols/page.tsx",
+      "src/app/guard/shifts/page.tsx",
+      "src/app/guard/vehicles/page.tsx",
+      "src/app/guard/visitors/invitations/page.tsx",
+      "src/app/guard/visitors/page.tsx",
+      "src/app/page.tsx",
+      "src/app/staff/page.tsx"
+    ],
+    "routeHandlers": [
+      "src/app/account/patrols/print/sheet/route.ts",
+      "src/app/api/emergencies/report/route.ts",
+      "src/app/api/forms/evidence/route.ts",
+      "src/app/api/forms/export/route.ts",
+      "src/app/api/goods/report/route.ts",
+      "src/app/api/guard/attendance/route.ts",
+      "src/app/api/guard/handover-master/route.ts",
+      "src/app/api/guard/handover-photo/route.ts",
+      "src/app/api/guard/handover-signature/route.ts",
+      "src/app/api/guard/instructions/route.ts",
+      "src/app/api/guard/patrol-evidence/route.ts",
+      "src/app/api/guard/patrol-report/route.ts",
+      "src/app/api/guard/patrol/route.ts",
+      "src/app/api/guard/sync/route.ts",
+      "src/app/api/indicators/report/route.ts",
+      "src/app/api/panic-drills/metrics/route.ts",
+      "src/app/api/parcels/report/route.ts",
+      "src/app/api/personnel/photo/route.ts",
+      "src/app/api/supervision/evidence/route.ts",
+      "src/app/api/vehicles/report/route.ts",
+      "src/app/api/visitors/report/route.ts"
+    ],
+    "actionFiles": [
+      "src/app/account/admin/actions.ts",
+      "src/app/account/admin/client-access/actions.ts",
+      "src/app/account/automation/actions.ts",
+      "src/app/account/communication/actions.ts",
+      "src/app/account/communication/thread/actions.ts",
+      "src/app/account/emergencies/actions.ts",
+      "src/app/account/emergencies/coordination/actions.ts",
+      "src/app/account/equipment/actions.ts",
+      "src/app/account/equipment/custody/actions.ts",
+      "src/app/account/equipment/losses/actions.ts",
+      "src/app/account/equipment/maintenance/actions.ts",
+      "src/app/account/forms/actions.ts",
+      "src/app/account/forms/distribution/actions.ts",
+      "src/app/account/goods/actions.ts",
+      "src/app/account/goods/authorizations/actions.ts",
+      "src/app/account/incidents/actions.ts",
+      "src/app/account/instructions/actions.ts",
+      "src/app/account/integrations/actions.ts",
+      "src/app/account/monitoring/coverage/actions.ts",
+      "src/app/account/monitoring/coverage/calendar/actions.ts",
+      "src/app/account/panic-drills/actions.ts",
+      "src/app/account/parcels/actions.ts",
+      "src/app/account/parcels/custody/actions.ts",
+      "src/app/account/patrols/actions.ts",
+      "src/app/account/personnel/actions.ts",
+      "src/app/account/shifts/absences/actions.ts",
+      "src/app/account/shifts/actions.ts",
+      "src/app/account/shifts/substitutions/actions.ts",
+      "src/app/account/supervisions/actions.ts",
+      "src/app/account/supervisions/findings/actions.ts",
+      "src/app/account/supervisions/visits/actions.ts",
+      "src/app/account/vehicles/actions.ts",
+      "src/app/account/visitors/preregistration/actions.ts",
+      "src/app/account/visitors/preregistration/invitations/actions.ts",
+      "src/app/actions.ts",
+      "src/app/guard/emergencies/actions.ts",
+      "src/app/guard/goods/actions.ts",
+      "src/app/guard/handovers/actions.ts",
+      "src/app/guard/incidents/actions.ts",
+      "src/app/guard/logbook/actions.ts",
+      "src/app/guard/panic-drills/actions.ts",
+      "src/app/guard/parcels/actions.ts",
+      "src/app/guard/vehicles/actions.ts",
+      "src/app/guard/visitors/actions.ts",
+      "src/app/guard/visitors/invitations/actions.ts",
+      "src/app/staff/actions.ts"
+    ],
+    "migrations": [
+      "supabase/migrations/202612200001_core_multi_tenant.sql",
+      "supabase/migrations/202612200002_identity_invitations.sql",
+      "supabase/migrations/202612200003_staff_audit.sql",
+      "supabase/migrations/202612200004_guard_queue.sql",
+      "supabase/migrations/202612200005_personnel_credentials.sql",
+      "supabase/migrations/202612200006_shifts_attendance.sql",
+      "supabase/migrations/202612200007_attendance_sync.sql",
+      "supabase/migrations/202612200008_patrol_configuration.sql",
+      "supabase/migrations/202612200009_patrol_execution.sql",
+      "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+      "supabase/migrations/202612200011_patrol_sync.sql",
+      "supabase/migrations/202612200012_operational_instructions.sql",
+      "supabase/migrations/202612200013_digital_logbook.sql",
+      "supabase/migrations/202612200014_visitor_register.sql",
+      "supabase/migrations/202612200015_incident_management.sql",
+      "supabase/migrations/202612200016_shift_handovers.sql",
+      "supabase/migrations/202612200017_handover_photos.sql",
+      "supabase/migrations/202612200018_handover_signatures.sql",
+      "supabase/migrations/202612200019_handover_master_report.sql",
+      "supabase/migrations/202612200020_handover_master_scope_lock.sql",
+      "supabase/migrations/202612200021_monitoring_overview.sql",
+      "supabase/migrations/202612200022_monitoring_locations.sql",
+      "supabase/migrations/202612200023_client_portal.sql",
+      "supabase/migrations/202612200024_monitoring_statistics.sql",
+      "supabase/migrations/202612200025_coverage_targets.sql",
+      "supabase/migrations/202612200026_coverage_weekly.sql",
+      "supabase/migrations/202612200027_shift_substitutions.sql",
+      "supabase/migrations/202612200028_shift_absences.sql",
+      "supabase/migrations/202612200029_equipment_catalog.sql",
+      "supabase/migrations/202612200030_equipment_custody.sql",
+      "supabase/migrations/202612200031_equipment_maintenance.sql",
+      "supabase/migrations/202612200032_equipment_losses.sql",
+      "supabase/migrations/202612200033_supervision_records.sql",
+      "supabase/migrations/202612200034_supervision_visits.sql",
+      "supabase/migrations/202612200035_supervision_findings.sql",
+      "supabase/migrations/202612200036_supervision_evidence.sql",
+      "supabase/migrations/202612200037_form_templates.sql",
+      "supabase/migrations/202612200038_form_responses.sql",
+      "supabase/migrations/202612200039_form_distribution.sql",
+      "supabase/migrations/202612200040_form_response_evidence.sql",
+      "supabase/migrations/202612200041_form_integrity.sql",
+      "supabase/migrations/202612200042_visitor_preregistration.sql",
+      "supabase/migrations/202612200043_visitor_invitations.sql",
+      "supabase/migrations/202612200044_visitor_arrival.sql",
+      "supabase/migrations/202612200045_visitor_reporting.sql",
+      "supabase/migrations/202612200046_visitor_integrity.sql",
+      "supabase/migrations/202612200047_vehicle_catalog.sql",
+      "supabase/migrations/202612200048_vehicle_movements.sql",
+      "supabase/migrations/202612200049_vehicle_access.sql",
+      "supabase/migrations/202612200050_vehicle_reporting.sql",
+      "supabase/migrations/202612200051_vehicle_export_integrity.sql",
+      "supabase/migrations/202612200052_panic_drills.sql",
+      "supabase/migrations/202612200053_panic_drill_management.sql",
+      "supabase/migrations/202612200054_panic_drill_followups.sql",
+      "supabase/migrations/202612200055_panic_drill_reporting.sql",
+      "supabase/migrations/202612200056_panic_drill_integrity.sql",
+      "supabase/migrations/202612200057_communication_channels.sql",
+      "supabase/migrations/202612200058_communication_messages.sql",
+      "supabase/migrations/202612200059_communication_receipts.sql",
+      "supabase/migrations/202612200060_communication_history.sql",
+      "supabase/migrations/202612200061_communication_integrity.sql",
+      "supabase/migrations/202612200062_automation_rules.sql",
+      "supabase/migrations/202612200063_automation_simulations.sql",
+      "supabase/migrations/202612200064_automation_reviews.sql",
+      "supabase/migrations/202612200065_automation_history.sql",
+      "supabase/migrations/202612200066_automation_integrity.sql",
+      "supabase/migrations/202612200067_integration_drafts.sql",
+      "supabase/migrations/202612200068_integration_mappings.sql",
+      "supabase/migrations/202612200069_integration_reconciliation.sql",
+      "supabase/migrations/202612200070_integration_history.sql",
+      "supabase/migrations/202612200071_integration_integrity.sql",
+      "supabase/migrations/202612200072_indicator_definitions.sql",
+      "supabase/migrations/202612200073_indicator_values.sql",
+      "supabase/migrations/202612200074_indicator_dashboard.sql",
+      "supabase/migrations/202612200075_indicator_reporting.sql",
+      "supabase/migrations/202612200076_goods_catalog.sql",
+      "supabase/migrations/202612200077_goods_movements.sql",
+      "supabase/migrations/202612200078_goods_authorizations.sql",
+      "supabase/migrations/202612200079_goods_history.sql",
+      "supabase/migrations/202612200080_parcel_receiving_points.sql",
+      "supabase/migrations/202612200081_parcel_receipts.sql",
+      "supabase/migrations/202612200082_parcel_custody.sql",
+      "supabase/migrations/202612200083_parcel_history.sql",
+      "supabase/migrations/202612200084_emergency_coordination_points.sql",
+      "supabase/migrations/202612200085_emergency_simulated_events.sql",
+      "supabase/migrations/202612200086_emergency_simulation_coordination.sql",
+      "supabase/migrations/202612200087_emergency_simulation_history.sql",
+      "supabase/migrations/202612200088_prepayroll_periods.sql",
+      "supabase/migrations/202612200089_prepayroll_consolidation.sql",
+      "supabase/migrations/202612200090_prepayroll_review.sql",
+      "supabase/migrations/202612200091_prepayroll_history.sql",
+      "supabase/migrations/202612200092_prepayroll_integrity.sql",
+      "supabase/migrations/202612200093_commercial_service_catalog.sql",
+      "supabase/migrations/202612200094_commercial_proposal_drafts.sql",
+      "supabase/migrations/202612200095_commercial_proposal_review.sql",
+      "supabase/migrations/202612200096_commercial_reports.sql",
+      "supabase/migrations/202612200097_commercial_integrity.sql"
+    ],
+    "domainTestFiles": [
+      "tests/access.test.mjs",
+      "tests/administration.test.mjs",
+      "tests/attendance-queue.test.mjs",
+      "tests/attendance.test.mjs",
+      "tests/automation.test.mjs",
+      "tests/communication-history.test.mjs",
+      "tests/communication.test.mjs",
+      "tests/emergencies.test.mjs",
+      "tests/forms.test.mjs",
+      "tests/goods.test.mjs",
+      "tests/guard-queue.test.mjs",
+      "tests/guard-worker.test.mjs",
+      "tests/handover-master.test.mjs",
+      "tests/handover-signature.test.mjs",
+      "tests/identity.test.mjs",
+      "tests/incidents.test.mjs",
+      "tests/indicators.test.mjs",
+      "tests/instructions.test.mjs",
+      "tests/integrations.test.mjs",
+      "tests/logbook.test.mjs",
+      "tests/monitoring-map.test.mjs",
+      "tests/monitoring-statistics.test.mjs",
+      "tests/monitoring.test.mjs",
+      "tests/panic-drill-reports.test.mjs",
+      "tests/panic-drills.test.mjs",
+      "tests/parcels.test.mjs",
+      "tests/patrol-evidence.test.mjs",
+      "tests/patrol-execution.test.mjs",
+      "tests/patrol-queue.test.mjs",
+      "tests/patrol.test.mjs",
+      "tests/personnel.test.mjs",
+      "tests/preregistration.test.mjs",
+      "tests/staging-preflight.test.mjs",
+      "tests/vehicle-reports.test.mjs",
+      "tests/vehicles.test.mjs",
+      "tests/visitor-invitations.test.mjs",
+      "tests/visitor-reports.test.mjs",
+      "tests/visitors.test.mjs"
+    ],
+    "sqlFiles": [
+      "tests/sql/attendance.sql",
+      "tests/sql/attendance_sync.sql",
+      "tests/sql/automation_history.sql",
+      "tests/sql/automation_reviews.sql",
+      "tests/sql/automation_rules.sql",
+      "tests/sql/automation_simulations.sql",
+      "tests/sql/bootstrap.sql",
+      "tests/sql/client_portal.sql",
+      "tests/sql/commercial_proposal_drafts.sql",
+      "tests/sql/commercial_proposal_review.sql",
+      "tests/sql/commercial_reports.sql",
+      "tests/sql/commercial_service_references.sql",
+      "tests/sql/communication_channels.sql",
+      "tests/sql/communication_history.sql",
+      "tests/sql/communication_messages.sql",
+      "tests/sql/communication_messages_fixture.sql",
+      "tests/sql/communication_receipts.sql",
+      "tests/sql/communication_receipts_fixture.sql",
+      "tests/sql/coverage.sql",
+      "tests/sql/coverage_forecast.sql",
+      "tests/sql/emergency_coordination_points.sql",
+      "tests/sql/emergency_simulated_events.sql",
+      "tests/sql/emergency_simulation_coordination.sql",
+      "tests/sql/emergency_simulation_history.sql",
+      "tests/sql/equipment_catalog.sql",
+      "tests/sql/equipment_custody.sql",
+      "tests/sql/equipment_losses.sql",
+      "tests/sql/equipment_maintenance.sql",
+      "tests/sql/f04_integral.sql",
+      "tests/sql/f05_contract.sql",
+      "tests/sql/f05_integral.sql",
+      "tests/sql/f06_integral.sql",
+      "tests/sql/f07_contract.sql",
+      "tests/sql/f07_integral.sql",
+      "tests/sql/f08_concurrency_fixture.sql",
+      "tests/sql/f08_contract.sql",
+      "tests/sql/f08_integral.sql",
+      "tests/sql/f09_concurrency_fixture.sql",
+      "tests/sql/f09_contract.sql",
+      "tests/sql/f09_integral.sql",
+      "tests/sql/f10_concurrency_fixture.sql",
+      "tests/sql/f10_contract.sql",
+      "tests/sql/f10_integral.sql",
+      "tests/sql/f11_concurrency_fixture.sql",
+      "tests/sql/f11_contract.sql",
+      "tests/sql/f11_integral.sql",
+      "tests/sql/f12_access_fixture.sql",
+      "tests/sql/f12_contract.sql",
+      "tests/sql/f12_integral.sql",
+      "tests/sql/f12_movements_fixture.sql",
+      "tests/sql/f13_contract.sql",
+      "tests/sql/f13_integral.sql",
+      "tests/sql/f14_concurrency_fixture.sql",
+      "tests/sql/f14_contract.sql",
+      "tests/sql/f14_integral.sql",
+      "tests/sql/f15_concurrency_fixture.sql",
+      "tests/sql/f15_contract.sql",
+      "tests/sql/f15_integral.sql",
+      "tests/sql/f16_concurrency_fixture.sql",
+      "tests/sql/f16_contract.sql",
+      "tests/sql/f16_integral.sql",
+      "tests/sql/f17_concurrency_fixture.sql",
+      "tests/sql/f17_contract.sql",
+      "tests/sql/f17_integral.sql",
+      "tests/sql/f18_concurrency_fixture.sql",
+      "tests/sql/f18_contract.sql",
+      "tests/sql/f18_integral.sql",
+      "tests/sql/f19_concurrency_fixture.sql",
+      "tests/sql/f19_contract.sql",
+      "tests/sql/f19_integral.sql",
+      "tests/sql/f20_concurrency_fixture.sql",
+      "tests/sql/f20_contract.sql",
+      "tests/sql/f20_integral.sql",
+      "tests/sql/f21_contract.sql",
+      "tests/sql/f21_integral.sql",
+      "tests/sql/f21_review_concurrency_fixture.sql",
+      "tests/sql/f22_concurrency_fixture.sql",
+      "tests/sql/f22_contract.sql",
+      "tests/sql/f22_integral.sql",
+      "tests/sql/f22_integrity_concurrency_fixture.sql",
+      "tests/sql/f22_proposal_concurrency_fixture.sql",
+      "tests/sql/f22_report_concurrency_fixture.sql",
+      "tests/sql/f22_review_concurrency_fixture.sql",
+      "tests/sql/form_distribution.sql",
+      "tests/sql/form_response_evidence.sql",
+      "tests/sql/form_responses.sql",
+      "tests/sql/form_templates.sql",
+      "tests/sql/goods_authorizations.sql",
+      "tests/sql/goods_catalog.sql",
+      "tests/sql/goods_movements.sql",
+      "tests/sql/guard_queue.sql",
+      "tests/sql/handover_master.sql",
+      "tests/sql/handover_photos.sql",
+      "tests/sql/handover_signatures.sql",
+      "tests/sql/handovers.sql",
+      "tests/sql/identity.sql",
+      "tests/sql/incidents.sql",
+      "tests/sql/indicator_definitions.sql",
+      "tests/sql/indicator_values.sql",
+      "tests/sql/instructions.sql",
+      "tests/sql/integration_drafts.sql",
+      "tests/sql/integration_mappings.sql",
+      "tests/sql/integration_reconciliation.sql",
+      "tests/sql/isolation.sql",
+      "tests/sql/logbook.sql",
+      "tests/sql/monitoring.sql",
+      "tests/sql/monitoring_locations.sql",
+      "tests/sql/monitoring_statistics.sql",
+      "tests/sql/panic_drill_followups.sql",
+      "tests/sql/panic_drill_followups_fixture.sql",
+      "tests/sql/panic_drill_management.sql",
+      "tests/sql/panic_drill_management_fixture.sql",
+      "tests/sql/panic_drill_reporting.sql",
+      "tests/sql/panic_drills.sql",
+      "tests/sql/parcel_custody.sql",
+      "tests/sql/parcel_history.sql",
+      "tests/sql/parcel_receipts.sql",
+      "tests/sql/parcel_receiving_points.sql",
+      "tests/sql/patrol_configuration.sql",
+      "tests/sql/patrol_evidence.sql",
+      "tests/sql/patrol_execution.sql",
+      "tests/sql/patrol_sync.sql",
+      "tests/sql/personnel.sql",
+      "tests/sql/prepayroll_consolidation.sql",
+      "tests/sql/prepayroll_history.sql",
+      "tests/sql/prepayroll_periods.sql",
+      "tests/sql/prepayroll_review.sql",
+      "tests/sql/shift_absences.sql",
+      "tests/sql/shift_substitutions.sql",
+      "tests/sql/staff_audit.sql",
+      "tests/sql/supervision_evidence.sql",
+      "tests/sql/supervision_findings.sql",
+      "tests/sql/supervision_records.sql",
+      "tests/sql/supervision_visits.sql",
+      "tests/sql/vehicle_access.sql",
+      "tests/sql/vehicle_catalog.sql",
+      "tests/sql/vehicle_movements.sql",
+      "tests/sql/vehicle_reporting.sql",
+      "tests/sql/visitor_arrival.sql",
+      "tests/sql/visitor_invitations.sql",
+      "tests/sql/visitor_preregistration.sql",
+      "tests/sql/visitor_reporting.sql",
+      "tests/sql/visitors.sql"
+    ],
+    "infrastructure": [
+      ".env.example",
+      ".github/workflows/ci.yml",
+      "docs/STAGING/01-preparacion.md",
+      "docs/STAGING/02-conexion-manual.md",
+      "next.config.ts",
+      "public/guard-assets/icon-192.png",
+      "public/guard-assets/icon-512.png",
+      "public/guard-assets/manifest.webmanifest",
+      "public/guard-assets/offline.css",
+      "public/guard-assets/offline.html",
+      "public/guard-sw.js",
+      "scripts/bootstrap-staff.mjs",
+      "scripts/configure-patrol-evidence.mjs",
+      "scripts/provision-organization.mjs",
+      "scripts/smoke-web.mjs",
+      "scripts/staging-preflight.mjs",
+      "scripts/test-db-communication-concurrency.sh",
+      "scripts/test-db-communication-receipt-concurrency.sh",
+      "scripts/test-db-concurrency.sh",
+      "scripts/test-db-f14-concurrency.sh",
+      "scripts/test-db-f15-concurrency.sh",
+      "scripts/test-db-f16-concurrency.sh",
+      "scripts/test-db-f17-concurrency.sh",
+      "scripts/test-db-f18-concurrency.sh",
+      "scripts/test-db-f19-concurrency.sh",
+      "scripts/test-db-f20-concurrency.sh",
+      "scripts/test-db-f21-review-concurrency.sh",
+      "scripts/test-db-f22-concurrency.sh",
+      "scripts/test-db-f22-integrity-concurrency.sh",
+      "scripts/test-db-f22-proposals-concurrency.sh",
+      "scripts/test-db-f22-report-concurrency.sh",
+      "scripts/test-db-f22-review-concurrency.sh",
+      "scripts/test-db-forms-concurrency.sh",
+      "scripts/test-db-local.mjs",
+      "scripts/test-db-panic-drill-concurrency.sh",
+      "scripts/test-db-panic-followup-concurrency.sh",
+      "scripts/test-db-supervision-concurrency.sh",
+      "scripts/test-db-vehicle-access-concurrency.sh",
+      "scripts/test-db-vehicle-movements-concurrency.sh",
+      "scripts/test-db-visitors-concurrency.sh",
+      "scripts/test-db.sh",
+      "scripts/test-pwa-browser.mjs",
+      "vercel.json"
+    ]
+  }
+}

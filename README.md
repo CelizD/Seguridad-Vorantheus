@@ -29,6 +29,8 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F21 — Prenómina **exclusivamente preliminar**, sin dispersión; cierre técnico backend/sandbox.
 - F22 — Administración comercial interna no vinculante, sin facturación ni cobranza; cierre técnico backend/sandbox.
 
+- F23 — Auditoría técnica integral (abierta): [inventario técnico y matriz de 32 módulos](docs/F23/01-inventario-tecnico.md).
+
 Plan de 32 módulos: 16 del MVP, 11 de la fase 2 y 5 de la fase 3. Un cierre sandbox no autoriza piloto ni producción; el alcance de cada incremento está en el [roadmap](docs/ROADMAP.md).
 
 ## Inicio local (Node.js 22+)
