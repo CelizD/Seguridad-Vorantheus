@@ -4,7 +4,7 @@ import {serverSupabase} from "./supabase";
 import {authConfig,selectedOrganizationCookie} from "./config";
 import {validEvidenceKey} from "../patrol-evidence.mjs";
 import {isUuid} from "../identity.mjs";
-export const privateHeaders={"Cache-Control":"private, no-store, max-age=0","Pragma":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
+export const privateHeaders={"Cache-Control":"private, no-store, max-age=0","Pragma":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Cross-Origin-Resource-Policy":"same-origin"};
 export function evidenceError(status:number,reason:string){return Response.json({ok:false,reason},{status,headers:privateHeaders});}
 export async function evidenceContext(org:string){
  if(!authConfig())return {ok:false as const,status:503,reason:"config"};

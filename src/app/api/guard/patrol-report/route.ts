@@ -25,7 +25,9 @@ export async function POST(request:NextRequest){
  return Response.json({ok:true,report:{...commit.data,userId:ctx.actor,organizationId:org}},{headers:privateHeaders});
 }
 export async function GET(request:NextRequest){
+ if(request.headers.get("sec-fetch-site")==="cross-site")return evidenceError(403,"origin");
  const p=request.nextUrl.searchParams,org=p.get("org")??"",run=p.get("run")??"",own=p.get("own");
+ if([...p.keys()].length!==3||["org","run","own"].some(k=>p.getAll(k).length!==1))return evidenceError(404,"not_found");
  if(!isUuid(run)||run!==run.toLowerCase()||!["true","false"].includes(own??""))return evidenceError(404,"not_found");
  const ctx=await evidenceContext(org);if(!ctx.ok)return evidenceError(ctx.status,ctx.reason);
  const {data,error}=await ctx.supabase.rpc("get_patrol_report_file",{p_org:org,p_run:run,p_own:own==="true"});

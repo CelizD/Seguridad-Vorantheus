@@ -8,6 +8,7 @@ export const dynamic="force-dynamic";
 const headers={"Cache-Control":"private, no-store, max-age=0","Content-Security-Policy":labelCsp,"Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","X-Robots-Tag":"noindex, nofollow","Cross-Origin-Resource-Policy":"same-origin"};
 const fail=(status:number,message:string)=>new Response(message,{status,headers:{...headers,"Content-Type":"text/plain; charset=utf-8"}});
 export async function GET(request:Request){
+ if(request.headers.get("sec-fetch-site")==="cross-site")return fail(403,"Sin permisos para imprimir.");
  if(!authConfig())redirect("/?status=config");
  const {supabase,selected}=await loadContext();
  if(!selected||!canManagePatrols(selected.role))return fail(403,"Sin permisos para imprimir.");

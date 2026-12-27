@@ -48,4 +48,4 @@ No son conteos de peticiones ni de casos de prueba. El catálogo se construyó d
 - `npm run test:db:local`: PGlite efímero; no prueba concurrencia multi-sesión ni red, Storage o Auth real.
 - No se añaden migraciones de aplicación ni se cambia ninguna RPC de negocio. Se amplía verificación; datos e infraestructura permanecen fuera de alcance.
 
-Estado: auditoría estática y primeras correcciones del arnés preparadas; CI de este incremento pendiente. F23.03 no acredita disponibilidad ni cierre de producción. Próximo F23.04: seguridad, privacidad, permisos efectivos, aislamiento multiempresa y pruebas negativas.
+Estado: integrado en main para sandbox. CI #470 y #471 fallaron por delimitador SQL del bootstrap; corregido en 7c644318. CI #472 y #473 (domain y postgres) aprobados; PR #115 fusionado en 46bf9848; CI de main #474 aprobado en ambos jobs. El estado externo Vercel reportó límite de despliegues; no se acredita despliegue. F23.03 no acredita disponibilidad ni cierre de producción. Próximo F23.04: seguridad, privacidad, permisos efectivos, aislamiento multiempresa y pruebas negativas.

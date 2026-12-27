@@ -228,6 +228,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/commercial_reports.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200097_commercial_integrity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f22_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f22_integral.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f23_security_isolation.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/checks/verify-schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_contract.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/f09_integral.sql
