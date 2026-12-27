@@ -2,7 +2,7 @@
 -- Fail before any changes, including when a partially initialized test cluster is reused.
 -- This is a defense in depth, not authorization to point the harness at a real project.
 begin;
-do $
+do $bootstrap_guard$
 begin
  if exists(select 1 from pg_namespace where nspname not in ('public','information_schema') and nspname !~ '^pg_')
  or exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public')
@@ -10,7 +10,7 @@ begin
  or exists(select 1 from pg_type t join pg_namespace n on n.oid=t.typnamespace where n.nspname='public')
  or exists(select 1 from pg_roles where rolname in ('anon','authenticated','service_role'))
  then raise exception 'SV_TEST_DB_NOT_EMPTY: use an empty disposable PostgreSQL cluster';end if;
-end $;
+end $bootstrap_guard$;
 create role anon nologin;
 create role authenticated nologin;
 create role service_role nologin bypassrls;
