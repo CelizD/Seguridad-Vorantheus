@@ -16,6 +16,8 @@ export default async function ShiftsPage({searchParams}:{searchParams:Promise<{f
  const {supabase,user,selected}=await loadContext();
  if(!selected||!canSuperviseShifts(selected.role))redirect("/account?status=forbidden");
  const query=await searchParams,range=resolveRange(query),manager=canManageShifts(selected.role),org=selected.id;
+ const monitoring=await supabase.from("organization_modules").select("enabled").eq("organization_id",org).eq("module_key","monitoring").maybeSingle();
+ const coverageEnabled=!monitoring.error&&monitoring.data?.enabled===true;
  const res=await supabase.rpc("list_work_shifts",{p_org:org,p_from:range.from,p_to:range.to,p_own:false});
  if(res.error)throw new Error("Could not load shifts");
  const rows:Shift[]=res.data??[];
@@ -29,7 +31,7 @@ export default async function ShiftsPage({searchParams}:{searchParams:Promise<{f
  }
  const status=typeof query.status==="string"&&Object.hasOwn(messages,query.status)?messages[query.status]:null;
  return <AdminShell title="Turnos y asistencia" description={selected.name} email={user.email??""}>
-  <nav className="section-nav">{manager?<><Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y puestos</Link><Link className="nav-link" href="/account/shifts/locations" prefetch={false}>Ubicación de instalaciones</Link></>:<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}<Link className="nav-link" href="/account/shifts/absences" prefetch={false}>Ausencias</Link><Link className="nav-link" href="/account/shifts/substitutions" prefetch={false}>Sustituciones</Link><Link className="nav-link" href="/account/shifts/sync" prefetch={false}>Revisión y conflictos</Link></nav>
+  <nav className="section-nav">{manager?<><Link className="nav-link" href="/account/personnel" prefetch={false}>Personal y puestos</Link><Link className="nav-link" href="/account/shifts/locations" prefetch={false}>Ubicación de instalaciones</Link></>:<Link className="nav-link" href="/account/shifts/mine" prefetch={false}>Mis turnos</Link>}{coverageEnabled&&<><Link className="nav-link" href="/account/shifts/absences" prefetch={false}>Ausencias</Link><Link className="nav-link" href="/account/shifts/substitutions" prefetch={false}>Sustituciones</Link></>}<Link className="nav-link" href="/account/shifts/sync" prefetch={false}>Revisión y conflictos</Link></nav>
   <p className="muted">Los estados se basan en marcas oficiales; consulta Revisiones y conflictos antes de interpretar un turno sin entrada.</p>
   {status&&<p className="notice" role="status">{status}</p>}
   {manager&&<section className="card section-card"><h2>Programar turno</h2><p className="muted">Elige una asignación vigente. Para un turno nocturno, selecciona la fecha del día siguiente en la salida. Las fechas se interpretan en la zona elegida.</p>

@@ -35,7 +35,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
   }
  }
  const href=(cursor?:string)=>"/account/emergencies?"+new URLSearchParams({site:site?.id??"",state,...(cursor?{after:cursor}:{})});
- return <AdminShell title="Emergencias" description={selected.name+" · Referencias de coordinación"} email={user.email??""}>
+ return <AdminShell title="Emergencias · Solo simulación" description={selected.name+" · Referencias de coordinación"} email={user.email??""}>
  <p className="notice">Configuración administrativa de referencias de coordinación para sandbox. No indica zonas seguras ni activa alertas, llamadas, instrucciones operativas o despachos. No usar como canal de emergencia real.</p>
  {manager&&<p><Link href={"/account/emergencies/coordination"+(site?"?"+new URLSearchParams({site:site.id}):"")} prefetch={false}>Seguimiento de eventos simulados</Link> · <Link href={"/account/emergencies/history"+(site?"?"+new URLSearchParams({site:site.id}):"")} prefetch={false}>Historial y reportes</Link></p>}
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status">{messages[q.status]}</p>}

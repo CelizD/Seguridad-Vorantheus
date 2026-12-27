@@ -104,6 +104,30 @@ try{
  const context=await browser.newContext({geolocation:{latitude:32.5,longitude:-117,accuracy:12},permissions:["geolocation"]});
  const page=await context.newPage();
  await page.goto(origin);
+ // Public UI: verify actual rendered semantics and keyboard interaction at mobile and desktop widths.
+ for(const width of [320,768,1280]){
+  await page.setViewportSize({width,height:800});
+  await page.goto(origin);
+  assert.equal(await page.locator("html").getAttribute("lang"),"es-MX");
+  assert.equal(await page.getByRole("main").count(),1);
+  assert.equal(await page.getByRole("heading",{level:1}).count(),1);
+  assert.ok(await page.getByRole("heading",{name:"Iniciar sesión"}).isVisible());
+  const login=page.locator("form").first();
+  assert.ok(await login.getByLabel("Correo electrónico").isDisabled());
+  assert.ok(await login.getByLabel("Contraseña").isDisabled());
+  assert.ok(await login.getByRole("button",{name:"Entrar",exact:true}).isDisabled());
+  assert.ok(await page.getByRole("status").isVisible());
+  const summary=page.locator("summary");
+  await summary.focus(); await summary.press("Enter");
+  assert.equal(await page.locator("details").getAttribute("open"),"");
+  assert.ok(await page.getByRole("button",{name:"Crear cuenta"}).isVisible());
+  assert.ok(await page.getByRole("button",{name:"Crear cuenta"}).isDisabled());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`Horizontal overflow at ${width}px`);
+  await summary.press("Enter");
+  assert.equal(await page.locator("details").getAttribute("open"),null);
+ }
+ await page.setViewportSize({width:1280,height:800});
+ console.log("PASS public UI: responsive login, labels, status, configuration disabled and keyboard signup disclosure");
  const attendanceSource=await readFile(new URL("../src/attendance.mjs",import.meta.url),"utf8");
  const sample=await page.evaluate(async source=>{
    const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
