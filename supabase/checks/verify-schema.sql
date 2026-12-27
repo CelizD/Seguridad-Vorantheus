@@ -1,6 +1,7 @@
 -- STG.02: catalog-only verification. Run as project database administrator AFTER migrations.
 -- No application records or secret values are read. No changes are made.
 begin read only;
+set local search_path='';
 do $$
 declare
   expected text[] := array[
@@ -107,7 +108,14 @@ declare
   rpc record;
   fn oid;
   rls boolean;
+  helper record;
+  allowed_helpers oid[];
+  expected_helpers text[] := array['sv_private.my_role(uuid)','sv_private.has_role(uuid,text[])','sv_private.can_read_site(uuid,uuid)','sv_private.can_read_client(uuid,uuid)','sv_private.assignable_member(uuid,uuid)','sv_private.personnel_photo_access(text,text)'];
 begin
+  if has_schema_privilege('anon','sv_private','USAGE,CREATE') or has_schema_privilege('authenticated','sv_private','CREATE') or not has_schema_privilege('authenticated','sv_private','USAGE') then raise exception 'Unexpected private schema privilege'; end if;
+  if exists(select 1 from pg_roles where rolname in ('anon','authenticated') and (rolsuper or rolbypassrls)) then raise exception 'Untrusted role can bypass RLS'; end if;
+  select array_agg(to_regprocedure(x)::oid) into allowed_helpers from unnest(expected_helpers) x;
+  if cardinality(allowed_helpers)<>6 or array_position(allowed_helpers,null::oid) is not null then raise exception 'Missing policy helper'; end if;
   foreach item in array expected loop
     relation := to_regclass(item);
     if relation is null then raise exception 'Missing table: %', item; end if;
@@ -120,6 +128,7 @@ begin
        has_any_column_privilege('authenticated', relation, 'SELECT,INSERT,UPDATE,REFERENCES')
        or has_table_privilege('authenticated', relation, 'DELETE,TRUNCATE,TRIGGER'))
     then raise exception 'Unexpected direct authenticated privilege: %', item; end if;
+    if item like 'sv_private.%' and (has_any_column_privilege('service_role', relation, 'SELECT,INSERT,UPDATE,REFERENCES') or has_table_privilege('service_role', relation, 'DELETE,TRUNCATE,TRIGGER')) then raise exception 'Unexpected direct service privilege: %',item; end if;
   end loop;
 
   for rpc in select * from (values
@@ -412,12 +421,22 @@ begin
   ) as checks(signature, permitted_role) loop
     fn := to_regprocedure(rpc.signature);
     if fn is null then raise exception 'Missing RPC: %', rpc.signature; end if;
-    if has_function_privilege('anon',fn,'EXECUTE') then raise exception 'Anonymous RPC execution: %',rpc.signature; end if;
-    if rpc.permitted_role is not null and not has_function_privilege(rpc.permitted_role,fn,'EXECUTE') then raise exception 'Missing required RPC permission: %',rpc.signature; end if;
-    if (rpc.permitted_role='service_role' or rpc.permitted_role is null) and has_function_privilege('authenticated',fn,'EXECUTE')
-    then raise exception 'Privileged RPC executable by authenticated users: %',rpc.signature; end if;
-    if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated RPC executable: %',rpc.signature; end if;
+    if has_function_privilege('anon',fn,'EXECUTE')
+       or has_function_privilege('authenticated',fn,'EXECUTE') is distinct from coalesce(rpc.permitted_role='authenticated',false)
+       or has_function_privilege('service_role',fn,'EXECUTE') is distinct from coalesce(rpc.permitted_role='service_role',false)
+    then raise exception 'Unexpected RPC execution privilege: %',rpc.signature; end if;
+    if rpc.signature<>'public.bootstrap_organization(text,uuid)' and not exists(
+      select 1 from pg_proc p where p.oid=fn and p.prosecdef
+        and exists(select 1 from unnest(p.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')
+    ) then raise exception 'Unsafe RPC execution context: %',rpc.signature; end if;
+  end loop;
+  for helper in select p.oid,p.prosecdef,p.proconfig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='sv_private' loop
+    if has_function_privilege('anon',helper.oid,'EXECUTE') or has_function_privilege('service_role',helper.oid,'EXECUTE')
+      or has_function_privilege('authenticated',helper.oid,'EXECUTE') is distinct from (helper.oid=any(allowed_helpers))
+    then raise exception 'Unexpected private helper execution privilege: %',helper.oid::regprocedure; end if;
+    if helper.prosecdef and not exists(select 1 from unnest(helper.proconfig) s(value) where value like 'search_path=%' and btrim(substring(value from 13),'"')='')
+    then raise exception 'Unsafe private helper search path: %',helper.oid::regprocedure; end if;
   end loop;
 end $$;
-select 'PASS' as result, 97 as expected_rls_tables, 286 as checked_rpc_permissions;
+select 'PASS' as result, 97 as expected_rls_tables, 286 as checked_rpc_permissions, 6 as permitted_policy_helpers;
 commit;

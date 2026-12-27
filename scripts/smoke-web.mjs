@@ -38,6 +38,14 @@ try {
     assert.match(protectedPage.headers.get("cache-control")??"",/no-store/);
   }
   const photo=await fetch(origin+"/api/personnel/photo");assert.equal(photo.status,503);assert.match(photo.headers.get("cache-control")??"",/no-store/);
+  // Private artifacts reject cross-site requests before auth/config; no file or cacheable response.
+  for(const path of ["/api/guard/patrol-report","/api/personnel/photo","/account/patrols/print/sheet","/api/forms/evidence","/api/supervision/evidence","/api/guard/handover-photo","/api/guard/handover-master"]){
+    const r=await fetch(origin+path,{headers:{"sec-fetch-site":"cross-site"},redirect:"manual"});
+    assert.equal(r.status,403,path);
+    assert.match(r.headers.get("cache-control")??"",/no-store/,path);
+    assert.equal(r.headers.get("cross-origin-resource-policy"),"same-origin",path);
+    assert.equal(r.headers.get("content-disposition"),null,path);
+  }
   const manifest=await fetch(origin+"/guard-assets/manifest.webmanifest");
   assert.equal(manifest.status,200);
   const info=await manifest.json();
