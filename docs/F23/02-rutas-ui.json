@@ -1,0 +1,1626 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "03fd02387d052861fcb5d192efdcdcb30ae0b734",
+  "method": "Static source inspection; HTTP smoke without credentials, no authenticated browser evidence. Static href excludes dynamic expressions.",
+  "pages": [
+    {
+      "route": "/account/admin/client-access",
+      "source": "src/app/account/admin/client-access/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext();",
+        "if(!selected||selected.role!==\"owner\")redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Accesos de clientes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "client_portal"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/admin",
+      "source": "src/app/account/admin/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canAdministerCompany(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [
+        "/account",
+        "/account/audit",
+        "/account/admin/client-access"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/audit",
+      "source": "src/app/account/audit/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canAuditCompany(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Auditoría empresarial\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/automation/history",
+      "source": "src/app/account/automation/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageRules(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial de simulaciones\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/automation",
+      "source": "src/app/account/automation/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadRules(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Automatización\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "automation"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/automation/results",
+      "source": "src/app/account/automation/results/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageRules(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Resultados simulados\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/communication/history",
+      "source": "src/app/account/communication/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadChannels(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial de comunicación\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "communication"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/communication",
+      "source": "src/app/account/communication/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadChannels(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Comunicación\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "communication"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/communication/thread",
+      "source": "src/app/account/communication/thread/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadChannels(selected.role)||!isUuid(q.site)||!isUuid(q.channel))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/emergencies/coordination",
+      "source": "src/app/account/emergencies/coordination/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageEmergencyPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Seguimiento de emergencias simuladas\""
+      ],
+      "staticHrefTargets": [
+        "/account/emergencies"
+      ],
+      "explicitModuleKeys": [
+        "emergencies"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/emergencies/history",
+      "source": "src/app/account/emergencies/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageEmergencyPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial y reportes de emergencias simuladas\""
+      ],
+      "staticHrefTargets": [
+        "/account/emergencies"
+      ],
+      "explicitModuleKeys": [
+        "emergencies"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/emergencies",
+      "source": "src/app/account/emergencies/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadEmergencyPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Emergencias\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "emergencies"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/equipment/custody",
+      "source": "src/app/account/equipment/custody/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Custodia de equipo\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/equipment/losses",
+      "source": "src/app/account/equipment/losses/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Extravíos y recuperación\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/equipment/maintenance",
+      "source": "src/app/account/equipment/maintenance/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Mantenimiento de equipo\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/equipment",
+      "source": "src/app/account/equipment/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Equipo y activos\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "equipment"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/forms/distribution",
+      "source": "src/app/account/forms/distribution/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Distribuir formulario\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/forms",
+      "source": "src/app/account/forms/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Formularios configurables\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "forms"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/forms/responses/detail",
+      "source": "src/app/account/forms/responses/detail/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\",\"guard\"].includes(selected.role)||!isUuid(q.site)||!isUuid(q.response))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Respuesta del formulario"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/forms/responses",
+      "source": "src/app/account/forms/responses/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/goods/authorizations",
+      "source": "src/app/account/goods/authorizations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageGoodsCatalog(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Pases administrativos de bienes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "asset_goods"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/goods/history",
+      "source": "src/app/account/goods/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageGoodsCatalog(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial y reportes de bienes\""
+      ],
+      "staticHrefTargets": [
+        "/account/goods"
+      ],
+      "explicitModuleKeys": [
+        "asset_goods"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/goods",
+      "source": "src/app/account/goods/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadGoodsCatalog(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Activos y mercancías\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "asset_goods"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/handovers",
+      "source": "src/app/account/handovers/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewTeamLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Entrega y recepción\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/incidents",
+      "source": "src/app/account/incidents/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewTeamLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Gestión de incidentes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/indicators",
+      "source": "src/app/account/indicators/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadIndicators(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Indicadores\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "indicators"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/indicators/reports",
+      "source": "src/app/account/indicators/reports/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadIndicators(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Reportes de indicadores\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "indicators"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/instructions/[id]",
+      "source": "src/app/account/instructions/[id]/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canSuperviseInstructions(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Detalle de consigna\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/instructions",
+      "source": "src/app/account/instructions/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canSuperviseInstructions(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Consignas operativas\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/integrations/history",
+      "source": "src/app/account/integrations/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadIntegrationDrafts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial de integraciones\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/integrations/mappings",
+      "source": "src/app/account/integrations/mappings/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadIntegrationDrafts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Mapeo QSS\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/integrations",
+      "source": "src/app/account/integrations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadIntegrationDrafts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Integraciones\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "integrations"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/logbook",
+      "source": "src/app/account/logbook/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewTeamLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Bitácora digital\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/monitoring/coverage/calendar",
+      "source": "src/app/account/monitoring/coverage/calendar/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewMonitoring(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Calendario de cobertura\""
+      ],
+      "staticHrefTargets": [
+        "/account/shifts/absences",
+        "/account/shifts"
+      ],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/monitoring/coverage",
+      "source": "src/app/account/monitoring/coverage/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewMonitoring(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Cobertura de puestos\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/monitoring/locations",
+      "source": "src/app/account/monitoring/locations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewMonitoring(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Últimas ubicaciones\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/monitoring",
+      "source": "src/app/account/monitoring/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewMonitoring(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Centro de monitoreo\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/monitoring/statistics",
+      "source": "src/app/account/monitoring/statistics/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewMonitoring(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Alertas y estadísticas\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account",
+      "source": "src/app/account/page.tsx",
+      "accessEvidence": [
+        "if (!authConfig()) redirect(\"/?status=config\");",
+        "const { supabase, user, memberships, selected } = await loadContext();"
+      ],
+      "headingEvidence": [
+        "<h1>{selected ? selected.name : \"Tus empresas\"}"
+      ],
+      "staticHrefTargets": [
+        "/client",
+        "/account/goods",
+        "/account/parcels",
+        "/account/emergencies",
+        "/account/indicators",
+        "/account/integrations",
+        "/account/automation",
+        "/account/communication",
+        "/account/panic-drills",
+        "/account/vehicles",
+        "/account/visitors/preregistration",
+        "/account/forms",
+        "/account/supervisions",
+        "/account/equipment",
+        "/account/monitoring",
+        "/guard",
+        "/account/personnel",
+        "/account/personnel/card",
+        "/account/personnel/verify",
+        "/account/shifts",
+        "/account/shifts/mine",
+        "/account/patrols",
+        "/account/patrols/runs",
+        "/guard/patrols",
+        "/account/instructions",
+        "/account/logbook",
+        "/guard/logbook",
+        "/account/visitors",
+        "/guard/visitors",
+        "/account/incidents",
+        "/guard/incidents",
+        "/account/handovers",
+        "/guard/handovers",
+        "/guard/instructions",
+        "/staff",
+        "/account/admin",
+        "/account/audit"
+      ],
+      "explicitModuleKeys": [
+        "monitoring",
+        "equipment",
+        "supervision",
+        "asset_goods",
+        "parcels",
+        "emergencies",
+        "indicators",
+        "integrations",
+        "automation",
+        "communication",
+        "panic_drills",
+        "vehicles",
+        "preregistration",
+        "forms"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/panic-drills",
+      "source": "src/app/account/panic-drills/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canHandlePanicDrill(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Gestión de simulacros\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "panic_drills"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/panic-drills/reports",
+      "source": "src/app/account/panic-drills/reports/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canHandlePanicDrill(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial y métricas de simulacros\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "panic_drills"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/parcels/custody",
+      "source": "src/app/account/parcels/custody/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageParcelPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Custodia y entrega de paquetes\""
+      ],
+      "staticHrefTargets": [
+        "/account/parcels"
+      ],
+      "explicitModuleKeys": [
+        "parcels"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/parcels/history",
+      "source": "src/app/account/parcels/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canManageParcelPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial y reportes de paquetería\""
+      ],
+      "staticHrefTargets": [
+        "/account/parcels"
+      ],
+      "explicitModuleKeys": [
+        "parcels"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/parcels",
+      "source": "src/app/account/parcels/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase,user}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canReadParcelPoints(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Paquetería\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "parcels"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols/history",
+      "source": "src/app/account/patrols/history/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext(),{route}=await searchParams;",
+        "if(!selected||!canViewPatrols(selected.role)||!isUuid(route))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Revisiones del recorrido\""
+      ],
+      "staticHrefTargets": [
+        "/account/patrols"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols",
+      "source": "src/app/account/patrols/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canViewPatrols(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Puntos y recorridos\""
+      ],
+      "staticHrefTargets": [
+        "/account/patrols/runs",
+        "/account/patrols/verify",
+        "/account/admin"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols/print",
+      "source": "src/app/account/patrols/print/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canManagePatrols(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Imprimir etiquetas QR\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols/runs/[id]",
+      "source": "src/app/account/patrols/runs/[id]/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext(),{id}=await params;",
+        "if(!selected||!canViewPatrols(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Detalle del rondín\""
+      ],
+      "staticHrefTargets": [
+        "/account/patrols/runs"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols/runs",
+      "source": "src/app/account/patrols/runs/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canViewPatrols(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Historial de rondines\""
+      ],
+      "staticHrefTargets": [
+        "/account/patrols"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/patrols/verify",
+      "source": "src/app/account/patrols/verify/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {user,selected}=await loadContext();",
+        "if(!selected||!canViewPatrols(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Comprobar etiqueta QR\""
+      ],
+      "staticHrefTargets": [
+        "/account/patrols"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/personnel/card",
+      "source": "src/app/account/personnel/card/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||(!isPersonnelRole(selected.role)&&!canManagePersonnel(selected.role)))redirect(\"/account?status=forbidden\");",
+        "if(!isUuid(target)||(target!==user.id&&!canManagePersonnel(selected.role)))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Credencial digital\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/personnel",
+      "source": "src/app/account/personnel/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canManagePersonnel(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Personal y credenciales\""
+      ],
+      "staticHrefTargets": [
+        "/account/admin",
+        "/account/personnel/verify"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/personnel/verify",
+      "source": "src/app/account/personnel/verify/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {user,selected}=await loadContext();",
+        "if(!selected||!canVerifyPersonnel(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Verificar credencial\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts/absences",
+      "source": "src/app/account/shifts/absences/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canSuperviseShifts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Ausencias de turno\""
+      ],
+      "staticHrefTargets": [
+        "/account/shifts/substitutions",
+        "/account/monitoring/coverage/calendar",
+        "/account/shifts/sync"
+      ],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts/locations",
+      "source": "src/app/account/shifts/locations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canManageShifts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Ubicación de asistencia\""
+      ],
+      "staticHrefTargets": [
+        "/account/shifts"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts/mine",
+      "source": "src/app/account/shifts/mine/page.tsx",
+      "accessEvidence": [
+        "export default function Page({searchParams}:{searchParams:Promise<{from?:string;to?:string}>}){return <MyShifts searchParams={searchParams}/>;}"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts",
+      "source": "src/app/account/shifts/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canSuperviseShifts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Turnos y asistencia\""
+      ],
+      "staticHrefTargets": [
+        "/account/personnel",
+        "/account/shifts/locations",
+        "/account/shifts/mine",
+        "/account/shifts/absences",
+        "/account/shifts/substitutions",
+        "/account/shifts/sync"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts/substitutions",
+      "source": "src/app/account/shifts/substitutions/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canSuperviseShifts(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Sustituciones de turno\""
+      ],
+      "staticHrefTargets": [
+        "/account/shifts/absences",
+        "/account/monitoring/coverage/calendar"
+      ],
+      "explicitModuleKeys": [
+        "monitoring"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/shifts/sync",
+      "source": "src/app/account/shifts/sync/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext(),query=await searchParams;",
+        "if((own&&!canMarkAttendance(selected.role))||(!own&&!canSuperviseShifts(selected.role)))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/supervisions/findings/detail",
+      "source": "src/app/account/supervisions/findings/detail/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Detalle del hallazgo\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/supervisions/findings",
+      "source": "src/app/account/supervisions/findings/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Hallazgos y acciones correctivas\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "supervision"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/supervisions",
+      "source": "src/app/account/supervisions/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Supervisiones\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "supervision"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/supervisions/visits",
+      "source": "src/app/account/supervisions/visits/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Visitas de supervisión\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "supervision"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/vehicles",
+      "source": "src/app/account/vehicles/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Catálogo de vehículos\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "vehicles"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/vehicles/reports",
+      "source": "src/app/account/vehicles/reports/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Seguimiento de vehículos\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "vehicles"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/visitors",
+      "source": "src/app/account/visitors/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext();",
+        "if(!selected||!canViewTeamLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Control de visitantes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/visitors/preregistration/invitations",
+      "source": "src/app/account/visitors/preregistration/invitations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role)||!isUuid(q.site)||!isUuid(q.id))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Invitaciones de visitante\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/visitors/preregistration",
+      "source": "src/app/account/visitors/preregistration/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Prerregistro de visitantes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "preregistration"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/account/visitors/preregistration/reports",
+      "source": "src/app/account/visitors/preregistration/reports/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,user,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||![\"owner\",\"admin\",\"supervisor\"].includes(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Seguimiento de visitantes\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "preregistration"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/auth/confirm",
+      "source": "src/app/auth/confirm/page.tsx",
+      "accessEvidence": [],
+      "headingEvidence": [
+        "<h1>Confirmar correo"
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "public-confirmation",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/client",
+      "source": "src/app/client/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user}=await requireIdentity(),q=await searchParams;"
+      ],
+      "headingEvidence": [
+        "<h1>Portal del cliente"
+      ],
+      "staticHrefTargets": [
+        "/account"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/emergencies",
+      "source": "src/app/guard/emergencies/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Eventos simulados de emergencias"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [
+        "emergencies"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/forms",
+      "source": "src/app/guard/forms/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canUseGuardWorkspace(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Mis formularios"
+      ],
+      "staticHrefTargets": [
+        "/guard",
+        "/guard/forms"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/goods",
+      "source": "src/app/guard/goods/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Movimientos de bienes"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [
+        "asset_goods"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/handovers",
+      "source": "src/app/guard/handovers/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected,user}=await loadContext();",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Entrega y recepción"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/incidents",
+      "source": "src/app/guard/incidents/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext();",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Mis incidentes"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/instructions",
+      "source": "src/app/guard/instructions/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canReadInstructions(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Mis consignas"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/logbook",
+      "source": "src/app/guard/logbook/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext();",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Mi bitácora"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard",
+      "source": "src/app/guard/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {user,selected,supabase}=await loadContext();",
+        "if(!selected||!canUseGuardWorkspace(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [
+        "vehicles",
+        "panic_drills",
+        "asset_goods",
+        "parcels",
+        "emergencies"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/panic-drills",
+      "source": "src/app/guard/panic-drills/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Simulacros de pánico"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [
+        "panic_drills"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/parcels",
+      "source": "src/app/guard/parcels/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Recepción de paquetes"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [
+        "parcels"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/patrols/[id]",
+      "source": "src/app/guard/patrols/[id]/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext(),{id}=await params;",
+        "if(!selected||!canExecutePatrol(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Rondín"
+      ],
+      "staticHrefTargets": [
+        "/guard/patrols"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/patrols",
+      "source": "src/app/guard/patrols/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,user,selected}=await loadContext();",
+        "if(!selected||!canExecutePatrol(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Mis rondines"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/shifts",
+      "source": "src/app/guard/shifts/page.tsx",
+      "accessEvidence": [
+        "export default function Page({searchParams}:{searchParams:Promise<{from?:string;to?:string}>}){return <MyShifts searchParams={searchParams} inGuard/>;}"
+      ],
+      "headingEvidence": [],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/vehicles",
+      "source": "src/app/guard/vehicles/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Control de vehículos"
+      ],
+      "staticHrefTargets": [
+        "/guard"
+      ],
+      "explicitModuleKeys": [
+        "vehicles"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/visitors/invitations",
+      "source": "src/app/guard/visitors/invitations/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {selected,supabase}=await loadContext(),q=await searchParams;",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Invitaciones de visitantes"
+      ],
+      "staticHrefTargets": [
+        "/guard/visitors"
+      ],
+      "explicitModuleKeys": [
+        "preregistration"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/guard/visitors",
+      "source": "src/app/guard/visitors/page.tsx",
+      "accessEvidence": [
+        "if(!authConfig())redirect(\"/?status=config\");",
+        "const {supabase,selected}=await loadContext();",
+        "if(!selected||!canWriteLogbook(selected.role))redirect(\"/account?status=forbidden\");"
+      ],
+      "headingEvidence": [
+        "<h1>Visitantes"
+      ],
+      "staticHrefTargets": [
+        "/guard",
+        "/guard/visitors/invitations"
+      ],
+      "explicitModuleKeys": [
+        "preregistration"
+      ],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/",
+      "source": "src/app/page.tsx",
+      "accessEvidence": [
+        "const configured = Boolean(authConfig());"
+      ],
+      "headingEvidence": [
+        "<h1>La operación de seguridad, en un solo lugar."
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "public-login",
+      "authenticatedBrowser": "not-tested"
+    },
+    {
+      "route": "/staff",
+      "source": "src/app/staff/page.tsx",
+      "accessEvidence": [
+        "const {supabase,user,role}=await requireStaff();"
+      ],
+      "headingEvidence": [
+        "<AdminShell title=\"Vorantheus Staff\""
+      ],
+      "staticHrefTargets": [],
+      "explicitModuleKeys": [],
+      "httpSmoke": "no-config-redirect",
+      "authenticatedBrowser": "not-tested"
+    }
+  ]
+}

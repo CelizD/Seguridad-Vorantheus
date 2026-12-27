@@ -116,10 +116,10 @@ export default async function AccountPage({searchParams}: {searchParams: Promise
         <Link className="nav-link" href="/client" prefetch={false}>Portal del cliente</Link>
         {goodsEnabled&&<Link className="nav-link" href="/account/goods" prefetch={false}>Activos y mercancías</Link>}
         {parcelsEnabled&&<Link className="nav-link" href="/account/parcels" prefetch={false}>Paquetería</Link>}
-        {emergenciesEnabled&&<Link className="nav-link" href="/account/emergencies" prefetch={false}>Emergencias</Link>}
+        {emergenciesEnabled&&<Link className="nav-link" href="/account/emergencies" prefetch={false}>Emergencias (simulación)</Link>}
         {indicatorsEnabled&&<Link className="nav-link" href="/account/indicators" prefetch={false}>Indicadores</Link>}
-        {integrationsEnabled&&<Link className="nav-link" href="/account/integrations" prefetch={false}>Integraciones</Link>}
-        {automationEnabled&&<Link className="nav-link" href="/account/automation" prefetch={false}>Automatización</Link>}
+        {integrationsEnabled&&<Link className="nav-link" href="/account/integrations" prefetch={false}>Integraciones (sin conexión)</Link>}
+        {automationEnabled&&<Link className="nav-link" href="/account/automation" prefetch={false}>Automatización (simulación)</Link>}
         {communicationEnabled&&<Link className="nav-link" href="/account/communication" prefetch={false}>Comunicación</Link>}
         {panicDrillsEnabled&&<Link className="nav-link" href="/account/panic-drills" prefetch={false}>Gestión de simulacros</Link>}
         {vehiclesEnabled&&<Link className="nav-link" href="/account/vehicles" prefetch={false}>Control de vehículos</Link>}

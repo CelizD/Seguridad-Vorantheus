@@ -82,4 +82,6 @@ Conteo por rutas y extensiones, no por casos de prueba, RPC ni número de funcio
 
 `node --test tests/f23-inventory.test.mjs` verifica los 32 IDs, consistencia de los conteos de catálogo, secuencia de migraciones y existencia de las referencias. Se ejecuta también por `npm test` en CI. No calcula cobertura de funcionalidades ni impide agregar archivos nuevos; el snapshot conserva la línea base y debe actualizarse deliberadamente si se retiran referencias.
 
-Estado: inventario preparado para revisión; F23.01 sólo se cerrará tras CI de este cambio, incorporación en main y comprobación posterior. F23 completa permanece abierta.
+## Acta de integración F23.01 — 2026-12-27
+
+PR [#113](https://github.com/CelizD/Seguridad-Vorantheus/pull/113), cabeza `f7d9f7a3b9ab4368035ae6043cf7a0177d7c13b2`. CI [#464](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/52164764209) y [#465](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/52164783432): domain y postgres aprobados. Fusión squash `03fd02387d052861fcb5d192efdcdcb30ae0b734`, CI [#466](https://github.com/CelizD/Seguridad-Vorantheus/actions/runs/52166174307): ambos jobs aprobados. Vercel notificó límite de despliegues; no es evidencia de despliegue ni se alteró su configuración. F23.01 cerrada como inventario estático; F23 completa y las brechas de piloto/producción permanecen abiertas.

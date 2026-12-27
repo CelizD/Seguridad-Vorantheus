@@ -27,7 +27,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
   if(d.error)throw Error("Could not load automation rules");rows=d.data??[];
  }
  const href=(cursor?:string)=>"/account/automation?"+new URLSearchParams({site:site?.id??"",...(cursor?{after:cursor}:{})});
- return <AdminShell title="Automatización" description={selected.name+" · Catálogo de borradores"} email={user.email??""}>
+ return <AdminShell title="Automatización · Solo simulación" description={selected.name+" · Catálogo de borradores"} email={user.email??""}>
  <p className="notice">Evaluación manual de simulaciones. No se ejecutan acciones, no se envían comunicados ni se crean tareas.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="secondary">Consultar</button></form></section>

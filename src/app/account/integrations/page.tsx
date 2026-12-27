@@ -26,7 +26,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{site?:s
   if(d.error||!Array.isArray(d.data)||!d.data.every(validIntegrationDraft))throw Error("Could not load integration drafts");rows=d.data;
  }
  const href=(cursor?:string)=>"/account/integrations?"+new URLSearchParams({site:site?.id??"",...(cursor?{after:cursor}:{})});
- return <AdminShell title="Integraciones" description={selected.name+" · Conexión opcional con QSS"} email={user.email??""}>
+ return <AdminShell title="Integraciones · Sin conexión" description={selected.name+" · Borradores locales QSS"} email={user.email??""}>
  <p className="notice">QSS es independiente. Este catálogo sólo registra borradores locales: no conecta sistemas, no intercambia datos, no solicita credenciales ni crea órdenes de trabajo.</p>
  {typeof q.status==="string"&&Object.hasOwn(messages,q.status)&&<p role="status" className="notice">{messages[q.status]}</p>}
  <section className="card"><form method="get" className="form"><label>Instalación<select name="site" defaultValue={site?.id??""} required><option value="" disabled>Seleccionar</option>{sites.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="secondary">Consultar</button></form></section>
