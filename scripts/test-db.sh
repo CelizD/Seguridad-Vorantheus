@@ -3,7 +3,13 @@ set -euo pipefail
 : "${DATABASE_URL:?Set DATABASE_URL to an EMPTY disposable PostgreSQL database}"
 # Guard against mistakenly targeting an existing or production database.
 [[ "${ALLOW_DISPOSABLE_DB_TEST:-}" == "1" ]] || { echo "Set ALLOW_DISPOSABLE_DB_TEST=1 only for an empty disposable database." >&2; exit 1; }
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/bootstrap.sql
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f tests/sql/bootstrap.sql
+# Negative control: a second bootstrap must reject the initialized disposable database.
+if repeat_bootstrap=$(psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f tests/sql/bootstrap.sql 2>&1); then
+  echo "FAIL: bootstrap accepted nonempty database" >&2; exit 1
+fi
+[[ "$repeat_bootstrap" == *SV_TEST_DB_NOT_EMPTY* ]] || { echo "FAIL: expected disposable database guard" >&2; exit 1; }
+echo "PASS disposable database guard"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200001_core_multi_tenant.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/isolation.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612200002_identity_invitations.sql
