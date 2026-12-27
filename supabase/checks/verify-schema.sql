@@ -328,5 +328,5 @@ begin
     if rpc.permitted_role is null and has_function_privilege('service_role',fn,'EXECUTE') then raise exception 'Deprecated bootstrap RPC executable: %',rpc.signature; end if;
   end loop;
 end $$;
-select 'PASS' as result, 94 as expected_rls_tables, 184 as checked_rpc_permissions;
+select 'PASS' as result, 97 as expected_rls_tables, 195 as checked_rpc_permissions;
 commit;

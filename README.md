@@ -22,8 +22,14 @@ SaaS multiempresa para empresas de seguridad privada, con panel administrativo, 
 - F04.05 — Auditoría transversal; F04 cerrada para sandbox (CI #68 aprobado).
 - F05 — Preparación y recepción de relevos, fotos, firmas, PDF maestro y auditoría integral.
 - F06 — Monitoreo, ubicación puntual, portal del cliente, alertas y estadísticas; candidato de validación de piloto.
+- F07–F12 — Cobertura, equipo y activos, supervisiones, formularios, prerregistro de visitantes y vehículos; cierre técnico sandbox.
+- F13 — Pánico, **sólo simulacros**; cierre técnico sandbox.
+- F14–F17 — Comunicación interna, automatización simulada, integraciones/QSS simuladas e indicadores; cierre técnico sandbox.
+- F18–F20 — Activos y mercancías, paquetería y emergencias (**sólo eventos simulados**); cierre técnico sandbox.
+- F21 — Prenómina **exclusivamente preliminar**, sin dispersión; cierre técnico backend/sandbox.
+- F22 — Administración comercial interna no vinculante, sin facturación ni cobranza; cierre técnico backend/sandbox.
 
-MVP: 16 de los 32 módulos del documento maestro. Desarrollo por incrementos verificables.
+Plan de 32 módulos: 16 del MVP, 11 de la fase 2 y 5 de la fase 3. Un cierre sandbox no autoriza piloto ni producción; el alcance de cada incremento está en el [roadmap](docs/ROADMAP.md).
 
 ## Inicio local (Node.js 22+)
 
