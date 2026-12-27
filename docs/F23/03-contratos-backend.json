@@ -1,0 +1,4415 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "d4f870bf804c324a09b242609b4dbe45f522effe",
+  "method": "Static extraction of CREATE declarations and literal .rpc callsites; runtime signatures verified separately by verify-schema.sql. One historical function was dropped/recreated; names are not a claim of API exposure.",
+  "tables": [
+    {
+      "table": "public.organizations",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.organization_members",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.clients",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.sites",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.posts",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.site_assignments",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "public.organization_modules",
+      "migration": "supabase/migrations/202612200001_core_multi_tenant.sql"
+    },
+    {
+      "table": "sv_private.organization_invitations",
+      "migration": "supabase/migrations/202612200002_identity_invitations.sql"
+    },
+    {
+      "table": "sv_private.provision_approvals",
+      "migration": "supabase/migrations/202612200002_identity_invitations.sql"
+    },
+    {
+      "table": "sv_private.platform_staff",
+      "migration": "supabase/migrations/202612200003_staff_audit.sql"
+    },
+    {
+      "table": "sv_private.audit_events",
+      "migration": "supabase/migrations/202612200003_staff_audit.sql"
+    },
+    {
+      "table": "sv_private.guard_connectivity_checks",
+      "migration": "supabase/migrations/202612200004_guard_queue.sql"
+    },
+    {
+      "table": "sv_private.personnel_profiles",
+      "migration": "supabase/migrations/202612200005_personnel_credentials.sql"
+    },
+    {
+      "table": "sv_private.personnel_posts",
+      "migration": "supabase/migrations/202612200005_personnel_credentials.sql"
+    },
+    {
+      "table": "sv_private.personnel_credentials",
+      "migration": "supabase/migrations/202612200005_personnel_credentials.sql"
+    },
+    {
+      "table": "sv_private.attendance_site_locations",
+      "migration": "supabase/migrations/202612200006_shifts_attendance.sql"
+    },
+    {
+      "table": "sv_private.work_shifts",
+      "migration": "supabase/migrations/202612200006_shifts_attendance.sql"
+    },
+    {
+      "table": "sv_private.attendance_events",
+      "migration": "supabase/migrations/202612200006_shifts_attendance.sql"
+    },
+    {
+      "table": "sv_private.attendance_operations",
+      "migration": "supabase/migrations/202612200007_attendance_sync.sql"
+    },
+    {
+      "table": "sv_private.patrol_points",
+      "migration": "supabase/migrations/202612200008_patrol_configuration.sql"
+    },
+    {
+      "table": "sv_private.patrol_point_codes",
+      "migration": "supabase/migrations/202612200008_patrol_configuration.sql"
+    },
+    {
+      "table": "sv_private.patrol_routes",
+      "migration": "supabase/migrations/202612200008_patrol_configuration.sql"
+    },
+    {
+      "table": "sv_private.patrol_route_revisions",
+      "migration": "supabase/migrations/202612200008_patrol_configuration.sql"
+    },
+    {
+      "table": "sv_private.patrol_route_steps",
+      "migration": "supabase/migrations/202612200008_patrol_configuration.sql"
+    },
+    {
+      "table": "sv_private.patrol_runs",
+      "migration": "supabase/migrations/202612200009_patrol_execution.sql"
+    },
+    {
+      "table": "sv_private.patrol_run_steps",
+      "migration": "supabase/migrations/202612200009_patrol_execution.sql"
+    },
+    {
+      "table": "sv_private.patrol_visits",
+      "migration": "supabase/migrations/202612200009_patrol_execution.sql"
+    },
+    {
+      "table": "sv_private.patrol_evidence_key",
+      "migration": "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+    },
+    {
+      "table": "sv_private.patrol_evidence",
+      "migration": "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+    },
+    {
+      "table": "sv_private.patrol_reports",
+      "migration": "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+    },
+    {
+      "table": "sv_private.patrol_evidence_receipts",
+      "migration": "supabase/migrations/202612200011_patrol_sync.sql"
+    },
+    {
+      "table": "sv_private.operational_instructions",
+      "migration": "supabase/migrations/202612200012_operational_instructions.sql"
+    },
+    {
+      "table": "sv_private.instruction_revisions",
+      "migration": "supabase/migrations/202612200012_operational_instructions.sql"
+    },
+    {
+      "table": "sv_private.instruction_receipts",
+      "migration": "supabase/migrations/202612200012_operational_instructions.sql"
+    },
+    {
+      "table": "sv_private.logbook_entries",
+      "migration": "supabase/migrations/202612200013_digital_logbook.sql"
+    },
+    {
+      "table": "sv_private.visitor_visits",
+      "migration": "supabase/migrations/202612200014_visitor_register.sql"
+    },
+    {
+      "table": "sv_private.incidents",
+      "migration": "supabase/migrations/202612200015_incident_management.sql"
+    },
+    {
+      "table": "sv_private.incident_transitions",
+      "migration": "supabase/migrations/202612200015_incident_management.sql"
+    },
+    {
+      "table": "sv_private.shift_handovers",
+      "migration": "supabase/migrations/202612200016_shift_handovers.sql"
+    },
+    {
+      "table": "sv_private.handover_photos",
+      "migration": "supabase/migrations/202612200017_handover_photos.sql"
+    },
+    {
+      "table": "sv_private.handover_signatures",
+      "migration": "supabase/migrations/202612200018_handover_signatures.sql"
+    },
+    {
+      "table": "sv_private.handover_master_reports",
+      "migration": "supabase/migrations/202612200019_handover_master_report.sql"
+    },
+    {
+      "table": "sv_private.client_portal_grants",
+      "migration": "supabase/migrations/202612200023_client_portal.sql"
+    },
+    {
+      "table": "sv_private.coverage_targets",
+      "migration": "supabase/migrations/202612200025_coverage_targets.sql"
+    },
+    {
+      "table": "sv_private.coverage_weekly_slots",
+      "migration": "supabase/migrations/202612200026_coverage_weekly.sql"
+    },
+    {
+      "table": "sv_private.shift_substitutions",
+      "migration": "supabase/migrations/202612200027_shift_substitutions.sql"
+    },
+    {
+      "table": "sv_private.shift_absences",
+      "migration": "supabase/migrations/202612200028_shift_absences.sql"
+    },
+    {
+      "table": "sv_private.equipment_assets",
+      "migration": "supabase/migrations/202612200029_equipment_catalog.sql"
+    },
+    {
+      "table": "sv_private.equipment_custodies",
+      "migration": "supabase/migrations/202612200030_equipment_custody.sql"
+    },
+    {
+      "table": "sv_private.equipment_maintenance",
+      "migration": "supabase/migrations/202612200031_equipment_maintenance.sql"
+    },
+    {
+      "table": "sv_private.equipment_losses",
+      "migration": "supabase/migrations/202612200032_equipment_losses.sql"
+    },
+    {
+      "table": "sv_private.supervision_records",
+      "migration": "supabase/migrations/202612200033_supervision_records.sql"
+    },
+    {
+      "table": "sv_private.supervision_visits",
+      "migration": "supabase/migrations/202612200034_supervision_visits.sql"
+    },
+    {
+      "table": "sv_private.supervision_findings",
+      "migration": "supabase/migrations/202612200035_supervision_findings.sql"
+    },
+    {
+      "table": "sv_private.supervision_finding_events",
+      "migration": "supabase/migrations/202612200035_supervision_findings.sql"
+    },
+    {
+      "table": "sv_private.supervision_finding_photos",
+      "migration": "supabase/migrations/202612200036_supervision_evidence.sql"
+    },
+    {
+      "table": "sv_private.form_templates",
+      "migration": "supabase/migrations/202612200037_form_templates.sql"
+    },
+    {
+      "table": "sv_private.form_template_versions",
+      "migration": "supabase/migrations/202612200037_form_templates.sql"
+    },
+    {
+      "table": "sv_private.form_responses",
+      "migration": "supabase/migrations/202612200038_form_responses.sql"
+    },
+    {
+      "table": "sv_private.form_assignments",
+      "migration": "supabase/migrations/202612200039_form_distribution.sql"
+    },
+    {
+      "table": "sv_private.form_response_photos",
+      "migration": "supabase/migrations/202612200040_form_response_evidence.sql"
+    },
+    {
+      "table": "sv_private.visitor_preregistrations",
+      "migration": "supabase/migrations/202612200042_visitor_preregistration.sql"
+    },
+    {
+      "table": "sv_private.visitor_invitations",
+      "migration": "supabase/migrations/202612200043_visitor_invitations.sql"
+    },
+    {
+      "table": "sv_private.vehicles",
+      "migration": "supabase/migrations/202612200047_vehicle_catalog.sql"
+    },
+    {
+      "table": "sv_private.vehicle_movements",
+      "migration": "supabase/migrations/202612200048_vehicle_movements.sql"
+    },
+    {
+      "table": "sv_private.panic_drills",
+      "migration": "supabase/migrations/202612200052_panic_drills.sql"
+    },
+    {
+      "table": "sv_private.panic_drill_events",
+      "migration": "supabase/migrations/202612200053_panic_drill_management.sql"
+    },
+    {
+      "table": "sv_private.panic_drill_workflow_locks",
+      "migration": "supabase/migrations/202612200054_panic_drill_followups.sql"
+    },
+    {
+      "table": "sv_private.panic_drill_followups",
+      "migration": "supabase/migrations/202612200054_panic_drill_followups.sql"
+    },
+    {
+      "table": "sv_private.communication_channels",
+      "migration": "supabase/migrations/202612200057_communication_channels.sql"
+    },
+    {
+      "table": "sv_private.communication_messages",
+      "migration": "supabase/migrations/202612200058_communication_messages.sql"
+    },
+    {
+      "table": "sv_private.communication_read_receipts",
+      "migration": "supabase/migrations/202612200059_communication_receipts.sql"
+    },
+    {
+      "table": "sv_private.automation_rules",
+      "migration": "supabase/migrations/202612200062_automation_rules.sql"
+    },
+    {
+      "table": "sv_private.automation_simulations",
+      "migration": "supabase/migrations/202612200063_automation_simulations.sql"
+    },
+    {
+      "table": "sv_private.automation_reviews",
+      "migration": "supabase/migrations/202612200064_automation_reviews.sql"
+    },
+    {
+      "table": "sv_private.integration_drafts",
+      "migration": "supabase/migrations/202612200067_integration_drafts.sql"
+    },
+    {
+      "table": "sv_private.integration_site_mappings",
+      "migration": "supabase/migrations/202612200068_integration_mappings.sql"
+    },
+    {
+      "table": "sv_private.integration_asset_mappings",
+      "migration": "supabase/migrations/202612200068_integration_mappings.sql"
+    },
+    {
+      "table": "sv_private.integration_reconciliations",
+      "migration": "supabase/migrations/202612200069_integration_reconciliation.sql"
+    },
+    {
+      "table": "sv_private.goods_catalog",
+      "migration": "supabase/migrations/202612200076_goods_catalog.sql"
+    },
+    {
+      "table": "sv_private.goods_movements",
+      "migration": "supabase/migrations/202612200077_goods_movements.sql"
+    },
+    {
+      "table": "sv_private.goods_authorizations",
+      "migration": "supabase/migrations/202612200078_goods_authorizations.sql"
+    },
+    {
+      "table": "sv_private.parcel_receiving_points",
+      "migration": "supabase/migrations/202612200080_parcel_receiving_points.sql"
+    },
+    {
+      "table": "sv_private.parcel_receipts",
+      "migration": "supabase/migrations/202612200081_parcel_receipts.sql"
+    },
+    {
+      "table": "sv_private.parcel_delivery_authorizations",
+      "migration": "supabase/migrations/202612200082_parcel_custody.sql"
+    },
+    {
+      "table": "sv_private.emergency_coordination_points",
+      "migration": "supabase/migrations/202612200084_emergency_coordination_points.sql"
+    },
+    {
+      "table": "sv_private.emergency_simulated_events",
+      "migration": "supabase/migrations/202612200085_emergency_simulated_events.sql"
+    },
+    {
+      "table": "sv_private.emergency_simulation_transitions",
+      "migration": "supabase/migrations/202612200086_emergency_simulation_coordination.sql"
+    },
+    {
+      "table": "sv_private.prepayroll_periods",
+      "migration": "supabase/migrations/202612200088_prepayroll_periods.sql"
+    },
+    {
+      "table": "sv_private.prepayroll_period_days",
+      "migration": "supabase/migrations/202612200088_prepayroll_periods.sql"
+    },
+    {
+      "table": "sv_private.prepayroll_revisions",
+      "migration": "supabase/migrations/202612200090_prepayroll_review.sql"
+    },
+    {
+      "table": "sv_private.prepayroll_decisions",
+      "migration": "supabase/migrations/202612200090_prepayroll_review.sql"
+    },
+    {
+      "table": "sv_private.prepayroll_revision_fences",
+      "migration": "supabase/migrations/202612200090_prepayroll_review.sql"
+    },
+    {
+      "table": "sv_private.commercial_service_references",
+      "migration": "supabase/migrations/202612200093_commercial_service_catalog.sql"
+    },
+    {
+      "table": "sv_private.commercial_proposals",
+      "migration": "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+    },
+    {
+      "table": "sv_private.commercial_proposal_versions",
+      "migration": "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+    },
+    {
+      "table": "sv_private.commercial_proposal_decisions",
+      "migration": "supabase/migrations/202612200095_commercial_proposal_review.sql"
+    }
+  ],
+  "rpc": [
+    {
+      "signature": "public.create_organization_invitation(uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ],
+      "callers": [
+        "src/app/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.accept_organization_invitation(text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200002_identity_invitations.sql",
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_organization_invitations(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ],
+      "callers": [
+        "src/app/account/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.revoke_organization_invitation(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ],
+      "callers": [
+        "src/app/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.my_staff_role()",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/lib/staff.ts"
+      ]
+    },
+    {
+      "signature": "public.staff_list_members()",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.staff_set_member(text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.staff_list_organizations()",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.staff_provision_organization(uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.staff_set_organization(uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_organization_members(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/account/admin/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.update_organization_member(uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/account/admin/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_organization_audit(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/account/audit/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.staff_list_audit()",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "src/app/staff/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.submit_guard_connectivity_check(uuid,uuid,timestamptz)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200004_guard_queue.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/sync/route.ts"
+      ]
+    },
+    {
+      "signature": "public.list_personnel(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/page.tsx",
+        "src/app/account/shifts/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.upsert_personnel_profile(uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_personnel_posts(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/page.tsx",
+        "src/app/account/shifts/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.set_personnel_post(uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.issue_personnel_credential(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.revoke_personnel_credential(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_personnel_card(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/card/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.verify_personnel_credential(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_personnel_photo(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts",
+        "src/app/api/personnel/photo/route.ts"
+      ]
+    },
+    {
+      "signature": "public.set_personnel_photo(uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ],
+      "callers": [
+        "src/app/account/personnel/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_attendance_locations(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/locations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.set_attendance_location(uuid,uuid,double precision,double precision,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.schedule_work_shift(uuid,uuid,uuid,timestamp,timestamp,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.cancel_work_shift(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.submit_attendance(uuid,uuid,text,uuid,double precision,double precision,double precision)",
+      "role": null,
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_work_shifts(uuid,date,date,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200006_shifts_attendance.sql",
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/mine/my-shifts.tsx",
+        "src/app/account/shifts/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.submit_attendance_operation(uuid,uuid,text,uuid,timestamptz,boolean,double precision,double precision,double precision)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/attendance/route.ts"
+      ]
+    },
+    {
+      "signature": "public.review_attendance_operation(uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_attendance_operations(uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/mine/my-shifts.tsx",
+        "src/app/account/shifts/sync/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.save_patrol_point(uuid,uuid,uuid,integer,text,text,text,double precision,double precision,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.set_patrol_point_active(uuid,uuid,uuid,integer,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.rotate_patrol_point_code(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.save_patrol_route(uuid,uuid,uuid,uuid,uuid,text,integer,uuid[])",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.set_patrol_route_enabled(uuid,uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_patrol_points(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/page.tsx",
+        "src/app/account/patrols/print/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_patrol_routes(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_patrol_route_history(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.patrol_print_codes(uuid,uuid,uuid[])",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/print/sheet/route.ts"
+      ]
+    },
+    {
+      "signature": "public.check_patrol_point_code(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_patrol_run_options(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/guard/patrols/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.start_patrol_run(uuid,uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol/route.ts"
+      ]
+    },
+    {
+      "signature": "public.visit_patrol_point(uuid,uuid,integer,uuid,uuid,double precision,double precision,double precision)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol/route.ts"
+      ]
+    },
+    {
+      "signature": "public.finish_patrol_run(uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol/route.ts"
+      ]
+    },
+    {
+      "signature": "public.get_active_patrol_run(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/guard/patrols/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_patrol_runs(uuid,boolean,date,date)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/runs/page.tsx",
+        "src/app/guard/patrols/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_patrol_run(uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200009_patrol_execution.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/runs/[id]/page.tsx",
+        "src/app/guard/patrols/[id]/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_patrol_evidence_state(uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ],
+      "callers": [
+        "src/app/account/patrols/runs/[id]/page.tsx",
+        "src/app/guard/patrols/[id]/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.save_patrol_evidence(uuid,uuid,integer,uuid,text,integer,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol-evidence/route.ts"
+      ]
+    },
+    {
+      "signature": "public.prepare_patrol_report(uuid,uuid,boolean,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol-report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.commit_patrol_report(uuid,uuid,boolean,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol-report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.get_patrol_report_file(uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol-report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.sync_patrol_visit(uuid,uuid,integer,uuid,uuid,double precision,double precision,double precision,timestamptz,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/patrol/route.ts"
+      ]
+    },
+    {
+      "signature": "public.publish_instruction(uuid,uuid,uuid,uuid,uuid,boolean,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.archive_instruction(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.acknowledge_instruction(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/instructions/route.ts"
+      ]
+    },
+    {
+      "signature": "public.list_instructions(uuid,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_instruction(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/[id]/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_instruction_versions(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/[id]/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_instruction_receipts(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/account/instructions/[id]/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_my_instructions(uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ],
+      "callers": [
+        "src/app/guard/instructions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_logbook_shift_options(uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200013_digital_logbook.sql"
+      ],
+      "callers": [
+        "src/app/guard/emergencies/page.tsx",
+        "src/app/guard/goods/page.tsx",
+        "src/app/guard/handovers/page.tsx",
+        "src/app/guard/incidents/page.tsx",
+        "src/app/guard/logbook/page.tsx",
+        "src/app/guard/panic-drills/page.tsx",
+        "src/app/guard/parcels/page.tsx",
+        "src/app/guard/vehicles/page.tsx",
+        "src/app/guard/visitors/invitations/page.tsx",
+        "src/app/guard/visitors/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.append_logbook_entry(uuid,uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200013_digital_logbook.sql"
+      ],
+      "callers": [
+        "src/app/guard/logbook/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_logbook_entries(uuid,uuid,boolean,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200013_digital_logbook.sql"
+      ],
+      "callers": [
+        "src/app/account/logbook/page.tsx",
+        "src/app/guard/logbook/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.register_visitor_entry(uuid,uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200014_visitor_register.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/guard/visitors/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.register_visitor_exit(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200014_visitor_register.sql"
+      ],
+      "callers": [
+        "src/app/guard/visitors/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_visitors_on_shift(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200014_visitor_register.sql"
+      ],
+      "callers": [
+        "src/app/guard/vehicles/page.tsx",
+        "src/app/guard/visitors/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_site_visitors(uuid,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200014_visitor_register.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.report_incident(uuid,uuid,uuid,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200015_incident_management.sql"
+      ],
+      "callers": [
+        "src/app/guard/incidents/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.transition_incident(uuid,uuid,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200015_incident_management.sql"
+      ],
+      "callers": [
+        "src/app/account/incidents/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_incidents(uuid,uuid,boolean,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200015_incident_management.sql"
+      ],
+      "callers": [
+        "src/app/account/incidents/page.tsx",
+        "src/app/guard/incidents/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_incident_transitions(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200015_incident_management.sql"
+      ],
+      "callers": [
+        "src/app/account/incidents/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_handover_candidates(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200016_shift_handovers.sql"
+      ],
+      "callers": [
+        "src/app/guard/handovers/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.prepare_shift_handover(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200016_shift_handovers.sql"
+      ],
+      "callers": [
+        "src/app/guard/handovers/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.acknowledge_shift_handover(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200016_shift_handovers.sql"
+      ],
+      "callers": [
+        "src/app/guard/handovers/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_handovers(uuid,uuid,boolean,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200016_shift_handovers.sql"
+      ],
+      "callers": [
+        "src/app/account/handovers/page.tsx",
+        "src/app/guard/handovers/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.save_handover_photo(uuid,uuid,text,uuid,text,integer,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200017_handover_photos.sql",
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-photo/route.ts"
+      ]
+    },
+    {
+      "signature": "public.list_handover_photo_status(uuid,uuid[],boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200017_handover_photos.sql"
+      ],
+      "callers": [
+        "src/app/account/handovers/page.tsx",
+        "src/app/guard/handovers/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_handover_photo_file(uuid,uuid,text,boolean,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200017_handover_photos.sql",
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-photo/route.ts"
+      ]
+    },
+    {
+      "signature": "public.save_handover_signature(uuid,uuid,text,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200018_handover_signatures.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-signature/route.ts"
+      ]
+    },
+    {
+      "signature": "public.list_handover_signature_status(uuid,uuid[],boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200018_handover_signatures.sql"
+      ],
+      "callers": [
+        "src/app/account/handovers/page.tsx",
+        "src/app/guard/handovers/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_handover_master_status(uuid,uuid[],boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ],
+      "callers": [
+        "src/app/account/handovers/page.tsx",
+        "src/app/guard/handovers/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.prepare_handover_master(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-master/route.ts"
+      ]
+    },
+    {
+      "signature": "public.commit_handover_master(uuid,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200019_handover_master_report.sql",
+        "supabase/migrations/202612200020_handover_master_scope_lock.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-master/route.ts"
+      ]
+    },
+    {
+      "signature": "public.get_handover_master_file(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ],
+      "callers": [
+        "src/app/api/guard/handover-master/route.ts"
+      ]
+    },
+    {
+      "signature": "public.list_client_portal_grants(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "callers": [
+        "src/app/account/admin/client-access/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.my_client_portals(integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "callers": [
+        "src/app/client/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.bootstrap_organization(text,uuid)",
+      "role": null,
+      "declaredIn": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.provision_organization(uuid,text,uuid)",
+      "role": "service_role",
+      "declaredIn": [
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ],
+      "callers": [
+        "scripts/provision-organization.mjs"
+      ]
+    },
+    {
+      "signature": "public.bootstrap_platform_staff(uuid)",
+      "role": "service_role",
+      "declaredIn": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ],
+      "callers": [
+        "scripts/bootstrap-staff.mjs"
+      ]
+    },
+    {
+      "signature": "public.configure_patrol_evidence_key(text)",
+      "role": "service_role",
+      "declaredIn": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ],
+      "callers": [
+        "scripts/configure-patrol-evidence.mjs"
+      ]
+    },
+    {
+      "signature": "public.monitoring_overview(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200021_monitoring_overview.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.monitoring_locations(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200022_monitoring_locations.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/locations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.monitoring_statistics(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200024_monitoring_statistics.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/statistics/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.client_portal_overview(uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "callers": [
+        "src/app/client/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.grant_client_portal(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "callers": [
+        "src/app/account/admin/client-access/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.revoke_client_portal(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ],
+      "callers": [
+        "src/app/account/admin/client-access/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.coverage_overview(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200025_coverage_targets.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/coverage/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.set_coverage_target(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200025_coverage_targets.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/coverage/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.coverage_forecast(uuid,uuid,uuid,date)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200026_coverage_weekly.sql",
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/coverage/calendar/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.set_coverage_weekly_slot(uuid,uuid,uuid,integer,integer,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200026_coverage_weekly.sql"
+      ],
+      "callers": [
+        "src/app/account/monitoring/coverage/calendar/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_substitution_shifts(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/substitutions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.substitution_candidates(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/substitutions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.request_shift_substitution(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/substitutions/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.decide_shift_substitution(uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/substitutions/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_substitutions(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/substitutions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.record_shift_absence(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/absences/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.withdraw_shift_absence(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/absences/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_absences(uuid,uuid,date,date)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ],
+      "callers": [
+        "src/app/account/shifts/absences/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.register_equipment(uuid,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200029_equipment_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.retire_equipment(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200029_equipment_catalog.sql",
+        "supabase/migrations/202612200030_equipment_custody.sql",
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_equipment(uuid,uuid,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200029_equipment_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.issue_equipment(uuid,uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200030_equipment_custody.sql",
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.return_equipment(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200030_equipment_custody.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_equipment_asset(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200030_equipment_custody.sql",
+        "supabase/migrations/202612200031_equipment_maintenance.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/page.tsx",
+        "src/app/account/equipment/losses/page.tsx",
+        "src/app/account/equipment/maintenance/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_equipment_custodies(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200030_equipment_custody.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_equipment_guards(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200030_equipment_custody.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.open_equipment_maintenance(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/maintenance/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.complete_equipment_maintenance(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/maintenance/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_equipment_maintenance(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/custody/page.tsx",
+        "src/app/account/equipment/maintenance/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_equipment_maintenance(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200031_equipment_maintenance.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/maintenance/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.report_equipment_loss(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/losses/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.recover_equipment(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/losses/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_equipment_loss(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/losses/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_equipment_losses(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ],
+      "callers": [
+        "src/app/account/equipment/losses/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.submit_supervision(uuid,uuid,uuid,text,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200033_supervision_records.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_supervisions(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200033_supervision_records.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_supervision_candidates(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/page.tsx",
+        "src/app/account/supervisions/visits/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.plan_supervision_visit(uuid,uuid,uuid,uuid,timestamp,timestamp,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/visits/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.cancel_supervision_visit(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/visits/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.complete_supervision_visit(uuid,uuid,uuid,uuid,text,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/visits/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_supervision_visits(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/visits/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_supervision_finding_source(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200035_supervision_findings.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.create_supervision_finding(uuid,uuid,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200035_supervision_findings.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.transition_supervision_finding(uuid,uuid,uuid,uuid,text,text,uuid,timestamp,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200035_supervision_findings.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_supervision_findings(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200035_supervision_findings.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_supervision_finding_detail(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/detail/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_supervision_finding_history(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/detail/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_supervision_finding_photos(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/supervisions/findings/detail/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.save_supervision_finding_photo(uuid,uuid,uuid,integer,uuid,text,integer,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "callers": [
+        "src/app/api/supervision/evidence/route.ts"
+      ]
+    },
+    {
+      "signature": "public.get_supervision_finding_photo(uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ],
+      "callers": [
+        "src/app/api/supervision/evidence/route.ts"
+      ]
+    },
+    {
+      "signature": "public.create_form_template(uuid,uuid,text,text,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.save_form_draft(uuid,uuid,uuid,integer,text,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.publish_form_template(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_form_templates(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_form_template(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/distribution/page.tsx",
+        "src/app/account/forms/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.validate_form_preview(uuid,uuid,uuid,integer,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.submit_form_response(uuid,uuid,uuid,uuid,uuid,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200038_form_responses.sql",
+        "supabase/migrations/202612200041_form_integrity.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_form_recipients(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/distribution/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.assign_form(uuid,uuid,uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/distribution/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.cancel_form_assignment(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/distribution/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_form_assignments(uuid,uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/distribution/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_my_form_assignments(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/guard/forms/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_my_form_assignment(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ],
+      "callers": [
+        "src/app/guard/forms/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.submit_assigned_form(uuid,uuid,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200039_form_distribution.sql",
+        "supabase/migrations/202612200041_form_integrity.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_form_responses(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/responses/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_form_response(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/responses/detail/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_form_response_photos(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/account/forms/responses/detail/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.save_form_response_photo(uuid,uuid,uuid,uuid,text,integer,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/api/forms/evidence/route.ts"
+      ]
+    },
+    {
+      "signature": "public.get_form_response_photo(uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/api/forms/evidence/route.ts"
+      ]
+    },
+    {
+      "signature": "public.export_form_response(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ],
+      "callers": [
+        "src/app/api/forms/export/route.ts"
+      ]
+    },
+    {
+      "signature": "public.create_visitor_preregistration(uuid,uuid,uuid,uuid,text,text,timestamp,timestamp,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.cancel_visitor_preregistration(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_visitor_preregistrations(uuid,uuid,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.issue_visitor_invitation(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/invitations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.revoke_visitor_invitation(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/invitations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_visitor_invitation_history(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/invitations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_shift_visitor_invitations(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/guard/visitors/invitations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.resolve_visitor_invitation(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200043_visitor_invitations.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/guard/visitors/invitations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.confirm_visitor_arrival(uuid,uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ],
+      "callers": [
+        "src/app/guard/visitors/invitations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.report_visitor_preregistrations(uuid,uuid,date,date,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200045_visitor_reporting.sql"
+      ],
+      "callers": [
+        "src/app/account/visitors/preregistration/reports/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_visitor_preregistrations(uuid,uuid,date,date,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200045_visitor_reporting.sql"
+      ],
+      "callers": [
+        "src/app/api/visitors/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.register_vehicle(uuid,uuid,uuid,text,text,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/vehicles/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.retire_vehicle(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql",
+        "supabase/migrations/202612200048_vehicle_movements.sql"
+      ],
+      "callers": [
+        "src/app/account/vehicles/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_vehicles(uuid,uuid,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/vehicles/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.register_vehicle_entry(uuid,uuid,uuid,text,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200048_vehicle_movements.sql",
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.register_vehicle_exit(uuid,uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200048_vehicle_movements.sql"
+      ],
+      "callers": [
+        "src/app/guard/vehicles/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_vehicle_presence(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200048_vehicle_movements.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.register_vehicle_entry_linked(uuid,uuid,uuid,text,text,text,boolean,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ],
+      "callers": [
+        "src/app/guard/vehicles/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.validate_vehicle_access(uuid,uuid,text,text,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ],
+      "callers": [
+        "src/app/guard/vehicles/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_vehicle_links(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ],
+      "callers": [
+        "src/app/guard/vehicles/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.report_vehicle_movements(uuid,uuid,date,date,uuid,text,text,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200050_vehicle_reporting.sql"
+      ],
+      "callers": [
+        "src/app/account/vehicles/reports/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_vehicle_movements(uuid,uuid,date,date,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200050_vehicle_reporting.sql"
+      ],
+      "callers": [
+        "src/app/api/vehicles/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.record_panic_drill(uuid,uuid,uuid,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200052_panic_drills.sql"
+      ],
+      "callers": [
+        "src/app/guard/panic-drills/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_panic_drills(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200052_panic_drills.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_panic_drill_queue(uuid,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200053_panic_drill_management.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.transition_panic_drill(uuid,uuid,uuid,uuid,text,text,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200053_panic_drill_management.sql",
+        "supabase/migrations/202612200054_panic_drill_followups.sql"
+      ],
+      "callers": [
+        "src/app/account/panic-drills/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.record_panic_drill_followup(uuid,uuid,uuid,uuid,text,text,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200054_panic_drill_followups.sql"
+      ],
+      "callers": [
+        "src/app/account/panic-drills/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_panic_drill_followups(uuid,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200054_panic_drill_followups.sql"
+      ],
+      "callers": [
+        "src/app/account/panic-drills/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.report_panic_drills(uuid,uuid,date,date,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200055_panic_drill_reporting.sql"
+      ],
+      "callers": [
+        "src/app/account/panic-drills/reports/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_panic_drill_metrics(uuid,uuid,date,date)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200055_panic_drill_reporting.sql"
+      ],
+      "callers": [
+        "src/app/api/panic-drills/metrics/route.ts"
+      ]
+    },
+    {
+      "signature": "public.create_communication_channel(uuid,uuid,uuid,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.archive_communication_channel(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_communication_channels(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.post_communication_message(uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200058_communication_messages.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/thread/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.read_communication_thread(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200058_communication_messages.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.acknowledge_communication_read(uuid,uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200059_communication_receipts.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/thread/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.read_communication_inbox_thread(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200059_communication_receipts.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/thread/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_communication_inbox(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200059_communication_receipts.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_communication_history(uuid,uuid,date,date,text,text,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200060_communication_history.sql"
+      ],
+      "callers": [
+        "src/app/account/communication/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.create_automation_rule(uuid,uuid,uuid,text,text,integer,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200062_automation_rules.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.archive_automation_rule(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200062_automation_rules.sql",
+        "supabase/migrations/202612200066_automation_integrity.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_automation_rules(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200062_automation_rules.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.evaluate_automation_rule(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200063_automation_simulations.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_automation_results(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200064_automation_reviews.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/results/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.review_automation_result(uuid,uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200064_automation_reviews.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.automation_history(uuid,uuid,date,date,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200065_automation_history.sql"
+      ],
+      "callers": [
+        "src/app/account/automation/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.create_integration_draft(uuid,uuid,uuid,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200067_integration_drafts.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.archive_integration_draft(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200067_integration_drafts.sql",
+        "supabase/migrations/202612200071_integration_integrity.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_integration_drafts(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200067_integration_drafts.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.create_integration_site_mapping(uuid,uuid,uuid,uuid,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200068_integration_mappings.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.create_integration_asset_mapping(uuid,uuid,uuid,uuid,text,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200068_integration_mappings.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.get_integration_mappings(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200068_integration_mappings.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/mappings/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.reconcile_integration_draft(uuid,uuid,uuid,uuid,jsonb)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200069_integration_reconciliation.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_integration_reconciliations(uuid,uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200070_integration_history.sql"
+      ],
+      "callers": [
+        "src/app/account/integrations/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_indicator_definitions(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200072_indicator_definitions.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_indicator_values(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200073_indicator_values.sql",
+        "supabase/migrations/202612200074_indicator_dashboard.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_indicator_dashboard(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200074_indicator_dashboard.sql"
+      ],
+      "callers": [
+        "src/app/account/indicators/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_indicator_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200075_indicator_reporting.sql"
+      ],
+      "callers": [
+        "src/app/account/indicators/reports/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_indicator_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200075_indicator_reporting.sql"
+      ],
+      "callers": [
+        "src/app/api/indicators/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.register_goods_item(uuid,uuid,uuid,text,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.retire_goods_item(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_goods_items(uuid,uuid,text,text,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.record_goods_movement(uuid,uuid,uuid,text,text,integer,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200077_goods_movements.sql",
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/guard/goods/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_goods_movements(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200077_goods_movements.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.create_goods_authorization(uuid,uuid,uuid,uuid,text,text,integer,text,text,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/authorizations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.revoke_goods_authorization(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/authorizations/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_goods_authorizations(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/authorizations/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.validate_goods_authorization(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/guard/goods/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.record_authorized_goods_movement(uuid,uuid,uuid,text,text,integer,text,text,boolean,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/guard/goods/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_goods_movement_access(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ],
+      "callers": [
+        "src/app/guard/goods/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_goods_history(uuid,uuid,integer,timestamptz,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200079_goods_history.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_goods_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200079_goods_history.sql"
+      ],
+      "callers": [
+        "src/app/account/goods/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_goods_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200079_goods_history.sql"
+      ],
+      "callers": [
+        "src/app/api/goods/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.register_parcel_receiving_point(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.retire_parcel_receiving_point(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_parcel_receiving_points(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.can_receive_parcels(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ],
+      "callers": [
+        "src/app/guard/parcels/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.record_parcel_receipt(uuid,uuid,uuid,text,text,text,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ],
+      "callers": [
+        "src/app/guard/parcels/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_parcel_receipts(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ],
+      "callers": [
+        "src/app/guard/parcels/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.create_parcel_delivery_authorization(uuid,uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/custody/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.revoke_parcel_delivery_authorization(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/custody/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_parcel_custody(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/custody/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.validate_parcel_delivery(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ],
+      "callers": [
+        "src/app/guard/parcels/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.record_parcel_delivery(uuid,uuid,uuid,uuid,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ],
+      "callers": [
+        "src/app/guard/parcels/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_parcel_history(uuid,uuid,integer,timestamptz,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_parcel_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ],
+      "callers": [
+        "src/app/account/parcels/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_parcel_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ],
+      "callers": [
+        "src/app/api/parcels/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.register_emergency_coordination_point(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.retire_emergency_coordination_point(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_emergency_coordination_points(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.can_record_emergency_simulation(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ],
+      "callers": [
+        "src/app/guard/emergencies/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.record_emergency_simulated_event(uuid,uuid,uuid,text,text,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ],
+      "callers": [
+        "src/app/guard/emergencies/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_shift_emergency_simulated_events(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ],
+      "callers": [
+        "src/app/guard/emergencies/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.advance_emergency_simulation(uuid,uuid,uuid,uuid,integer,text,boolean)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200086_emergency_simulation_coordination.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/coordination/actions.ts"
+      ]
+    },
+    {
+      "signature": "public.list_emergency_simulation_coordination(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200086_emergency_simulation_coordination.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/coordination/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.list_emergency_simulation_history(uuid,uuid,integer,timestamptz,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.get_emergency_simulation_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ],
+      "callers": [
+        "src/app/account/emergencies/history/page.tsx"
+      ]
+    },
+    {
+      "signature": "public.export_emergency_simulation_report(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ],
+      "callers": [
+        "src/app/api/emergencies/report/route.ts"
+      ]
+    },
+    {
+      "signature": "public.create_prepayroll_period(uuid,date,date,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.retire_prepayroll_period(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_prepayroll_periods(uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_prepayroll_consolidation(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200089_prepayroll_consolidation.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.create_prepayroll_revision(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.decide_prepayroll_revision(uuid,uuid,uuid,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_prepayroll_revision(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200090_prepayroll_review.sql",
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_prepayroll_revision_rows(uuid,uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_prepayroll_revision_history(uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200091_prepayroll_history.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_prepayroll_preliminary_report(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200091_prepayroll_history.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.export_prepayroll_preliminary_report(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200091_prepayroll_history.sql",
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.register_commercial_service_reference(uuid,uuid,text,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.retire_commercial_service_reference(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_commercial_service_references(uuid,uuid,uuid,text)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.create_commercial_proposal(uuid,uuid,uuid,text,integer,bigint,text,text,date,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.revise_commercial_proposal(uuid,uuid,uuid,integer,integer,bigint,text,text,date,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_commercial_proposals(uuid,uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_commercial_proposal_versions(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.decide_commercial_proposal(uuid,uuid,uuid,integer,integer,text,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200095_commercial_proposal_review.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_commercial_proposal_review(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200095_commercial_proposal_review.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.list_commercial_proposal_review_history(uuid,uuid,uuid,integer)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200096_commercial_reports.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.get_commercial_report(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200096_commercial_reports.sql"
+      ],
+      "callers": []
+    },
+    {
+      "signature": "public.export_commercial_report(uuid,uuid)",
+      "role": "authenticated",
+      "declaredIn": [
+        "supabase/migrations/202612200096_commercial_reports.sql"
+      ],
+      "callers": []
+    }
+  ],
+  "privateFunctionNames": [
+    {
+      "name": "sv_private.my_role",
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql",
+        "supabase/migrations/202612200002_identity_invitations.sql",
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ]
+    },
+    {
+      "name": "sv_private.has_role",
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql"
+      ]
+    },
+    {
+      "name": "sv_private.can_read_site",
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql"
+      ]
+    },
+    {
+      "name": "sv_private.can_read_client",
+      "migrations": [
+        "supabase/migrations/202612200001_core_multi_tenant.sql"
+      ]
+    },
+    {
+      "name": "sv_private.verified_email",
+      "migrations": [
+        "supabase/migrations/202612200002_identity_invitations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.staff_role",
+      "migrations": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ]
+    },
+    {
+      "name": "sv_private.record_audit_change",
+      "migrations": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ]
+    },
+    {
+      "name": "sv_private.assignable_member",
+      "migrations": [
+        "supabase/migrations/202612200003_staff_audit.sql"
+      ]
+    },
+    {
+      "name": "sv_private.personnel_admin",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.personnel_active",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.personnel_shared_site",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.invalidate_personnel_credential",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.personnel_photo_path",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.personnel_photo_access",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_personnel_change",
+      "migrations": [
+        "supabase/migrations/202612200005_personnel_credentials.sql"
+      ]
+    },
+    {
+      "name": "sv_private.shift_timezone",
+      "migrations": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ]
+    },
+    {
+      "name": "sv_private.shift_instant",
+      "migrations": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ]
+    },
+    {
+      "name": "sv_private.attendance_distance_m",
+      "migrations": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_attendance_change",
+      "migrations": [
+        "supabase/migrations/202612200006_shifts_attendance.sql"
+      ]
+    },
+    {
+      "name": "sv_private.offline_capture_issue",
+      "migrations": [
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_attendance_operation",
+      "migrations": [
+        "supabase/migrations/202612200007_attendance_sync.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_can_read_site",
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_lock_site",
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_issue_code",
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_patrol_configuration",
+      "migrations": [
+        "supabase/migrations/202612200008_patrol_configuration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_is_operator",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_lock_actor",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_shift_open",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_has_assignment",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_require_assignment",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_shift_close_at",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_patrol_execution",
+      "migrations": [
+        "supabase/migrations/202612200009_patrol_execution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_evidence_mac",
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_require_evidence_mac",
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_evidence_gate",
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_report_meta",
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql"
+      ]
+    },
+    {
+      "name": "sv_private.patrol_report_manifest",
+      "migrations": [
+        "supabase/migrations/202612200010_patrol_evidence_reports.sql",
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ]
+    },
+    {
+      "name": "sv_private.remember_patrol_evidence_receipt",
+      "migrations": [
+        "supabase/migrations/202612200011_patrol_sync.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_can_manage",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_can_supervise",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_audience",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_can_receive",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_lock_manager",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.instruction_counts",
+      "migrations": [
+        "supabase/migrations/202612200012_operational_instructions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.visitor_lock_shift",
+      "migrations": [
+        "supabase/migrations/202612200014_visitor_register.sql"
+      ]
+    },
+    {
+      "name": "sv_private.valid_handover_strokes",
+      "migrations": [
+        "supabase/migrations/202612200018_handover_signatures.sql"
+      ]
+    },
+    {
+      "name": "sv_private.handover_photo_digest",
+      "migrations": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ]
+    },
+    {
+      "name": "sv_private.master_report_meta",
+      "migrations": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ]
+    },
+    {
+      "name": "sv_private.master_report_ready",
+      "migrations": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ]
+    },
+    {
+      "name": "sv_private.master_report_scope",
+      "migrations": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ]
+    },
+    {
+      "name": "sv_private.master_report_manifest",
+      "migrations": [
+        "supabase/migrations/202612200019_handover_master_report.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_client_portal_grant",
+      "migrations": [
+        "supabase/migrations/202612200023_client_portal.sql"
+      ]
+    },
+    {
+      "name": "sv_private.substitution_access",
+      "migrations": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.substitution_open",
+      "migrations": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.substitution_eligible",
+      "migrations": [
+        "supabase/migrations/202612200027_shift_substitutions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.absence_has_evidence",
+      "migrations": [
+        "supabase/migrations/202612200028_shift_absences.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_equipment_module",
+      "migrations": [
+        "supabase/migrations/202612200029_equipment_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.equipment_access",
+      "migrations": [
+        "supabase/migrations/202612200029_equipment_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_equipment_manager",
+      "migrations": [
+        "supabase/migrations/202612200029_equipment_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.last_equipment_condition",
+      "migrations": [
+        "supabase/migrations/202612200031_equipment_maintenance.sql",
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ]
+    },
+    {
+      "name": "sv_private.equipment_is_missing",
+      "migrations": [
+        "supabase/migrations/202612200032_equipment_losses.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_supervision_module",
+      "migrations": [
+        "supabase/migrations/202612200033_supervision_records.sql"
+      ]
+    },
+    {
+      "name": "sv_private.supervision_access",
+      "migrations": [
+        "supabase/migrations/202612200033_supervision_records.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_supervision_visit_scope",
+      "migrations": [
+        "supabase/migrations/202612200034_supervision_visits.sql"
+      ]
+    },
+    {
+      "name": "sv_private.supervision_issue_items",
+      "migrations": [
+        "supabase/migrations/202612200035_supervision_findings.sql"
+      ]
+    },
+    {
+      "name": "sv_private.supervision_finding_read",
+      "migrations": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ]
+    },
+    {
+      "name": "sv_private.supervision_photo_can_upload",
+      "migrations": [
+        "supabase/migrations/202612200036_supervision_evidence.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_forms_module",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_schema_valid",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_answers_valid",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql",
+        "supabase/migrations/202612200041_form_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_published_form_version",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_access",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_form_manager",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_form_definition",
+      "migrations": [
+        "supabase/migrations/202612200037_form_templates.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_form_response",
+      "migrations": [
+        "supabase/migrations/202612200038_form_responses.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_form_capture_scope",
+      "migrations": [
+        "supabase/migrations/202612200038_form_responses.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_recipient_eligible",
+      "migrations": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_form_recipient",
+      "migrations": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_inbox_access",
+      "migrations": [
+        "supabase/migrations/202612200039_form_distribution.sql"
+      ]
+    },
+    {
+      "name": "sv_private.form_response_access",
+      "migrations": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ]
+    },
+    {
+      "name": "sv_private.read_form_response",
+      "migrations": [
+        "supabase/migrations/202612200040_form_response_evidence.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_form_assignment",
+      "migrations": [
+        "supabase/migrations/202612200041_form_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_preregistration_module",
+      "migrations": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_preregistration",
+      "migrations": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql",
+        "supabase/migrations/202612200044_visitor_arrival.sql"
+      ]
+    },
+    {
+      "name": "sv_private.preregistration_access",
+      "migrations": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_preregistration_manager",
+      "migrations": [
+        "supabase/migrations/202612200042_visitor_preregistration.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_visitor_invitation",
+      "migrations": [
+        "supabase/migrations/202612200043_visitor_invitations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.preregistration_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200043_visitor_invitations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_arrival_link",
+      "migrations": [
+        "supabase/migrations/202612200044_visitor_arrival.sql",
+        "supabase/migrations/202612200046_visitor_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.visitor_preregistration_report",
+      "migrations": [
+        "supabase/migrations/202612200045_visitor_reporting.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_vehicle_module",
+      "migrations": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_vehicle_catalog",
+      "migrations": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql",
+        "supabase/migrations/202612200048_vehicle_movements.sql"
+      ]
+    },
+    {
+      "name": "sv_private.vehicle_catalog_access",
+      "migrations": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_vehicle_catalog_manager",
+      "migrations": [
+        "supabase/migrations/202612200047_vehicle_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_vehicle_movement",
+      "migrations": [
+        "supabase/migrations/202612200048_vehicle_movements.sql",
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_vehicle_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200048_vehicle_movements.sql"
+      ]
+    },
+    {
+      "name": "sv_private.register_vehicle_entry_checked",
+      "migrations": [
+        "supabase/migrations/202612200049_vehicle_access.sql"
+      ]
+    },
+    {
+      "name": "sv_private.vehicle_movement_report",
+      "migrations": [
+        "supabase/migrations/202612200050_vehicle_reporting.sql",
+        "supabase/migrations/202612200051_vehicle_export_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_panic_drills_module",
+      "migrations": [
+        "supabase/migrations/202612200052_panic_drills.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_panic_drill",
+      "migrations": [
+        "supabase/migrations/202612200052_panic_drills.sql"
+      ]
+    },
+    {
+      "name": "sv_private.panic_drill_queue_access",
+      "migrations": [
+        "supabase/migrations/202612200053_panic_drill_management.sql"
+      ]
+    },
+    {
+      "name": "sv_private.bump_panic_drill_workflow",
+      "migrations": [
+        "supabase/migrations/202612200054_panic_drill_followups.sql"
+      ]
+    },
+    {
+      "name": "sv_private.panic_drill_report",
+      "migrations": [
+        "supabase/migrations/202612200055_panic_drill_reporting.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_panic_drill_event_insert",
+      "migrations": [
+        "supabase/migrations/202612200056_panic_drill_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_panic_drill_followup_insert",
+      "migrations": [
+        "supabase/migrations/202612200056_panic_drill_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_communication_module",
+      "migrations": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_communication_channel",
+      "migrations": [
+        "supabase/migrations/202612200057_communication_channels.sql",
+        "supabase/migrations/202612200061_communication_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.communication_channel_access",
+      "migrations": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_communication_manager",
+      "migrations": [
+        "supabase/migrations/202612200057_communication_channels.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_communication_message",
+      "migrations": [
+        "supabase/migrations/202612200058_communication_messages.sql"
+      ]
+    },
+    {
+      "name": "sv_private.communication_can_post",
+      "migrations": [
+        "supabase/migrations/202612200058_communication_messages.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_communication_sender",
+      "migrations": [
+        "supabase/migrations/202612200058_communication_messages.sql",
+        "supabase/migrations/202612200059_communication_receipts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_communication_receipt",
+      "migrations": [
+        "supabase/migrations/202612200059_communication_receipts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_communication_receipt",
+      "migrations": [
+        "supabase/migrations/202612200059_communication_receipts.sql",
+        "supabase/migrations/202612200061_communication_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_communication_reader",
+      "migrations": [
+        "supabase/migrations/202612200059_communication_receipts.sql",
+        "supabase/migrations/202612200061_communication_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_communication_site_reader",
+      "migrations": [
+        "supabase/migrations/202612200060_communication_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_communication_message",
+      "migrations": [
+        "supabase/migrations/202612200061_communication_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_automation_module",
+      "migrations": [
+        "supabase/migrations/202612200062_automation_rules.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_automation_rule",
+      "migrations": [
+        "supabase/migrations/202612200062_automation_rules.sql",
+        "supabase/migrations/202612200066_automation_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.automation_rule_access",
+      "migrations": [
+        "supabase/migrations/202612200062_automation_rules.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_automation_manager",
+      "migrations": [
+        "supabase/migrations/202612200062_automation_rules.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_automation_simulation",
+      "migrations": [
+        "supabase/migrations/202612200063_automation_simulations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_automation_review",
+      "migrations": [
+        "supabase/migrations/202612200064_automation_reviews.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_automation_simulation",
+      "migrations": [
+        "supabase/migrations/202612200066_automation_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_automation_review",
+      "migrations": [
+        "supabase/migrations/202612200066_automation_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_integrations_module",
+      "migrations": [
+        "supabase/migrations/202612200067_integration_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_integration_draft",
+      "migrations": [
+        "supabase/migrations/202612200067_integration_drafts.sql",
+        "supabase/migrations/202612200071_integration_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.integration_draft_access",
+      "migrations": [
+        "supabase/migrations/202612200067_integration_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_integration_owner",
+      "migrations": [
+        "supabase/migrations/202612200067_integration_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_integration_mapping",
+      "migrations": [
+        "supabase/migrations/202612200068_integration_mappings.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_integration_reconciliation",
+      "migrations": [
+        "supabase/migrations/202612200069_integration_reconciliation.sql"
+      ]
+    },
+    {
+      "name": "sv_private.check_integration_activity",
+      "migrations": [
+        "supabase/migrations/202612200071_integration_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_indicators_module",
+      "migrations": [
+        "supabase/migrations/202612200072_indicator_definitions.sql"
+      ]
+    },
+    {
+      "name": "sv_private.calculate_indicator_dashboard",
+      "migrations": [
+        "supabase/migrations/202612200074_indicator_dashboard.sql"
+      ]
+    },
+    {
+      "name": "sv_private.project_indicator_report_row",
+      "migrations": [
+        "supabase/migrations/202612200075_indicator_reporting.sql"
+      ]
+    },
+    {
+      "name": "sv_private.indicator_report",
+      "migrations": [
+        "supabase/migrations/202612200075_indicator_reporting.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_asset_goods_module",
+      "migrations": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_goods_catalog",
+      "migrations": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.goods_catalog_access",
+      "migrations": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_goods_catalog_manager",
+      "migrations": [
+        "supabase/migrations/202612200076_goods_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_goods_movement",
+      "migrations": [
+        "supabase/migrations/202612200077_goods_movements.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_goods_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200077_goods_movements.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_goods_authorization",
+      "migrations": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.record_goods_movement_checked",
+      "migrations": [
+        "supabase/migrations/202612200078_goods_authorizations.sql"
+      ]
+    },
+    {
+      "name": "sv_private.require_goods_history",
+      "migrations": [
+        "supabase/migrations/202612200079_goods_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.goods_report",
+      "migrations": [
+        "supabase/migrations/202612200079_goods_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_parcels_module",
+      "migrations": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_parcel_receiving_point",
+      "migrations": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.parcel_receiving_point_access",
+      "migrations": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_parcel_manager",
+      "migrations": [
+        "supabase/migrations/202612200080_parcel_receiving_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_parcel_receipt",
+      "migrations": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_parcel_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.read_parcel_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200081_parcel_receipts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_parcel_delivery_authorization",
+      "migrations": [
+        "supabase/migrations/202612200082_parcel_custody.sql"
+      ]
+    },
+    {
+      "name": "sv_private.require_parcel_history",
+      "migrations": [
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.parcel_report",
+      "migrations": [
+        "supabase/migrations/202612200083_parcel_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_emergencies_module",
+      "migrations": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_emergency_coordination_point",
+      "migrations": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.emergency_coordination_point_access",
+      "migrations": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_emergency_manager",
+      "migrations": [
+        "supabase/migrations/202612200084_emergency_coordination_points.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_emergency_simulated_event",
+      "migrations": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_emergency_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ]
+    },
+    {
+      "name": "sv_private.read_emergency_operator_shift",
+      "migrations": [
+        "supabase/migrations/202612200085_emergency_simulated_events.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_emergency_simulation_transition",
+      "migrations": [
+        "supabase/migrations/202612200086_emergency_simulation_coordination.sql"
+      ]
+    },
+    {
+      "name": "sv_private.require_emergency_simulation_history",
+      "migrations": [
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.emergency_simulation_report",
+      "migrations": [
+        "supabase/migrations/202612200087_emergency_simulation_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_prepayroll_module",
+      "migrations": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_prepayroll_period",
+      "migrations": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ]
+    },
+    {
+      "name": "sv_private.prepayroll_access",
+      "migrations": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_prepayroll_manager",
+      "migrations": [
+        "supabase/migrations/202612200088_prepayroll_periods.sql"
+      ]
+    },
+    {
+      "name": "sv_private.bump_prepayroll_revision_fence",
+      "migrations": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ]
+    },
+    {
+      "name": "sv_private.prevent_prepayroll_history_edit",
+      "migrations": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ]
+    },
+    {
+      "name": "sv_private.prepayroll_projection",
+      "migrations": [
+        "supabase/migrations/202612200090_prepayroll_review.sql"
+      ]
+    },
+    {
+      "name": "sv_private.prepayroll_blockers",
+      "migrations": [
+        "supabase/migrations/202612200090_prepayroll_review.sql",
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.require_prepayroll_history",
+      "migrations": [
+        "supabase/migrations/202612200091_prepayroll_history.sql"
+      ]
+    },
+    {
+      "name": "sv_private.prepayroll_preliminary_report",
+      "migrations": [
+        "supabase/migrations/202612200091_prepayroll_history.sql",
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_prepayroll_decision_insert",
+      "migrations": [
+        "supabase/migrations/202612200092_prepayroll_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.seed_commercial_module",
+      "migrations": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_commercial_service_reference",
+      "migrations": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.commercial_access",
+      "migrations": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.lock_commercial_manager",
+      "migrations": [
+        "supabase/migrations/202612200093_commercial_service_catalog.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_commercial_proposal",
+      "migrations": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_commercial_proposal_version",
+      "migrations": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.validate_commercial_proposal_terms",
+      "migrations": [
+        "supabase/migrations/202612200094_commercial_proposal_drafts.sql"
+      ]
+    },
+    {
+      "name": "sv_private.guard_commercial_proposal_decision",
+      "migrations": [
+        "supabase/migrations/202612200095_commercial_proposal_review.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.commercial_report",
+      "migrations": [
+        "supabase/migrations/202612200096_commercial_reports.sql",
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.commercial_effective_state",
+      "migrations": [
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ]
+    },
+    {
+      "name": "sv_private.audit_commercial_proposal_decision",
+      "migrations": [
+        "supabase/migrations/202612200097_commercial_integrity.sql"
+      ]
+    }
+  ],
+  "runner": {
+    "migrations": 97,
+    "sqlFiles": 143,
+    "sharedNonFixtureFiles": 120,
+    "concurrencyFixtureFiles": 23,
+    "concurrencyScripts": 23,
+    "notes": "Both runners list 221 migration/test entries including repeated tests; PostgreSQL additionally executes 23 concurrency scripts and final schema checker (also added to local runner)."
+  }
+}

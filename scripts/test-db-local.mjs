@@ -240,6 +240,7 @@ try {
     "supabase/migrations/202612200097_commercial_integrity.sql",
     "tests/sql/f22_contract.sql",
     "tests/sql/f22_integral.sql",
+    "supabase/checks/verify-schema.sql",
   ]) {
     const sql = (await readFile(file,"utf8")).split("\n").filter(line=>!line.startsWith("\\")).join("\n");
     for (const statement of statements(sql)) await db.exec(statement);

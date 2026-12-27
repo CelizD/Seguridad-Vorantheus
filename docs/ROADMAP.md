@@ -211,8 +211,8 @@ La facturación fiscal, cobranza, contratos vinculantes y conexión a pasarelas 
 | Incremento | Alcance |
 | --- | --- |
 | F23.01 | Inventario técnico integral ([matriz y línea base](F23/01-inventario-tecnico.md)); integrado PR #113, CI main #466 |
-| F23.02 | Auditoría de interfaces, navegación, accesibilidad y flujos por rol ([auditoría y brechas](F23/02-auditoria-interfaces.md)) |
-| F23.03 | Auditoría backend, contratos, procesamiento y persistencia |
+| F23.02 | Auditoría de interfaces, navegación, accesibilidad y flujos por rol ([auditoría y brechas](F23/02-auditoria-interfaces.md)); integrado PR #114, CI main #469 (pendientes privados conservados) |
+| F23.03 | Auditoría backend, contratos, procesamiento y persistencia ([auditoría](F23/03-auditoria-backend.md)) |
 | F23.04 | Auditoría de seguridad, permisos, privacidad y aislamiento multiempresa |
 | F23.05 | Auditoría de infraestructura, operación, staging y recuperación |
 | F23.06 | Clasificación y resolución de deuda técnica y brechas verificadas |
