@@ -23,7 +23,7 @@ supabase migration list
 
 Alternativa manual: aplica cada archivo SQL en orden solo en la base nueva de staging; si usas SQL Editor ten en cuenta que no registra automáticamente la historia del CLI. No mezcles métodos sin reconciliar la historia. No ejecutes `tests/sql/bootstrap.sql` o el arnés de CI contra Supabase.
 
-Ejecuta el contenido de [verify-schema.sql](../../supabase/checks/verify-schema.sql) en SQL Editor de staging. Es una comprobación de solo lectura para 97 tablas esperadas, RLS, privilegios directos y 195 reglas de permisos sobre RPC. Si falla, no despliegues. Esta comprobación no sustituye el historial de migraciones, los tests multiempresa, los asesores del proveedor ni la validación Auth real.
+Ejecuta el contenido de [verify-schema.sql](../../supabase/checks/verify-schema.sql) en SQL Editor de staging. Es una comprobación de solo lectura para 97 tablas esperadas, RLS, privilegios directos y 286 reglas de permisos sobre RPC. Si falla, no despliegues. Esta comprobación no sustituye el historial de migraciones, los tests multiempresa, los asesores del proveedor ni la validación Auth real.
 
 ## 2. Configurar Auth
 Activa confirmación de correo, deshabilita acceso anónimo, usa contraseña de al menos 12 caracteres y configura el origen HTTPS exacto del despliegue staging. Para confirmar altas, usa la plantilla documentada en [F01.02](../F01/02-identidad.md). Usa SMTP de pruebas autorizado. No expongas `sv_private` en los esquemas de la Data API.

@@ -30,7 +30,7 @@ try {
     .map(path=>path.replaceAll("\\","/")).filter(path=>path==="page.tsx"||path.endsWith("/page.tsx"))
     .map(path=>"/"+path.replace(/\/?page\.tsx$/,"").replaceAll("[id]",fixtureId));
   const probes=new Set(protectedRoutes.map(route=>new URL(route,origin).pathname));
-  for(const route of discovered)if(!["/","/auth/confirm"].includes(route))assert.ok(probes.has(route),`Missing protected page smoke probe: ${route}`);
+  for(const route of discovered)if(!["/","/auth/confirm","/auth/recover","/auth/reset"].includes(route))assert.ok(probes.has(route),`Missing protected page smoke probe: ${route}`);
   for(const route of protectedRoutes){
     const protectedPage=await fetch(origin+route,{redirect:"manual"});
     assert.equal(protectedPage.status,307,route);
@@ -113,6 +113,16 @@ try {
   const confirm=await fetch(origin+"/auth/confirm?token_hash=example_hash&type=email");
   assert.equal(confirm.status,200);
   assert.match(await confirm.text(),/Confirmar mi correo/);
+  assert.match(page.headers.get("content-security-policy")??"",/default-src 'self'/);
+  const recover=await fetch(origin+"/auth/recover");
+  assert.equal(recover.status,200);assert.match(await recover.text(),/Recuperar contraseña/);
+  assert.match(recover.headers.get("cache-control")??"",/no-store/);
+  const reset=await fetch(origin+"/auth/reset?token_hash=example_hash&type=recovery");
+  assert.equal(reset.status,200);assert.match(await reset.text(),/Guardar contraseña/);
+  const badReset=await fetch(origin+"/auth/reset?token_hash=example_hash&type=email");
+  assert.doesNotMatch(await badReset.text(),/Guardar contraseña/);
+  const missing=await fetch(origin+"/no-existe");
+  assert.equal(missing.status,404);assert.match(await missing.text(),/Página no encontrada/);
   console.log("PASS web smoke: login, protected account/admin/audit/staff/guard, manifest, API origin, confirmation and privacy headers");
 } finally {
   if(server.exitCode===null){server.kill();await once(server,"exit");}

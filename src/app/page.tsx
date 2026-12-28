@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { authConfig } from "../lib/config";
 import { serverSupabase } from "../lib/supabase";
@@ -12,6 +13,7 @@ const messages: Record<string,string> = {
   confirm: "El enlace no es válido o ha caducado.",
   unavailable: "El servicio no está disponible. Intenta más tarde.",
   config: "La conexión con Supabase todavía no está configurada.",
+  "password-updated": "Contraseña actualizada. Inicia sesión con la nueva.",
 };
 export default async function LoginPage({ searchParams }: {searchParams: Promise<{status?: string}>}) {
   const configured = Boolean(authConfig());
@@ -42,6 +44,7 @@ export default async function LoginPage({ searchParams }: {searchParams: Promise
           <label>Contraseña<input type="password" name="password" autoComplete="current-password" maxLength={128} required disabled={!configured}/></label>
           <button disabled={!configured}>Entrar</button>
         </form>
+        <p><Link href="/auth/recover">¿Olvidaste tu contraseña o quieres cambiarla?</Link></p>
         <div className="separator"/>
         <details>
           <summary>¿No tienes una cuenta? Regístrate</summary>

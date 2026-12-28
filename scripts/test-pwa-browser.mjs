@@ -101,7 +101,21 @@ try{
  }
  assert.ok(ready,"Next server ready");
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:["--no-sandbox"]});
- const context=await browser.newContext({geolocation:{latitude:32.5,longitude:-117,accuracy:12},permissions:["geolocation"]});
+  // The CSP stays enforced here: any violation while loading or using public pages fails the test.
+ const strict=await browser.newContext();
+ const strictPage=await strict.newPage();
+ const violations=[];
+ strictPage.on("console",message=>{if(/Content Security Policy/i.test(message.text()))violations.push(message.text());});
+ for(const route of ["/","/auth/recover","/auth/reset?token_hash=example_hash&type=recovery","/auth/confirm?token_hash=example_hash&type=email","/no-existe"]){
+  await strictPage.goto(origin+route,{waitUntil:"networkidle"});
+ }
+ await strictPage.goto(origin);
+ await strictPage.evaluate(async()=>{await navigator.serviceWorker.register("/guard-sw.js",{scope:"/guard"});});
+ assert.deepEqual(violations,[]);
+ await strict.close();
+ console.log("PASS CSP: public pages and service worker load without violations");
+ // This context injects test modules from blob: URLs, which the application CSP rightly forbids.
+ const context=await browser.newContext({bypassCSP:true,geolocation:{latitude:32.5,longitude:-117,accuracy:12},permissions:["geolocation"]});
  const page=await context.newPage();
  await page.goto(origin);
  // Public UI: verify actual rendered semantics and keyboard interaction at mobile and desktop widths.

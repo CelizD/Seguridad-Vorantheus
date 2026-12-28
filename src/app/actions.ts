@@ -6,6 +6,7 @@ import { authConfig, authCookieOptions, selectedOrganizationCookie } from "../li
 import { serverSupabase } from "../lib/supabase";
 import { loadContext, requireIdentity } from "../lib/context";
 import { normalizeEmail, isEmail, isUuid, isInvitationCode, isInviteRole, validSignupPassword, selectMembership } from "../identity.mjs";
+import { isTokenHash, resetPassword } from "../password-recovery.mjs";
 
 function input(form: FormData, key: string) {
   const value = form.get(key);
@@ -53,6 +54,27 @@ export async function confirmEmail(form: FormData) {
   if (error) redirect("/?status=confirm");
   await clearSelection();
   redirect("/account");
+}
+export async function requestPasswordReset(form: FormData) {
+  if (!authConfig()) redirect("/?status=config");
+  const email = normalizeEmail(input(form, "email"));
+  if (!isEmail(email)) redirect("/auth/recover?status=email");
+  const supabase = await serverSupabase();
+  // Same answer for every address: errors here could disclose whether an account exists.
+  await supabase.auth.resetPasswordForEmail(email);
+  redirect("/auth/recover?status=sent");
+}
+export async function completePasswordReset(form: FormData) {
+  if (!authConfig()) redirect("/?status=config");
+  const tokenHash = input(form, "token_hash");
+  const supabase = await serverSupabase();
+  const result = await resetPassword(supabase.auth, { tokenHash, password: input(form, "password"), confirmation: input(form, "confirmation") });
+  // The token is still unused after a local validation error, so keep it in the form.
+  if ((result === "weak" || result === "mismatch") && isTokenHash(tokenHash))
+    redirect(`/auth/reset?token_hash=${tokenHash}&type=recovery&status=${result}`);
+  if (result !== "updated") redirect(`/auth/recover?status=${result === "rejected" ? "rejected" : "link"}`);
+  await clearSelection();
+  redirect("/?status=password-updated");
 }
 export async function logout() {
   if (authConfig()) {

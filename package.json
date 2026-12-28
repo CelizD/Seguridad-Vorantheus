@@ -19,7 +19,8 @@
     "bootstrap:staff": "node --env-file-if-exists=.env.local scripts/bootstrap-staff.mjs",
     "test:pwa": "node scripts/test-pwa-browser.mjs",
     "configure:evidence": "node --env-file-if-exists=.env.local scripts/configure-patrol-evidence.mjs",
-    "staging:check": "node --env-file-if-exists=.env.local scripts/staging-preflight.mjs"
+    "staging:check": "node --env-file-if-exists=.env.local scripts/staging-preflight.mjs",
+    "deploy:check": "node --env-file-if-exists=.env.local scripts/deploy-preflight.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

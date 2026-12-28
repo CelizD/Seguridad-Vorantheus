@@ -15,6 +15,7 @@ Las invitaciones son válidas por 72 horas. El código aleatorio se devuelve una
 - Crear un proyecto Supabase de desarrollo separado de producción y aplicar en orden las migraciones de `supabase/migrations`.
 - En Authentication, habilitar correo/contraseña, confirmación de correo y una política de contraseña de al menos 12 caracteres. Configurar SMTP para entregas reales y límites de Auth. No habilitar usuarios anónimos.
 - Configurar **Site URL** con el origen de la aplicación; por ejemplo, `http://localhost:3000` en desarrollo y el dominio HTTPS autorizado en producción. Configurar plantilla **Confirm signup** con un enlace a `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`. El GET muestra confirmación y el POST consume el token; no se admite redirección proporcionada por el usuario.
+- Configurar también la plantilla **Reset password** con un enlace a `{{ .SiteURL }}/auth/reset?token_hash={{ .TokenHash }}&type=recovery`. Sin ella la recuperación de contraseña no funciona. Al cambiarla se cierran todas las sesiones de la cuenta.
 - Copiar `.env.example` a `.env.local` y completar solo URL y clave publishable (o anon). **No usar service_role en la web**. Arrancar con `npm ci && npm run dev`.
 - Para provisionar una empresa, usar un entorno de servidor autorizado con `SUPABASE_SERVICE_ROLE_KEY`, la URL del proyecto y referencias aprobadas. Ejecutar:
 
@@ -30,7 +31,7 @@ La aprobación y el UUID del usuario deben haber sido verificados por Vorantheus
 - Proxy renueva cookies por solicitud; cada acción y página protegida vuelve a verificar al usuario con Auth. No se autoriza a partir de datos de sesión no verificados. Respuestas de identidad privadas, no almacenables. Server Actions y control de origen de Next.
 - La cookie de empresa seleccionada es una **preferencia**, nunca una autorización: cada acceso recalcula membresías activas y consulta con RLS. Las operaciones de invitación también validan la empresa esperada en el formulario, evitando cambios accidentales entre pestañas.
 - La base valida el correo confirmado y los roles, aun cuando se invoquen las RPC directamente. No hay acceso directo a la tabla de invitaciones ni inserción pública de membresías.
-- Cierre de sesión local, revocación de refresh token cuando el servicio responde y eliminación de cookies del navegador. Un JWT ya emitido podría seguir siendo válido hasta que expire; configurar una duración adecuada de tokens. MFA, recuperación de contraseña y controles avanzados de sesión se validarán antes de producción.
+- Cierre de sesión local, revocación de refresh token cuando el servicio responde y eliminación de cookies del navegador. Un JWT ya emitido podría seguir siendo válido hasta que expire; configurar una duración adecuada de tokens. MFA y controles avanzados de sesión se validarán antes de producción.
 
 ## Comprobaciones
 
